@@ -1,5 +1,13 @@
+export function getSupabaseUrl(): string | undefined {
+  return process.env.NEXT_PUBLIC_SUPABASE_URL?.trim() || undefined;
+}
+
+export function getSupabasePublishableKey(): string | undefined {
+  return process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY?.trim() || undefined;
+}
+
 export function isSupabaseConfigured(): boolean {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-  return Boolean(url && url.trim().length > 0 && key && key.trim().length > 0);
+  const url = getSupabaseUrl();
+  const key = getSupabasePublishableKey();
+  return Boolean(url && url.length > 0 && key && key.length > 0);
 }

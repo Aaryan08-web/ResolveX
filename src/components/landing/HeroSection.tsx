@@ -232,6 +232,7 @@ export function HeroSection() {
                   }}
                   onFocus={() => setUserPaused(true)}
                   aria-expanded={explorerOpen}
+                  aria-controls="language-explorer-panel"
                   className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#2563EB] dark:text-blue-400 hover:underline cursor-pointer"
                 >
                   <Globe2 className="h-3.5 w-3.5" />
@@ -279,7 +280,17 @@ export function HeroSection() {
 
               {/* Searchable 23-Language Picker Drawer */}
               {explorerOpen && (
-                <div className="mb-3 rounded-xl border border-[#2563EB]/30 bg-white dark:bg-[#0B1626] p-3 shadow-md">
+                <div
+                  id="language-explorer-panel"
+                  role="region"
+                  aria-label="Language explorer"
+                  onKeyDown={(e) => {
+                    if (e.key === "Escape") {
+                      setExplorerOpen(false);
+                    }
+                  }}
+                  className="mb-3 rounded-xl border border-[#2563EB]/30 bg-white dark:bg-[#0B1626] p-3 shadow-md"
+                >
                   <div className="flex items-center justify-between gap-2 mb-2">
                     <div className="relative flex-1">
                       <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-slate-400" />
@@ -309,6 +320,7 @@ export function HeroSection() {
                         <button
                           key={lang.code}
                           type="button"
+                          aria-pressed={active}
                           onClick={() => handleSelectLanguage(lang.code)}
                           className={cn(
                             "flex items-center justify-between rounded-lg border px-2.5 py-1.5 text-left text-xs transition-colors cursor-pointer",
@@ -402,6 +414,10 @@ export function HeroSection() {
               </div>
 
               {/* Three Multilingual Complaint Cards */}
+              <div className="sr-only" aria-live="polite">
+                Showing sample reports in{" "}
+                {activeReports.map((r) => r.englishName).join(", ")}.
+              </div>
               <div className="space-y-2.5 mb-3.5 min-h-[178px]">
                 <AnimatePresence mode="popLayout">
                   {activeReports.slice(0, 3).map((item) => (

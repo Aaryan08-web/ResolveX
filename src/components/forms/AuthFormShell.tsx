@@ -2,11 +2,13 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import {
   AlertCircle,
   ArrowRight,
+  CheckCircle2,
   Eye,
   EyeOff,
   Loader2,
@@ -21,6 +23,8 @@ import {
   type SignupValues,
 } from "@/lib/validations/auth";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
+import { createSupabaseBrowserClient } from "@/lib/supabase/client";
+import { isAuthorityRole, resolveUserRole } from "@/lib/permissions/roles";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -29,8 +33,11 @@ import { Badge } from "@/components/ui/badge";
 type AuthMode = "login" | "signup" | "forgot-password" | "authority-login";
 
 export function AuthFormShell({ mode }: { mode: AuthMode }) {
+  const router = useRouter();
   const [showPassword, setShowPassword] = useState(false);
   const [statusError, setStatusError] = useState<string | null>(null);
+  const [statusSuccess, setStatusSuccess] = useState<string | null>(null);
+  const [oauthLoading, setOauthLoading] = useState(false);
   const supabaseReady = isSupabaseConfigured();
 
   const isLogin = mode === "login" || mode === "authority-login";
@@ -58,12 +65,127 @@ export function AuthFormShell({ mode }: { mode: AuthMode }) {
     defaultValues: { email: "" },
   });
 
-  const handleUnavailableSubmit = () => {
-    setStatusError(
-      supabaseReady
-        ? "Authentication backend handler will be wired in Phase 2."
-        : "Authentication is awaiting Supabase configuration (Phase 2). No fake login is performed. You can explore the standalone demo without signing in."
+  const handleLoginSubmit = async (values: LoginValues) => {
+    setStatusError(null);
+    setStatusSuccess(null);
+    const supabase = createSupabaseBrowserClient();
+    if (!supabase) {
+      setStatusError(
+        "Authentication is awaiting Supabase configuration. You can explore the standalone demo without signing in."
+      );
+      return;
+    }
+
+    const { data, error } = await supabase.auth.signInWithPassword({
+      email: values.email,
+      password: values.password,
+    });
+
+    if (error) {
+      setStatusError(error.message);
+      return;
+    }
+
+    const role = resolveUserRole(data.user);
+    if (mode === "authority-login") {
+      if (!isAuthorityRole(role)) {
+        await supabase.auth.signOut();
+        setStatusError(
+          "This account does not have provisioned authority privileges. Citizen accounts cannot access the Authority Portal."
+        );
+        return;
+      }
+      router.push("/authority/dashboard");
+      router.refresh();
+      return;
+    }
+
+    router.push(isAuthorityRole(role) ? "/authority/dashboard" : "/dashboard");
+    router.refresh();
+  };
+
+  const handleSignupSubmit = async (values: SignupValues) => {
+    setStatusError(null);
+    setStatusSuccess(null);
+    const supabase = createSupabaseBrowserClient();
+    if (!supabase) {
+      setStatusError("Authentication is awaiting Supabase configuration.");
+      return;
+    }
+
+    // Citizens receive citizen privileges only; never pass privileged role fields.
+    const { data, error } = await supabase.auth.signUp({
+      email: values.email,
+      password: values.password,
+      options: {
+        emailRedirectTo: `${window.location.origin}/auth/callback`,
+        data: {
+          full_name: values.fullName,
+          preferred_language: values.preferredLanguage,
+        },
+      },
+    });
+
+    if (error) {
+      setStatusError(error.message);
+      return;
+    }
+
+    if (data.session) {
+      router.push("/dashboard");
+      router.refresh();
+      return;
+    }
+
+    setStatusSuccess(
+      "Account created. Please check your email to verify your address before signing in."
     );
+  };
+
+  const handleForgotSubmit = async (values: ForgotPasswordValues) => {
+    setStatusError(null);
+    setStatusSuccess(null);
+    const supabase = createSupabaseBrowserClient();
+    if (!supabase) {
+      setStatusError("Authentication is awaiting Supabase configuration.");
+      return;
+    }
+
+    const { error } = await supabase.auth.resetPasswordForEmail(values.email, {
+      redirectTo: `${window.location.origin}/auth/callback?next=/settings`,
+    });
+
+    if (error) {
+      setStatusError(error.message);
+      return;
+    }
+
+    setStatusSuccess(
+      "If an account exists for that email, a password reset link has been sent."
+    );
+  };
+
+  const handleGoogleOAuth = async () => {
+    setStatusError(null);
+    setStatusSuccess(null);
+    const supabase = createSupabaseBrowserClient();
+    if (!supabase) {
+      setStatusError("Google OAuth is awaiting Supabase configuration.");
+      return;
+    }
+
+    setOauthLoading(true);
+    const { error } = await supabase.auth.signInWithOAuth({
+      provider: "google",
+      options: {
+        redirectTo: `${window.location.origin}/auth/callback`,
+      },
+    });
+
+    if (error) {
+      setOauthLoading(false);
+      setStatusError(error.message);
+    }
   };
 
   const titleMap: Record<AuthMode, string> = {
@@ -105,7 +227,8 @@ export function AuthFormShell({ mode }: { mode: AuthMode }) {
         >
           <p className="font-semibold">Supabase Authentication Awaiting Configuration</p>
           <p className="mt-1 leading-relaxed">
-            Phase 1 provides the validated UI foundation. Live authentication will be enabled in Phase 2.{" "}
+            Configure <code className="font-mono">NEXT_PUBLIC_SUPABASE_URL</code> and{" "}
+            <code className="font-mono">NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY</code> to enable live sign-in.{" "}
             <Link href="/demo" className="font-semibold underline">
               Explore the standalone demo
             </Link>{" "}
@@ -124,9 +247,19 @@ export function AuthFormShell({ mode }: { mode: AuthMode }) {
         </div>
       )}
 
+      {statusSuccess && (
+        <div
+          role="status"
+          className="flex items-start gap-2.5 rounded-xl border border-emerald-200 dark:border-emerald-900/60 bg-emerald-50 dark:bg-emerald-950/30 p-3.5 text-xs text-[#059669] dark:text-emerald-300"
+        >
+          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" />
+          <span>{statusSuccess}</span>
+        </div>
+      )}
+
       {isLogin && (
         <form
-          onSubmit={loginForm.handleSubmit(handleUnavailableSubmit)}
+          onSubmit={loginForm.handleSubmit(handleLoginSubmit)}
           className="space-y-4"
           noValidate
         >
@@ -203,7 +336,7 @@ export function AuthFormShell({ mode }: { mode: AuthMode }) {
 
       {isSignup && (
         <form
-          onSubmit={signupForm.handleSubmit(handleUnavailableSubmit)}
+          onSubmit={signupForm.handleSubmit(handleSignupSubmit)}
           className="space-y-4"
           noValidate
         >
@@ -285,7 +418,16 @@ export function AuthFormShell({ mode }: { mode: AuthMode }) {
             </div>
           </div>
 
-          <Button type="submit" variant="primary" size="lg" className="w-full">
+          <Button
+            type="submit"
+            variant="primary"
+            size="lg"
+            className="w-full"
+            disabled={signupForm.formState.isSubmitting}
+          >
+            {signupForm.formState.isSubmitting && (
+              <Loader2 className="h-4 w-4 animate-spin" />
+            )}
             <span>Create Citizen Account</span>
             <ArrowRight className="h-4 w-4" />
           </Button>
@@ -294,7 +436,7 @@ export function AuthFormShell({ mode }: { mode: AuthMode }) {
 
       {isForgot && (
         <form
-          onSubmit={forgotForm.handleSubmit(handleUnavailableSubmit)}
+          onSubmit={forgotForm.handleSubmit(handleForgotSubmit)}
           className="space-y-4"
           noValidate
         >
@@ -314,7 +456,16 @@ export function AuthFormShell({ mode }: { mode: AuthMode }) {
             )}
           </div>
 
-          <Button type="submit" variant="primary" size="lg" className="w-full">
+          <Button
+            type="submit"
+            variant="primary"
+            size="lg"
+            className="w-full"
+            disabled={forgotForm.formState.isSubmitting}
+          >
+            {forgotForm.formState.isSubmitting && (
+              <Loader2 className="h-4 w-4 animate-spin" />
+            )}
             <span>Send Reset Link</span>
             <ArrowRight className="h-4 w-4" />
           </Button>
@@ -334,9 +485,11 @@ export function AuthFormShell({ mode }: { mode: AuthMode }) {
             variant="outline"
             size="lg"
             className="w-full"
-            onClick={handleUnavailableSubmit}
+            disabled={oauthLoading}
+            onClick={handleGoogleOAuth}
           >
-            Continue with Google (Supabase OAuth — Phase 2)
+            {oauthLoading && <Loader2 className="h-4 w-4 animate-spin" />}
+            <span>Continue with Google</span>
           </Button>
         </>
       )}
