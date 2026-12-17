@@ -514,6 +514,26 @@ export function AuthFormShell({ mode }: { mode: AuthMode }) {
         </>
       )}
 
+      {mode === "authority-login" && (
+        <div className="rounded-xl border border-teal-200 dark:border-teal-900/60 bg-teal-50/70 dark:bg-teal-950/30 p-4 space-y-2.5">
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#0D9488] dark:text-teal-300">
+              Judge &amp; Reviewer Access
+            </span>
+            <Badge variant="demo">No Sign-In Required</Badge>
+          </div>
+          <p className="text-xs text-[#475569] dark:text-slate-300">
+            Explore consolidated multilingual incidents, priority queues, cross-department coordination, and resolution memory using isolated Mumbai demo data.
+          </p>
+          <Link href="/authority/demo" className="block">
+            <Button type="button" variant="secondary" size="lg" className="w-full">
+              <span>Explore Government Demo</span>
+              <ArrowRight className="h-4 w-4" />
+            </Button>
+          </Link>
+        </div>
+      )}
+
       <div className="flex flex-wrap items-center justify-between gap-2 pt-2 text-xs text-[#475569] dark:text-slate-400">
         {mode === "login" && (
           <>

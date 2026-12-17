@@ -22,7 +22,14 @@ export function isPrivateCitizenRoute(pathname: string): boolean {
 }
 
 export function isPrivateAuthorityRoute(pathname: string): boolean {
-  return pathname.startsWith("/authority") && pathname !== "/authority/login";
+  if (
+    pathname === "/authority/login" ||
+    pathname === "/authority/demo" ||
+    pathname.startsWith("/authority/demo/")
+  ) {
+    return false;
+  }
+  return pathname.startsWith("/authority");
 }
 
 export interface RouteDecision {

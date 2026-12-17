@@ -8,6 +8,7 @@ import {
   resolveUserRole,
 } from "../src/lib/permissions/roles";
 import { validateJoinIncidentEligibility } from "../src/lib/intelligence/civic-matching";
+import { evaluateRouteAccess } from "../src/lib/permissions/route-guard";
 
 describe("Government RBAC role resolution", () => {
   it("defaults to citizen when user or app_metadata is missing", () => {
@@ -157,5 +158,27 @@ describe("Server-side duplicate eligibility revalidation", () => {
         now
       ).eligible
     ).toBe(false);
+  });
+});
+
+describe("Government Demo route access isolation", () => {
+  it("allows unauthenticated access to /authority/demo while protecting /authority/dashboard", () => {
+    expect(
+      evaluateRouteAccess({
+        pathname: "/authority/demo",
+        supabaseConfigured: true,
+        isAuthenticated: false,
+        role: "citizen",
+      })
+    ).toEqual({ allowed: true });
+
+    expect(
+      evaluateRouteAccess({
+        pathname: "/authority/dashboard",
+        supabaseConfigured: true,
+        isAuthenticated: false,
+        role: "citizen",
+      })
+    ).toEqual({ allowed: false, redirectTo: "/authority/login" });
   });
 });
