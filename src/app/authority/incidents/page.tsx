@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { CheckCircle2, MapPin, Save } from "lucide-react";
+import { CheckCircle2, ChevronDown, ChevronUp, MapPin, Save } from "lucide-react";
 import { DashboardShell } from "@/components/dashboard/DashboardShell";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -20,10 +20,22 @@ interface IncidentRow {
   locality: string;
   status: string;
   priority_level: string;
+  priority_score: number;
   primary_department_id: string | null;
   report_count: number;
   unique_citizens: number;
   community_confirmations: number;
+  is_demo: boolean;
+  created_at: string;
+}
+
+interface LinkedReportRow {
+  id: string;
+  tracking_id: string | null;
+  description: string;
+  language_code: string;
+  status: string;
+  matched_incident_id: string | null;
   created_at: string;
 }
 
@@ -34,6 +46,10 @@ interface DepartmentRow {
 
 export default function AuthorityIncidentsPage() {
   const [incidents, setIncidents] = useState<IncidentRow[]>([]);
+  const [reportsByIncident, setReportsByIncident] = useState<
+    Record<string, LinkedReportRow[]>
+  >({});
+  const [expandedReports, setExpandedReports] = useState<Record<string, boolean>>({});
   const [departments, setDepartments] = useState<DepartmentRow[]>([]);
   const [edits, setEdits] = useState<
     Record<
@@ -47,20 +63,34 @@ export default function AuthorityIncidentsPage() {
   const load = useCallback(async () => {
     const supabase = createSupabaseBrowserClient();
     if (!supabase) return;
-    const [incRes, deptRes] = await Promise.all([
+    const [incRes, deptRes, compRes] = await Promise.all([
       supabase
         .from("incidents")
         .select(
-          "id, title, locality, status, priority_level, primary_department_id, report_count, unique_citizens, community_confirmations, created_at"
+          "id, title, locality, status, priority_level, priority_score, primary_department_id, report_count, unique_citizens, community_confirmations, is_demo, created_at"
         )
         .order("created_at", { ascending: false })
         .limit(50),
       supabase.from("departments").select("id, name").order("name"),
+      supabase
+        .from("complaints")
+        .select("id, tracking_id, description, language_code, status, matched_incident_id, created_at")
+        .not("matched_incident_id", "is", null)
+        .order("created_at", { ascending: true })
+        .limit(300),
     ]);
 
     const list = (incRes.data as IncidentRow[]) ?? [];
     setIncidents(list);
     setDepartments((deptRes.data as DepartmentRow[]) ?? []);
+
+    const grouped: Record<string, LinkedReportRow[]> = {};
+    for (const c of (compRes.data as LinkedReportRow[]) ?? []) {
+      if (!c.matched_incident_id) continue;
+      if (!grouped[c.matched_incident_id]) grouped[c.matched_incident_id] = [];
+      grouped[c.matched_incident_id].push(c);
+    }
+    setReportsByIncident(grouped);
 
     const initialEdits: Record<
       string,
@@ -133,23 +163,103 @@ export default function AuthorityIncidentsPage() {
           <div className="space-y-4">
             {incidents.map((inc) => {
               const edit = edits[inc.id];
+              const linkedReports = reportsByIncident[inc.id] ?? [];
+              const languages = Array.from(
+                new Set(linkedReports.map((r) => r.language_code.toUpperCase()))
+              );
+              const duplicatesConsolidated = Math.max(0, inc.report_count - 1);
+              const firstReport = linkedReports[0]?.created_at ?? inc.created_at;
+              const latestReport =
+                linkedReports[linkedReports.length - 1]?.created_at ?? inc.created_at;
+              const showOriginal = Boolean(expandedReports[inc.id]);
               return (
                 <Card key={inc.id}>
                   <CardContent className="p-5 space-y-4">
                     <div className="flex flex-wrap items-start justify-between gap-2">
                       <div>
-                        <h3 className="font-bold text-base text-[#0B1F3A] dark:text-white">
-                          {inc.title}
-                        </h3>
-                        <p className="text-xs text-[#475569] dark:text-slate-300 flex items-center gap-1 mt-0.5">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <h3 className="font-bold text-base text-[#0B1F3A] dark:text-white">
+                            {inc.title}
+                          </h3>
+                          {inc.is_demo && <Badge variant="demo">Demo</Badge>}
+                        </div>
+                        <p className="text-xs text-[#475569] dark:text-slate-300 flex flex-wrap items-center gap-1.5 mt-0.5">
                           <MapPin className="h-3.5 w-3.5 text-[#0D9488]" />
-                          {inc.locality} • {inc.report_count} report(s) • {inc.unique_citizens} unique citizen(s) • {formatShortDate(inc.created_at)}
+                          <span>{inc.locality}</span>
+                          <span>• {inc.report_count} report(s)</span>
+                          <span>• {inc.unique_citizens} unique citizen(s)</span>
+                          {duplicatesConsolidated > 0 && (
+                            <span>• {duplicatesConsolidated} duplicate(s) consolidated</span>
+                          )}
+                          <span>• Priority score: {inc.priority_score}</span>
+                        </p>
+                        <p className="text-[11px] text-[#64748B] mt-1 flex flex-wrap items-center gap-2">
+                          <span>First: {formatShortDate(firstReport)}</span>
+                          <span>• Latest: {formatShortDate(latestReport)}</span>
+                          {languages.length > 0 && (
+                            <span>• Languages: {languages.join(", ")}</span>
+                          )}
                         </p>
                       </div>
-                      <Badge variant={getStatusBadgeVariant(inc.status)}>
-                        {STATUS_LABELS[inc.status] || inc.status}
-                      </Badge>
+                      <div className="flex items-center gap-2">
+                        {linkedReports.length > 0 && (
+                          <Button
+                            type="button"
+                            size="sm"
+                            variant="outline"
+                            onClick={() =>
+                              setExpandedReports((prev) => ({
+                                ...prev,
+                                [inc.id]: !prev[inc.id],
+                              }))
+                            }
+                          >
+                            {showOriginal ? (
+                              <ChevronUp className="h-3.5 w-3.5" />
+                            ) : (
+                              <ChevronDown className="h-3.5 w-3.5" />
+                            )}
+                            <span>View Original Reports ({linkedReports.length})</span>
+                          </Button>
+                        )}
+                        <Badge variant={getStatusBadgeVariant(inc.status)}>
+                          {STATUS_LABELS[inc.status] || inc.status}
+                        </Badge>
+                      </div>
                     </div>
+
+                    {showOriginal && linkedReports.length > 0 && (
+                      <div className="rounded-xl border border-[#E2E8F0] dark:border-[#1E324D] bg-[#F8FAFC] dark:bg-[#0F1D30] p-3.5 space-y-2">
+                        <p className="text-xs font-semibold text-[#0B1F3A] dark:text-slate-200">
+                          Original Citizen Reports ({linkedReports.length})
+                        </p>
+                        <div className="space-y-2">
+                          {linkedReports.map((rep) => (
+                            <div
+                              key={rep.id}
+                              className="rounded-lg border border-[#E2E8F0] dark:border-[#1E324D] bg-white dark:bg-[#0B1626] p-2.5 text-xs space-y-1"
+                            >
+                              <div className="flex flex-wrap items-center justify-between gap-2">
+                                <div className="flex items-center gap-2">
+                                  <span className="font-mono font-bold text-[#2563EB]">
+                                    {rep.tracking_id || rep.id.slice(0, 8)}
+                                  </span>
+                                  <Badge variant="default">
+                                    {rep.language_code.toUpperCase()}
+                                  </Badge>
+                                </div>
+                                <span className="text-[11px] text-[#64748B]">
+                                  {formatShortDate(rep.created_at)}
+                                </span>
+                              </div>
+                              <p className="text-[#0F172A] dark:text-slate-200">
+                                {rep.description}
+                              </p>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    )}
 
                     {edit && (
                       <div className="grid grid-cols-1 gap-3 pt-3 border-t border-[#E2E8F0] dark:border-[#1E324D] sm:grid-cols-2 lg:grid-cols-4">

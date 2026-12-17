@@ -24,8 +24,16 @@ export function relatedDepartments(name: CivicDepartment) {
 }
 
 const localityGroups = [
-  ["powai", "पवई", "पवई मुंबई", "powai mumbai"],
-  ["iit bombay", "iitb", "आईआईटी बॉम्बे", "आयआयटी मुंबई", "iit bombay powai"],
+  ["powai", "पवई", "पवई मुंबई", "powai mumbai", "પવઈ", "பவாய்"],
+  ["iit bombay", "iitb", "आईआईटी बॉम्बे", "आयआयटी मुंबई", "iit bombay powai", "આઈઆઈટી બોમ્બે", "ஐஐடி பாம்பே"],
+  [
+    "hostel 12 iit bombay mumbai",
+    "hostel 12 iit bombay",
+    "हॉस्टल 12 आईआईटी बॉम्बे मुंबई",
+    "होस्टेल 12 आयआयटी मुंबई",
+    "હોસ્ટેલ 12 આઈઆઈટી બોમ્બે મુંબઈ",
+    "ஹாஸ்டல் 12 ஐஐடி பாம்பே மும்பை",
+  ],
   ["andheri", "अंधेरी"], ["dadar", "दादर"], ["bandra", "बांद्रा", "वांद्रे"]
 ];
 function canonical(value: string) {

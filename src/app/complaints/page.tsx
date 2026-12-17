@@ -32,6 +32,8 @@ interface ComplaintItem {
   locality: string;
   status: string;
   recommended_department_id: string | null;
+  matched_incident_id: string | null;
+  is_demo: boolean;
   created_at: string;
 }
 
@@ -72,7 +74,7 @@ export default function MyComplaintsPage() {
         supabase
           .from("complaints")
           .select(
-            "id, tracking_id, title, description, language_code, locality, status, recommended_department_id, created_at"
+            "id, tracking_id, title, description, language_code, locality, status, recommended_department_id, matched_incident_id, is_demo, created_at"
           )
           .eq("citizen_id", user.id)
           .order("created_at", { ascending: false }),
@@ -264,10 +266,22 @@ export default function MyComplaintsPage() {
                           {c.tracking_id || c.id.slice(0, 8)}
                         </Link>
                       </td>
-                      <td className="p-4 max-w-[260px] truncate font-medium text-[#0B1F3A] dark:text-white">
-                        <Link href={`/complaints/${c.id}`} className="hover:underline">
+                      <td className="p-4 max-w-[260px] font-medium text-[#0B1F3A] dark:text-white">
+                        <Link href={`/complaints/${c.id}`} className="hover:underline block truncate">
                           {c.title || c.description}
                         </Link>
+                        <div className="mt-1 flex flex-wrap items-center gap-1.5">
+                          <Badge variant="default">{c.language_code.toUpperCase()}</Badge>
+                          {c.status === "grouped" && (
+                            <Badge variant="primary">Grouped with Existing Incident</Badge>
+                          )}
+                          {c.matched_incident_id && (
+                            <span className="font-mono text-[10px] text-[#64748B]">
+                              INC-{c.matched_incident_id.slice(0, 8).toUpperCase()}
+                            </span>
+                          )}
+                          {c.is_demo && <Badge variant="demo">Demo</Badge>}
+                        </div>
                       </td>
                       <td className="p-4 text-xs text-[#475569] dark:text-slate-300">
                         {(c.recommended_department_id &&
@@ -301,13 +315,27 @@ export default function MyComplaintsPage() {
                       <span className="font-mono text-xs font-semibold text-[#2563EB]">
                         {c.tracking_id || c.id.slice(0, 8)}
                       </span>
-                      <Badge variant={getStatusBadgeVariant(c.status)}>
-                        {STATUS_LABELS[c.status] || c.status}
-                      </Badge>
+                      <div className="flex items-center gap-1.5">
+                        {c.is_demo && <Badge variant="demo">Demo</Badge>}
+                        <Badge variant={getStatusBadgeVariant(c.status)}>
+                          {STATUS_LABELS[c.status] || c.status}
+                        </Badge>
+                      </div>
                     </div>
                     <p className="text-sm font-bold text-[#0B1F3A] dark:text-white line-clamp-2">
                       {c.title || c.description}
                     </p>
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <Badge variant="default">{c.language_code.toUpperCase()}</Badge>
+                      {c.status === "grouped" && (
+                        <Badge variant="primary">Grouped with Existing Incident</Badge>
+                      )}
+                      {c.matched_incident_id && (
+                        <span className="font-mono text-[10px] text-[#64748B]">
+                          INC-{c.matched_incident_id.slice(0, 8).toUpperCase()}
+                        </span>
+                      )}
+                    </div>
                     <p className="text-xs text-[#475569] dark:text-slate-300 flex items-center gap-1">
                       <MapPin className="h-3 w-3 text-[#0D9488]" />
                       {c.locality}
