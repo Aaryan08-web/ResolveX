@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="238" viewBox="0 0 1100 238" role="img" aria-labelledby="t">
+<title id="t">Correct department predictions on 108 queries. Param 2 scored 94 and keywords scored 36.</title>
+<rect width="1100" height="238" rx="18" fill="#0c213c"/>
+<g font-family="Arial, sans-serif" fill="white">
+<text x="38" y="48" font-size="26" font-weight="bold">Department routing accuracy</text>
+<text x="1060" y="48" text-anchor="end" font-size="20" fill="#b4cde4">108 queries across 3 languages</text>
+<g transform="translate(38 86)" font-size="23"><text y="24">Param 2</text><rect x="155" width="648" height="30" rx="7" fill="#243d58"/><rect x="155" width="564" height="30" rx="7" fill="#65ead2"/><text x="830" y="24" font-weight="bold" fill="#65ead2">87.04%</text><text x="1022" y="24" text-anchor="end">94/108</text></g>
+<g transform="translate(38 152)" font-size="23"><text y="24">Keywords</text><rect x="155" width="648" height="30" rx="7" fill="#243d58"/><rect x="155" width="216" height="30" rx="7" fill="#ffca73"/><text x="830" y="24" font-weight="bold" fill="#ffca73">33.33%</text><text x="1022" y="24" text-anchor="end">36/108</text></g>
+</g></svg>

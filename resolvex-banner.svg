@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="330" viewBox="0 0 1200 330" role="img" aria-labelledby="t d">
+<title id="t">ResolveX — From Complaints to Change.</title>
+<desc id="d">Three reports in English, Hindi and Marathi converge on a single civic incident.</desc>
+<defs>
+  <linearGradient id="bg"><stop stop-color="#081633"/><stop offset="1" stop-color="#103f52"/></linearGradient>
+  <pattern id="grid" width="34" height="34" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.5" fill="#94dfed" opacity=".18"/></pattern>
+</defs>
+<rect width="1200" height="330" rx="24" fill="url(#bg)"/>
+<rect x="600" width="600" height="330" rx="24" fill="url(#grid)"/>
+<g font-family="Arial, sans-serif">
+<text x="62" y="65" fill="#65ead2" font-size="17" font-weight="bold" letter-spacing="3">BHARATGEN EMBEDDATHON 2026</text>
+<text x="55" y="174" fill="white" font-size="110" font-weight="bold" letter-spacing="-5">Resolve<tspan fill="#65ead2">X</tspan></text>
+<text x="62" y="228" fill="#f0f8ff" font-size="35">From Complaints to Change.</text>
+<text x="63" y="282" fill="#b4cde4" font-size="20">Team TechSpark   ·   Techfest, IIT Bombay   ·   PS 03</text>
+<g fill="none" stroke="#6ae5d0" stroke-width="3">
+<path d="M730 71 C855 71 805 165 925 165 M730 165 H925 M730 259 C855 259 805 165 925 165"/>
+<circle cx="1012" cy="165" r="112" opacity=".25"/><circle cx="1012" cy="165" r="90" fill="#0c2c43"/>
+</g>
+<g transform="translate(654 43)"><path d="M12 0H72Q84 0 84 12V44Q84 56 72 56H28L11 68V56Q0 56 0 44V12Q0 0 12 0Z" fill="#153d59" stroke="#9de1f6" stroke-width="2"/><text x="42" y="37" text-anchor="middle" fill="white" font-size="25" font-weight="bold">EN</text></g>
+<g transform="translate(654 137)"><path d="M12 0H72Q84 0 84 12V44Q84 56 72 56H28L11 68V56Q0 56 0 44V12Q0 0 12 0Z" fill="#153d59" stroke="#9de1f6" stroke-width="2"/><text x="42" y="37" text-anchor="middle" fill="white" font-size="25" font-weight="bold">HI</text></g>
+<g transform="translate(654 231)"><path d="M12 0H72Q84 0 84 12V44Q84 56 72 56H28L11 68V56Q0 56 0 44V12Q0 0 12 0Z" fill="#153d59" stroke="#9de1f6" stroke-width="2"/><text x="42" y="37" text-anchor="middle" fill="white" font-size="25" font-weight="bold">MR</text></g>
+<circle cx="861" cy="165" r="7" fill="#ffca73"/>
+<path fill="#65ead2" d="M1012 222Q964 174 964 145A48 48 0 1 1 1060 145Q1060 174 1012 222Z"/>
+<path stroke="#092b41" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M991 145l14 14 28-30"/>
+</g></svg>
