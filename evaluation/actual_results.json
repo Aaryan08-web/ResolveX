@@ -1,5 +1,104 @@
 {
-  "status": "not_yet_executed",
-  "note": "No fictional results are recorded. Authentic Param 2 Embedding 1B outputs and latencies will be stored here after Phase 3 integration.",
-  "results": []
+  "status": "measured_live",
+  "measuredAt": "2026-12-17T09:36:00.364Z",
+  "model": "param2-embedding",
+  "dimension": 2048,
+  "apiVerification": {
+    "complaintsBatchHttpStatus": 200,
+    "complaintsBatchLatencyMs": 1531,
+    "departmentsBatchHttpStatus": 200,
+    "departmentsBatchLatencyMs": 814,
+    "batchSupported": true,
+    "dimensionsParamSupported": true
+  },
+  "crossLanguageRelatedPairs": [
+    {
+      "pair": "EN Water <-> HI Water",
+      "similarity": 0.9175
+    },
+    {
+      "pair": "EN Water <-> MR Water",
+      "similarity": 0.9206
+    },
+    {
+      "pair": "HI Water <-> MR Water",
+      "similarity": 0.9903
+    }
+  ],
+  "unrelatedComparisonPairs": [
+    {
+      "pair": "EN Water <-> Garbage",
+      "similarity": 0.5812
+    },
+    {
+      "pair": "EN Water <-> Streetlight",
+      "similarity": 0.5796
+    },
+    {
+      "pair": "EN Water <-> Potholes",
+      "similarity": 0.5259
+    }
+  ],
+  "departmentRoutingResults": [
+    {
+      "id": "water_en",
+      "language": "English",
+      "text": "No water supply in Powai for three days.",
+      "primaryDepartment": "Water Supply",
+      "primarySimilarity": 0.6903,
+      "secondaryDepartment": "Public Health and Hygiene",
+      "secondarySimilarity": 0.5687,
+      "margin": 0.1216
+    },
+    {
+      "id": "water_hi",
+      "language": "Hindi",
+      "text": "पवई में तीन दिनों से पानी नहीं आ रहा है।",
+      "primaryDepartment": "Water Supply",
+      "primarySimilarity": 0.6689,
+      "secondaryDepartment": "Drainage and Sewage",
+      "secondarySimilarity": 0.5887,
+      "margin": 0.0802
+    },
+    {
+      "id": "water_mr",
+      "language": "Marathi",
+      "text": "पवईमध्ये तीन दिवसांपासून पाणी येत नाही.",
+      "primaryDepartment": "Water Supply",
+      "primarySimilarity": 0.6619,
+      "secondaryDepartment": "Drainage and Sewage",
+      "secondarySimilarity": 0.5813,
+      "margin": 0.0806
+    },
+    {
+      "id": "garbage_en",
+      "language": "English",
+      "text": "Garbage has not been collected.",
+      "primaryDepartment": "Sanitation and Waste Management",
+      "primarySimilarity": 0.7735,
+      "secondaryDepartment": "Drainage and Sewage",
+      "secondarySimilarity": 0.6298,
+      "margin": 0.1437
+    },
+    {
+      "id": "streetlight_en",
+      "language": "English",
+      "text": "Streetlight is not working.",
+      "primaryDepartment": "Electricity and Streetlights",
+      "primarySimilarity": 0.7821,
+      "secondaryDepartment": "Public Transport",
+      "secondarySimilarity": 0.6703,
+      "margin": 0.1118
+    },
+    {
+      "id": "potholes_en",
+      "language": "English",
+      "text": "Large potholes on the road.",
+      "primaryDepartment": "Roads and Infrastructure",
+      "primarySimilarity": 0.7895,
+      "secondaryDepartment": "Drainage and Sewage",
+      "secondarySimilarity": 0.6843,
+      "margin": 0.1052
+    }
+  ]
 }

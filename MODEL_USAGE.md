@@ -11,9 +11,10 @@ In strict compliance with **BharatGen Embeddathon 2026** rules:
 
 ResolveX does **not** integrate Param 2 17B, Gemini, OpenAI, Claude, Groq, Shrutam, Patram, Sooktam, Whisper, other embedding models, AI rerankers, AI translation APIs, AI image analysis, or browser speech recognition.
 
-## Phase 1 Implementation Boundary
+## Live API Integration (Verified)
 
 - Location: `src/lib/ai/param2/` (`types.ts`, `configuration.ts`, `similarity.ts`, `client.ts`, `embeddings.ts`)
-- Strictly server-side: credentials (`PARAM2_API_KEY`, `PARAM2_API_URL`, `PARAM2_MODEL`) are never exposed to the browser.
-- When credentials are absent or live API integration is pending (scheduled for Phase 3), `Param2ConfigurationError` is thrown. No fake embeddings are generated, and no substitute model is used.
-- Phase 1 landing page and `/demo` use explicitly labelled **illustrative sample scenarios** (`src/data/demo/mumbai-multilingual-reports.ts` and `src/data/demo/scenarios.ts`) without claiming live Param 2 inference.
+- **Verified Request Format:** `POST` to `PARAM2_API_URL` with `Authorization: Bearer <PARAM2_API_KEY>` and JSON body `{ model: "param2-embedding", input: string | string[], dimensions?: 2048 | 1024 | 512 | 256 }`.
+- **Verified Capabilities:** Default `2048` dimensions, batch `string[]` inputs, and optional `dimensions` parameter (`512`, `2048`) all verified with `HTTP 200`.
+- **Department Caching:** `src/lib/intelligence/department-cache.ts` caches the 9 department vectors in server memory per `model:dimension` key.
+- **Security:** `PARAM2_API_KEY` is read strictly on the server from `.env.local` and never exposed to client browsers or committed to Git.

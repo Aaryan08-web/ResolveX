@@ -9,6 +9,7 @@ import {
   Play,
   ServerOff,
 } from "lucide-react";
+import actualResults from "@/../evaluation/actual_results.json";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -189,6 +190,42 @@ export function EvaluationWorkbench() {
           </div>
         )}
       </form>
+
+      {/* Measured Live Benchmark Summary */}
+      <div className="rounded-2xl border border-[#E2E8F0] dark:border-[#1E324D] bg-white dark:bg-[#0F1D30] p-6 space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h3 className="text-base font-bold text-[#0B1F3A] dark:text-white">
+            Measured Live Benchmark ({actualResults.model}, {actualResults.dimension}d)
+          </h3>
+          <Badge variant="emerald">HTTP {actualResults.apiVerification.complaintsBatchHttpStatus} Verified</Badge>
+        </div>
+
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 text-xs">
+          <div className="rounded-xl border border-[#E2E8F0] dark:border-[#1E324D] p-4 space-y-2">
+            <p className="font-semibold text-[#0B1F3A] dark:text-white">
+              Related Cross-Language Water Complaints (Cosine Similarity)
+            </p>
+            {actualResults.crossLanguageRelatedPairs.map((p) => (
+              <div key={p.pair} className="flex justify-between">
+                <span className="text-[#475569] dark:text-slate-300">{p.pair}</span>
+                <span className="font-mono font-bold text-[#059669]">{p.similarity}</span>
+              </div>
+            ))}
+          </div>
+
+          <div className="rounded-xl border border-[#E2E8F0] dark:border-[#1E324D] p-4 space-y-2">
+            <p className="font-semibold text-[#0B1F3A] dark:text-white">
+              Unrelated Complaints vs. Water (Cosine Similarity)
+            </p>
+            {actualResults.unrelatedComparisonPairs.map((p) => (
+              <div key={p.pair} className="flex justify-between">
+                <span className="text-[#475569] dark:text-slate-300">{p.pair}</span>
+                <span className="font-mono font-bold text-[#475569] dark:text-slate-300">{p.similarity}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
     </div>
   );
 }
