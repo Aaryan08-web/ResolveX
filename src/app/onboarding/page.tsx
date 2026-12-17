@@ -2,13 +2,21 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { ArrowRight, CheckCircle2, Globe2, Loader2, MapPin } from "lucide-react";
+import {
+  AlertCircle,
+  ArrowRight,
+  CheckCircle2,
+  Globe2,
+  Loader2,
+  MapPin,
+} from "lucide-react";
 import { ResolveXLogo } from "@/components/brand";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
+import { buildCitizenProfileUpdate } from "@/lib/supabase/profile";
 import { useLanguage, type Locale } from "@/components/shared/LanguageProvider";
 
 export default function OnboardingPage() {
@@ -38,15 +46,28 @@ export default function OnboardingPage() {
         return;
       }
 
-      if (user.user_metadata?.onboarding_completed) {
+      // Check persisted profile first, falling back to user_metadata
+      const { data: profile } = await supabase
+        .from("profiles")
+        .select("full_name, preferred_language, locality, onboarding_completed")
+        .eq("id", user.id)
+        .maybeSingle();
+
+      if (profile?.onboarding_completed || user.user_metadata?.onboarding_completed) {
         router.replace("/dashboard");
         return;
       }
 
-      setFullName(String(user.user_metadata?.full_name || ""));
-      const lang = user.user_metadata?.preferred_language;
+      setFullName(
+        String(profile?.full_name || user.user_metadata?.full_name || "")
+      );
+      const lang =
+        profile?.preferred_language || user.user_metadata?.preferred_language;
       if (lang === "en" || lang === "hi" || lang === "mr") {
         setPreferredLanguage(lang);
+      }
+      if (profile?.locality) {
+        setLocality(String(profile.locality));
       }
       setLoading(false);
     };
@@ -69,35 +90,63 @@ export default function OnboardingPage() {
     }
 
     setSubmitting(true);
-    const { error: updateError } = await supabase.auth.updateUser({
+
+    const {
+      data: { user },
+      error: userError,
+    } = await supabase.auth.getUser();
+
+    if (userError || !user) {
+      setSubmitting(false);
+      setError("Unable to verify your session. Please sign in again.");
+      return;
+    }
+
+    const profilePayload = buildCitizenProfileUpdate({
+      fullName,
+      preferredLanguage,
+      locality,
+      onboardingCompleted: true,
+    });
+
+    // Persist profile in public.profiles FIRST; do not mark onboarding complete if this fails.
+    const { data: updatedProfile, error: profileError } = await supabase
+      .from("profiles")
+      .update(profilePayload)
+      .eq("id", user.id)
+      .select("id, onboarding_completed")
+      .maybeSingle();
+
+    if (profileError) {
+      setSubmitting(false);
+      setError(
+        `Unable to save your profile: ${profileError.message}. Please ensure database migrations are applied and try again.`
+      );
+      return;
+    }
+
+    if (!updatedProfile || !updatedProfile.onboarding_completed) {
+      setSubmitting(false);
+      setError(
+        "Profile record could not be confirmed in the database. Onboarding was not marked complete."
+      );
+      return;
+    }
+
+    // Only after profile persistence succeeds, sync user_metadata
+    const { error: authUpdateError } = await supabase.auth.updateUser({
       data: {
-        full_name: fullName.trim(),
-        preferred_language: preferredLanguage,
-        locality: locality.trim() || null,
+        full_name: profilePayload.full_name,
+        preferred_language: profilePayload.preferred_language,
+        locality: profilePayload.locality,
         onboarding_completed: true,
       },
     });
 
-    if (updateError) {
+    if (authUpdateError) {
       setSubmitting(false);
-      setError(updateError.message);
+      setError(authUpdateError.message);
       return;
-    }
-
-    // Best-effort sync to public.profiles if migration is applied
-    const {
-      data: { user },
-    } = await supabase.auth.getUser();
-    if (user) {
-      await supabase
-        .from("profiles")
-        .update({
-          full_name: fullName.trim(),
-          preferred_language: preferredLanguage,
-          locality: locality.trim() || null,
-          onboarding_completed: true,
-        })
-        .eq("id", user.id);
     }
 
     setLocale(preferredLanguage);
@@ -133,9 +182,10 @@ export default function OnboardingPage() {
         {error && (
           <div
             role="alert"
-            className="rounded-xl border border-red-200 dark:border-red-900/60 bg-red-50 dark:bg-red-950/30 p-3 text-xs text-[#DC2626] dark:text-red-300"
+            className="flex items-start gap-2.5 rounded-xl border border-red-200 dark:border-red-900/60 bg-red-50 dark:bg-red-950/30 p-3.5 text-xs text-[#DC2626] dark:text-red-300"
           >
-            {error}
+            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
+            <span>{error}</span>
           </div>
         )}
 

@@ -1,8 +1,11 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { createServerClient } from "@supabase/ssr";
 import { getSupabasePublishableKey, getSupabaseUrl } from "@/lib/supabase/config";
-import { resolveUserRole } from "@/lib/permissions/roles";
-import { evaluateRouteAccess } from "@/lib/permissions/route-guard";
+import { isAuthorityRole, resolveUserRole } from "@/lib/permissions/roles";
+import {
+  evaluateRouteAccess,
+  isPrivateCitizenRoute,
+} from "@/lib/permissions/route-guard";
 
 export async function middleware(request: NextRequest) {
   const url = getSupabaseUrl();
@@ -52,7 +55,20 @@ export async function middleware(request: NextRequest) {
   } = await supabase.auth.getUser();
 
   const role = resolveUserRole(user);
-  const onboardingCompleted = Boolean(user?.user_metadata?.onboarding_completed);
+  let onboardingCompleted = Boolean(user?.user_metadata?.onboarding_completed);
+
+  // If citizen is accessing a private citizen route, verify persisted profile onboarding_completed
+  if (user && !isAuthorityRole(role) && isPrivateCitizenRoute(pathname)) {
+    const { data: profile, error: profileError } = await supabase
+      .from("profiles")
+      .select("onboarding_completed")
+      .eq("id", user.id)
+      .maybeSingle();
+
+    if (!profileError && profile) {
+      onboardingCompleted = Boolean(profile.onboarding_completed);
+    }
+  }
 
   const decision = evaluateRouteAccess({
     pathname,

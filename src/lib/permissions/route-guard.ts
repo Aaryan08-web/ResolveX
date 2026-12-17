@@ -34,6 +34,7 @@ export interface RouteDecision {
  * - Never allows access to private citizen or authority routes when Supabase is unconfigured.
  * - Keeps public landing, demo, legal, and auth pages accessible.
  * - Enforces role separation between citizen and authority portals.
+ * - Enforces first-time onboarding for incomplete citizen accounts and prevents repeated onboarding.
  */
 export function evaluateRouteAccess(params: {
   pathname: string;
@@ -78,6 +79,19 @@ export function evaluateRouteAccess(params: {
     return {
       allowed: false,
       redirectTo: "/dashboard",
+    };
+  }
+
+  // Enforce onboarding for incomplete citizen accounts accessing protected citizen routes
+  if (
+    isCitizenPrivate &&
+    !isAuthorityRole(role) &&
+    !onboardingCompleted &&
+    pathname !== "/onboarding"
+  ) {
+    return {
+      allowed: false,
+      redirectTo: "/onboarding",
     };
   }
 

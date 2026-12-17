@@ -1,4 +1,5 @@
 -- ResolveX Initial Schema Migration (PostgreSQL + pgvector + RLS)
+-- Idempotent & ready for execution in the Supabase SQL Editor.
 -- Strictly enforces citizen privacy, role separation, and single-model Param 2 vector storage.
 
 CREATE EXTENSION IF NOT EXISTS "pgcrypto";
@@ -59,6 +60,37 @@ DROP TRIGGER IF EXISTS on_auth_user_created ON auth.users;
 CREATE TRIGGER on_auth_user_created
   AFTER INSERT ON auth.users
   FOR EACH ROW EXECUTE FUNCTION public.handle_new_user();
+
+-- Defense-in-depth trigger preventing non-authority users from altering role or department_id
+CREATE OR REPLACE FUNCTION public.enforce_profile_immutable_columns()
+RETURNS trigger
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = public
+AS $$
+BEGIN
+  IF auth.role() = 'authenticated' AND NOT public.is_authority() THEN
+    IF NEW.role IS DISTINCT FROM OLD.role THEN
+      RAISE EXCEPTION 'Citizens cannot modify role.';
+    END IF;
+    IF NEW.department_id IS DISTINCT FROM OLD.department_id THEN
+      RAISE EXCEPTION 'Citizens cannot modify department_id.';
+    END IF;
+  END IF;
+  NEW.updated_at = now();
+  RETURN NEW;
+END;
+$$;
+
+DROP TRIGGER IF EXISTS trg_profiles_immutable_columns ON public.profiles;
+CREATE TRIGGER trg_profiles_immutable_columns
+  BEFORE UPDATE ON public.profiles
+  FOR EACH ROW EXECUTE FUNCTION public.enforce_profile_immutable_columns();
+
+-- Column-level privilege restriction on public.profiles
+REVOKE UPDATE ON public.profiles FROM authenticated;
+GRANT UPDATE (full_name, preferred_language, locality, onboarding_completed, updated_at)
+  ON public.profiles TO authenticated;
 
 -- 2. Civic Departments
 CREATE TABLE IF NOT EXISTS public.departments (
@@ -136,13 +168,29 @@ CREATE TABLE IF NOT EXISTS public.incident_members (
   PRIMARY KEY (incident_id, complaint_id)
 );
 
--- 7. Community Confirmations (prevents duplicate confirmations by the same citizen)
+-- 7. Community Confirmations (one per citizen; citizen_id protected by RLS)
 CREATE TABLE IF NOT EXISTS public.community_confirmations (
   incident_id uuid NOT NULL REFERENCES public.incidents(id) ON DELETE CASCADE,
   citizen_id uuid NOT NULL REFERENCES public.profiles(id) ON DELETE CASCADE,
   created_at timestamptz NOT NULL DEFAULT now(),
   PRIMARY KEY (incident_id, citizen_id)
 );
+
+-- Safe aggregate RPC exposing confirmation counts without exposing citizen_id
+CREATE OR REPLACE FUNCTION public.get_incident_confirmation_count(target_incident_id uuid)
+RETURNS bigint
+LANGUAGE sql
+STABLE
+SECURITY DEFINER
+SET search_path = public
+AS $$
+  SELECT COUNT(*)::bigint
+  FROM public.community_confirmations
+  WHERE incident_id = target_incident_id;
+$$;
+
+REVOKE ALL ON FUNCTION public.get_incident_confirmation_count(uuid) FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION public.get_incident_confirmation_count(uuid) TO authenticated;
 
 -- 8. Historical Resolutions & Embeddings
 CREATE TABLE IF NOT EXISTS public.resolutions (
@@ -208,6 +256,7 @@ CREATE INDEX IF NOT EXISTS idx_complaints_citizen_id ON public.complaints(citize
 CREATE INDEX IF NOT EXISTS idx_complaints_locality ON public.complaints(locality);
 CREATE INDEX IF NOT EXISTS idx_incidents_locality_status ON public.incidents(locality, status);
 CREATE INDEX IF NOT EXISTS idx_notifications_user_read ON public.notifications(user_id, read);
+CREATE INDEX IF NOT EXISTS idx_status_history_incident ON public.status_history(incident_id);
 
 -- Enable Row Level Security (RLS) on all tables
 ALTER TABLE public.profiles ENABLE ROW LEVEL SECURITY;
@@ -224,81 +273,160 @@ ALTER TABLE public.status_history ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.notifications ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.audit_logs ENABLE ROW LEVEL SECURITY;
 
--- RLS Policies
--- Profiles: users read/update own profile only (role cannot be self-escalated)
+-- RLS Policies (idempotent with DROP POLICY IF EXISTS)
+DROP POLICY IF EXISTS "Users read own profile" ON public.profiles;
 CREATE POLICY "Users read own profile"
   ON public.profiles FOR SELECT
   USING (auth.uid() = id OR public.is_authority());
 
+DROP POLICY IF EXISTS "Users update own non-role profile fields" ON public.profiles;
 CREATE POLICY "Users update own non-role profile fields"
   ON public.profiles FOR UPDATE
   USING (auth.uid() = id)
-  WITH CHECK (auth.uid() = id AND role = (SELECT p.role FROM public.profiles p WHERE p.id = auth.uid()));
+  WITH CHECK (
+    auth.uid() = id
+    AND role = (SELECT p.role FROM public.profiles p WHERE p.id = auth.uid())
+    AND department_id IS NOT DISTINCT FROM (SELECT p.department_id FROM public.profiles p WHERE p.id = auth.uid())
+  );
 
--- Departments: readable by authenticated users
+DROP POLICY IF EXISTS "Departments readable by authenticated users" ON public.departments;
 CREATE POLICY "Departments readable by authenticated users"
   ON public.departments FOR SELECT
   USING (auth.role() = 'authenticated');
 
--- Incidents: readable by authenticated users; writable by authorities
+DROP POLICY IF EXISTS "Incidents readable by authenticated users" ON public.incidents;
 CREATE POLICY "Incidents readable by authenticated users"
   ON public.incidents FOR SELECT
   USING (auth.role() = 'authenticated');
 
+DROP POLICY IF EXISTS "Authorities manage incidents" ON public.incidents;
 CREATE POLICY "Authorities manage incidents"
   ON public.incidents FOR ALL
   USING (public.is_authority())
   WITH CHECK (public.is_authority());
 
--- Complaints: citizens manage their own; authorities can read all
+DROP POLICY IF EXISTS "Citizens read own complaints or authority reads all" ON public.complaints;
 CREATE POLICY "Citizens read own complaints or authority reads all"
   ON public.complaints FOR SELECT
   USING (auth.uid() = citizen_id OR public.is_authority());
 
+DROP POLICY IF EXISTS "Citizens insert own complaints" ON public.complaints;
 CREATE POLICY "Citizens insert own complaints"
   ON public.complaints FOR INSERT
   WITH CHECK (auth.uid() = citizen_id);
 
--- Community confirmations: one per citizen
-CREATE POLICY "Authenticated users read confirmations"
-  ON public.community_confirmations FOR SELECT
-  USING (auth.role() = 'authenticated');
+-- incident_members: citizens see/link only their own complaints; authorities manage all
+DROP POLICY IF EXISTS "Read own incident links or authority reads all" ON public.incident_members;
+CREATE POLICY "Read own incident links or authority reads all"
+  ON public.incident_members FOR SELECT
+  USING (
+    public.is_authority()
+    OR EXISTS (
+      SELECT 1 FROM public.complaints c
+      WHERE c.id = complaint_id AND c.citizen_id = auth.uid()
+    )
+  );
 
+DROP POLICY IF EXISTS "Citizens link own complaints to incidents" ON public.incident_members;
+CREATE POLICY "Citizens link own complaints to incidents"
+  ON public.incident_members FOR INSERT
+  WITH CHECK (
+    public.is_authority()
+    OR EXISTS (
+      SELECT 1 FROM public.complaints c
+      WHERE c.id = complaint_id AND c.citizen_id = auth.uid()
+    )
+  );
+
+DROP POLICY IF EXISTS "Authorities update or delete incident links" ON public.incident_members;
+CREATE POLICY "Authorities update or delete incident links"
+  ON public.incident_members FOR UPDATE
+  USING (public.is_authority())
+  WITH CHECK (public.is_authority());
+
+-- community_confirmations: protect citizen_id (read own row or authority only)
+DROP POLICY IF EXISTS "Authenticated users read confirmations" ON public.community_confirmations;
+DROP POLICY IF EXISTS "Citizens read own confirmation or authority reads all" ON public.community_confirmations;
+CREATE POLICY "Citizens read own confirmation or authority reads all"
+  ON public.community_confirmations FOR SELECT
+  USING (auth.uid() = citizen_id OR public.is_authority());
+
+DROP POLICY IF EXISTS "Citizens insert own confirmation" ON public.community_confirmations;
 CREATE POLICY "Citizens insert own confirmation"
   ON public.community_confirmations FOR INSERT
   WITH CHECK (auth.uid() = citizen_id);
 
+-- status_history: authenticated read, authority-only insert
+DROP POLICY IF EXISTS "Authenticated users read status history" ON public.status_history;
+CREATE POLICY "Authenticated users read status history"
+  ON public.status_history FOR SELECT
+  USING (auth.role() = 'authenticated');
+
+DROP POLICY IF EXISTS "Authorities insert status history" ON public.status_history;
+CREATE POLICY "Authorities insert status history"
+  ON public.status_history FOR INSERT
+  WITH CHECK (public.is_authority());
+
 -- Resolutions & verifications
+DROP POLICY IF EXISTS "Authenticated users read resolutions" ON public.resolutions;
 CREATE POLICY "Authenticated users read resolutions"
   ON public.resolutions FOR SELECT
   USING (auth.role() = 'authenticated');
 
+DROP POLICY IF EXISTS "Authorities manage resolutions" ON public.resolutions;
 CREATE POLICY "Authorities manage resolutions"
   ON public.resolutions FOR ALL
   USING (public.is_authority())
   WITH CHECK (public.is_authority());
 
+DROP POLICY IF EXISTS "Citizens read own verifications or authority reads all" ON public.resolution_verifications;
+CREATE POLICY "Citizens read own verifications or authority reads all"
+  ON public.resolution_verifications FOR SELECT
+  USING (auth.uid() = citizen_id OR public.is_authority());
+
+DROP POLICY IF EXISTS "Citizens submit own resolution verification" ON public.resolution_verifications;
 CREATE POLICY "Citizens submit own resolution verification"
   ON public.resolution_verifications FOR INSERT
   WITH CHECK (auth.uid() = citizen_id);
 
+DROP POLICY IF EXISTS "Users read own notifications" ON public.notifications;
 CREATE POLICY "Users read own notifications"
   ON public.notifications FOR SELECT
   USING (auth.uid() = user_id);
 
+DROP POLICY IF EXISTS "Users update own notifications" ON public.notifications;
 CREATE POLICY "Users update own notifications"
   ON public.notifications FOR UPDATE
   USING (auth.uid() = user_id);
 
--- Audit logs & embeddings: authority/server-only read
+DROP POLICY IF EXISTS "Authorities read audit logs" ON public.audit_logs;
 CREATE POLICY "Authorities read audit logs"
   ON public.audit_logs FOR SELECT
   USING (public.is_authority());
 
+DROP POLICY IF EXISTS "Authorities read complaint embeddings" ON public.complaint_embeddings;
 CREATE POLICY "Authorities read complaint embeddings"
   ON public.complaint_embeddings FOR SELECT
   USING (public.is_authority());
 
+DROP POLICY IF EXISTS "Authorities read resolution embeddings" ON public.resolution_embeddings;
 CREATE POLICY "Authorities read resolution embeddings"
   ON public.resolution_embeddings FOR SELECT
   USING (public.is_authority());
+
+-- Safe idempotent backfill for existing authenticated users without profile rows
+INSERT INTO public.profiles (id, full_name, preferred_language, role, onboarding_completed)
+SELECT
+  u.id,
+  COALESCE(u.raw_user_meta_data ->> 'full_name', ''),
+  CASE
+    WHEN (u.raw_user_meta_data ->> 'preferred_language') IN ('en', 'hi', 'mr')
+      THEN u.raw_user_meta_data ->> 'preferred_language'
+    ELSE 'en'
+  END,
+  'citizen',
+  COALESCE((u.raw_user_meta_data ->> 'onboarding_completed')::boolean, false)
+FROM auth.users u
+LEFT JOIN public.profiles p ON p.id = u.id
+WHERE p.id IS NULL
+ON CONFLICT (id) DO NOTHING;
