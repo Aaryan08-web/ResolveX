@@ -1,0 +1,270 @@
+{
+  "meta": {
+    "title": "JanSetu — Multilingual Civic Intelligence & Accountability Platform",
+    "description": "Every Voice Connected. Every Problem Understood. Report civic issues in your language, connect with your community, and track transparent resolution."
+  },
+  "nav": {
+    "home": "Home",
+    "howItWorks": "How It Works",
+    "features": "Features",
+    "civicIntelligence": "Civic Intelligence",
+    "about": "About",
+    "signIn": "Sign In",
+    "reportIssue": "Report an Issue",
+    "language": "Language",
+    "theme": "Toggle theme",
+    "menu": "Open navigation menu"
+  },
+  "hero": {
+    "badge": "Powered by BharatGen Param 2 Embedding",
+    "headlinePart1": "Your City.",
+    "headlinePart2": "Your Voice.",
+    "headlineAccent": "Connected.",
+    "description": "Report civic issues in your own language, connect with others facing the same problem, and track every step towards resolution.",
+    "primaryCta": "Report an Issue",
+    "secondaryCta": "Explore Live Demo",
+    "trackComplaint": "Track a Complaint",
+    "authoritySignIn": "Authority Sign In",
+    "trust1": "Multilingual Access",
+    "trust2": "Transparent Tracking",
+    "trust3": "Community Powered",
+    "demoLabel": "Illustrative Demo",
+    "demoCaption": "Visual preview using sample multi-language reports — not a live Param 2 inference.",
+    "sharedIncidentTitle": "Water Supply Interruption",
+    "sharedIncidentLocation": "Hadapsar, Pune",
+    "sharedIncidentCount": "3 related reports",
+    "sharedIncidentDept": "Water Supply Department",
+    "sharedIncidentStatus": "Under Review"
+  },
+  "demo": {
+    "eyebrow": "Cross-Language Civic Matching",
+    "heading": "Different Languages. One Shared Problem.",
+    "description": "See how JanSetu connects civic reports across languages and helps communities act together.",
+    "illustrativeBadge": "Illustrative Demonstration — Predefined Sample Scenarios",
+    "selectScenario": "Select a civic scenario",
+    "incomingReports": "Citizen Reports in Multiple Languages",
+    "matchedIncident": "Connected Shared Incident",
+    "suggestedDept": "Suggested Department",
+    "locality": "Related Locality",
+    "matchingExplanation": "Why JanSetu groups these reports",
+    "cta": "Try Reporting an Issue",
+    "openFullDemo": "Open Standalone Demo"
+  },
+  "howItWorks": {
+    "eyebrow": "Workflow",
+    "heading": "From Report to Resolution",
+    "description": "A transparent five-step civic journey designed for clarity across every language and device.",
+    "steps": [
+      {
+        "title": "Describe Your Problem",
+        "description": "Report an issue in the language you are comfortable with."
+      },
+      {
+        "title": "Discover Related Reports",
+        "description": "Find other citizens facing a similar problem."
+      },
+      {
+        "title": "Reach the Right Department",
+        "description": "JanSetu recommends the relevant civic authority."
+      },
+      {
+        "title": "Track Progress",
+        "description": "Follow updates and resolution activity."
+      },
+      {
+        "title": "Verify the Outcome",
+        "description": "Confirm whether the problem has been resolved."
+      }
+    ]
+  },
+  "features": {
+    "eyebrow": "Core Capabilities",
+    "heading": "Smarter Civic Services for Everyone",
+    "description": "Built around Param 2 semantic understanding and deterministic civic workflows. Features marked as preview are scheduled across upcoming phases.",
+    "previewTag": "Architecture Preview",
+    "items": [
+      {
+        "title": "Multilingual Reporting",
+        "description": "Submit civic issues naturally in English, Hindi, or Marathi without knowing department names or technical terms."
+      },
+      {
+        "title": "Intelligent Department Routing",
+        "description": "Recommends primary and secondary civic departments using semantic representations and reviewable routing rules."
+      },
+      {
+        "title": "Duplicate Complaint Discovery",
+        "description": "Surfaces potentially identical incidents across languages using semantic, location, and time signals—never auto-merging without review."
+      },
+      {
+        "title": "Community Incident Groups",
+        "description": "Links related citizen reports into a shared incident while preserving each original complaint and preventing duplicate confirmations."
+      },
+      {
+        "title": "Resolution Memory",
+        "description": "Retrieves verified historical resolutions from similar past incidents with original records and sources."
+      },
+      {
+        "title": "Citizen Verification",
+        "description": "Allows citizens to confirm or dispute marked resolutions and attach follow-up evidence for review."
+      },
+      {
+        "title": "Geographic Intelligence",
+        "description": "Interactive locality-level maps showing incident clusters while protecting precise residential addresses."
+      },
+      {
+        "title": "Emerging Issue Detection",
+        "description": "Uses statistical trend analysis over time windows and localities to flag unusual spikes for authority review."
+      }
+    ]
+  },
+  "intelligence": {
+    "eyebrow": "Single-Model Architecture",
+    "heading": "Every Report Makes the System Smarter.",
+    "description": "JanSetu uses BharatGen Param 2 Embedding as its sole semantic engine. One compact vector representation supports six distinct civic workflows through deterministic mathematics and application logic—without retraining the model on citizen complaints.",
+    "centerNode": "Param 2 Embedding",
+    "nodes": [
+      "Complaint Matching",
+      "Department Routing",
+      "Incident Grouping",
+      "Resolution Retrieval",
+      "Recurrence Detection",
+      "Emerging Trends"
+    ],
+    "cta": "Explore Our Technology",
+    "accessibleAlt": "Architecture diagram showing BharatGen Param 2 Embedding at the center connected to six deterministic civic intelligence workflows: Complaint Matching, Department Routing, Incident Grouping, Resolution Retrieval, Recurrence Detection, and Emerging Trends."
+  },
+  "showcase": {
+    "eyebrow": "Dual Experience",
+    "heading": "Designed for Citizens and Civic Authorities",
+    "description": "One shared source of truth with role-appropriate tools for transparent reporting and accountable resolution.",
+    "previewBadge": "Product Preview — Phase 4 & 5",
+    "citizenTab": "For Citizens",
+    "authorityTab": "For Authorities"
+  },
+  "resolutionMemory": {
+    "eyebrow": "Institutional Memory",
+    "heading": "Learn From Every Resolved Issue.",
+    "description": "New complaints can retrieve verified historical resolutions—even when originally recorded in another language or locality.",
+    "illustrativeLabel": "Illustrative Example",
+    "leftTitle": "Newly Reported Problem",
+    "rightTitle": "Retrieved Historical Resolution",
+    "newReportLang": "Marathi Report • Kothrud, Pune",
+    "newReportText": "कोथरूडमधील मुख्य रस्त्यावर पावसाचे पाणी साचले आहे आणि गटार तुंबले आहे.",
+    "newReportTrans": "Rainwater is accumulating on the main road in Kothrud and the drain is blocked.",
+    "pastDept": "Drainage & Sewage Department",
+    "pastDuration": "Resolved in 36 hours",
+    "pastStatus": "Citizen Verified",
+    "pastAction": "Desilted storm-water chamber and replaced damaged grating at Karve Road junction.",
+    "pastRecurrence": "No recurrence reported in 8 months"
+  },
+  "languages": {
+    "eyebrow": "Multilingual & Inclusive",
+    "heading": "Built for India's Many Voices.",
+    "description": "Designed from day one for citizens across India, including elderly residents and first-time digital users.",
+    "uiLangTitle": "Application Interface Languages (Phase 1)",
+    "uiLangDesc": "English, हिन्दी (Hindi), and मराठी (Marathi) are fully translated in the interface.",
+    "modelLangTitle": "Param 2 Model Capabilities",
+    "modelLangDesc": "BharatGen Param 2 supports English and 22 scheduled Indian languages. Additional interface languages and evaluations will be added progressively after testing.",
+    "a11yTitle": "Accessibility Commitments",
+    "a11yItems": [
+      "Large readable typography & text-size controls",
+      "High contrast mode support",
+      "Full keyboard-friendly navigation",
+      "Mobile-first responsive layouts",
+      "OS keyboard voice typing in all text fields",
+      "Simplified step-by-step complaint submission"
+    ]
+  },
+  "privacy": {
+    "eyebrow": "Privacy & Trust",
+    "heading": "Your Voice Deserves Protection.",
+    "description": "Civic reporting should never compromise personal safety. JanSetu separates private citizen identity from public incident records.",
+    "items": [
+      {
+        "title": "Citizen Identity Protection",
+        "description": "Personal contact details are designed to be stored separately from public incident views."
+      },
+      {
+        "title": "Restricted Administrative Access",
+        "description": "Authority portals are strictly separated from citizen accounts with role-based access control."
+      },
+      {
+        "title": "Location Privacy",
+        "description": "Public maps show locality-level clusters rather than exposing exact residential addresses."
+      },
+      {
+        "title": "Human Review of Uncertain Matches",
+        "description": "Semantic similarity never auto-merges complaints or assigns blame without confirmation."
+      },
+      {
+        "title": "Responsible Single-Model AI",
+        "description": "Only Param 2 Embedding is used, strictly server-side, with no hidden generative AI."
+      },
+      {
+        "title": "Transparent Tracking",
+        "description": "Every status update and resolution verification is designed to remain auditable."
+      }
+    ]
+  },
+  "faq": {
+    "eyebrow": "Questions & Answers",
+    "heading": "Frequently Asked Questions",
+    "items": [
+      {
+        "q": "What is JanSetu?",
+        "a": "JanSetu is a multilingual civic intelligence and accountability platform built for BharatGen Embeddathon 2026 at Techfest, IIT Bombay. It helps citizens report public infrastructure issues in their preferred language and connects related complaints for transparent resolution."
+      },
+      {
+        "q": "How does JanSetu identify similar complaints?",
+        "a": "JanSetu combines BharatGen Param 2 text embeddings with deterministic checks such as geographic proximity, time window, and complaint category to suggest potentially related complaints."
+      },
+      {
+        "q": "Can I report a complaint in Marathi or Hindi?",
+        "a": "Yes. Phase 1 supports English, Hindi, and Marathi in the user interface, and the architecture is designed to expand as additional languages are translated and evaluated."
+      },
+      {
+        "q": "What happens when someone already reported my issue?",
+        "a": "JanSetu shows the existing shared incident and lets you confirm whether your report describes the same problem. Original complaints are always preserved and never silently overwritten."
+      },
+      {
+        "q": "How do I track my complaint?",
+        "a": "Each submitted complaint receives a tracking view showing department routing, shared incident updates, and resolution milestones (being connected in upcoming phases)."
+      },
+      {
+        "q": "Can I dispute a resolution?",
+        "a": "Yes. Citizens can confirm or dispute a marked resolution and submit additional evidence for review."
+      },
+      {
+        "q": "How does Param 2 Embedding work?",
+        "a": "Param 2 converts complaint text across Indian languages and English into numerical vectors in a shared semantic space, allowing mathematically comparable meaning without translating or generating text."
+      },
+      {
+        "q": "Does JanSetu generate AI-written answers?",
+        "a": "No. In strict compliance with competition rules, JanSetu does not use any generative AI model. All explanations, routing labels, and retrieved resolutions come from deterministic logic and stored verified records."
+      },
+      {
+        "q": "How is my personal information protected?",
+        "a": "Private citizen profile data is architecturally separated from public incident data, API credentials are kept strictly server-side, and public maps are designed to protect exact residential locations."
+      },
+      {
+        "q": "Is JanSetu an official government service?",
+        "a": "No. JanSetu is an independent hackathon prototype created by Team TechSpark for BharatGen Embeddathon 2026 at Techfest, IIT Bombay. It is not affiliated with or endorsed by any government body."
+      }
+    ]
+  },
+  "cta": {
+    "heading": "A Better Community Starts With Your Voice.",
+    "description": "Report an issue, connect with your community and follow the journey towards resolution.",
+    "primary": "Report an Issue",
+    "secondary": "Explore Demo"
+  },
+  "footer": {
+    "mission": "Multilingual civic intelligence and accountability platform connecting citizens and public infrastructure resolution.",
+    "product": "Product",
+    "citizens": "For Citizens",
+    "authorities": "For Authorities",
+    "legal": "Trust & Governance",
+    "builtBy": "Built by Team TechSpark for BharatGen Embeddathon 2026, Techfest IIT Bombay.",
+    "prototype": "Independent hackathon prototype. Not an official government application."
+  }
+}

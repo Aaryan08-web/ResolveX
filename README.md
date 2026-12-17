@@ -1,36 +1,51 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# JanSetu — Multilingual Civic Intelligence & Accountability Platform
+
+**Every Voice Connected. Every Problem Understood.**  
+*Many Languages. One Connected Community.*
+
+Built by **Team TechSpark** for **BharatGen Embeddathon 2026** at **Techfest, IIT Bombay** (Problem Statement 3 — Complaint Routing).
+
+> **Important Notice:** JanSetu is an independent hackathon prototype. It is not an official government application and is not affiliated with or endorsed by any government body, BharatGen, or IIT Bombay.
+
+---
+
+## Phase 1 Status
+
+Phase 1 delivers the complete project foundation:
+- Next.js 15 (App Router, strict TypeScript, Tailwind CSS v4)
+- Original JanSetu SVG brand identity (`public/brand/*` and `src/components/brand/*`)
+- Light & Dark themes with system preference default and persistence
+- Multilingual UI in **English (`en`)**, **हिन्दी (`hi`)**, and **मराठी (`mr`)**
+- 13-section responsive landing page (`/`) and standalone illustrative demo (`/demo`)
+- Authentication UI foundation (`/login`, `/signup`, `/forgot-password`, `/authority/login`) with Zod + React Hook Form
+- Citizen & Authority dashboard shells (`/dashboard`, `/report`, `/authority/dashboard`, etc.)
+- Server-only BharatGen Param 2 Embedding boundary (`src/lib/ai/param2/`) with pure mathematical cosine similarity utilities and unit tests
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000). The public landing page and `/demo` work without external API keys or database credentials.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `npm run dev` — Start development server
+- `npm run build` — Production build
+- `npm run lint` — Run ESLint
+- `npm run typecheck` — Run `tsc --noEmit`
+- `npm test` — Run Vitest unit tests
 
-## Learn More
+## Open-Source Credits
 
-To learn more about Next.js, take a look at the following resources:
+- [Next.js](https://nextjs.org/)
+- [React](https://react.dev/)
+- [Tailwind CSS](https://tailwindcss.com/)
+- [Lucide React](https://lucide.dev/)
+- [Motion](https://motion.dev/)
+- [React Hook Form](https://react-hook-form.com/) & [Zod](https://zod.dev/)
+- [Vitest](https://vitest.dev/)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+See `docs/` for the full specification, architecture, database plan, roadmap, and Phase 1 report.
