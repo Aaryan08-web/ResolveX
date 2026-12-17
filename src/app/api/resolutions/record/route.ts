@@ -51,9 +51,12 @@ export async function POST(request: Request) {
     );
 
     if (rpcError || !resolutionId) {
+      const msg = rpcError?.message || "Failed to record resolution.";
+      const isForbidden =
+        /not authorized|privileges required|assigned department/i.test(msg);
       return NextResponse.json(
-        { error: rpcError?.message || "Failed to record resolution." },
-        { status: 500 }
+        { error: msg },
+        { status: isForbidden ? 403 : 500 }
       );
     }
 

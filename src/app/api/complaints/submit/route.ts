@@ -4,7 +4,11 @@ import { complaintSubmissionSchema } from "@/lib/validations/complaint";
 import { getParam2ServiceStatus } from "@/lib/ai/param2/configuration";
 import { embedCivicText } from "@/lib/ai/param2/embeddings";
 import { getCachedDepartmentVectors } from "@/lib/intelligence/department-cache";
-import { applyCategory } from "@/lib/intelligence/civic-matching";
+import {
+  applyCategory,
+  validateJoinIncidentEligibility,
+  type JoinIncidentCandidate,
+} from "@/lib/intelligence/civic-matching";
 import { rankDepartmentsByEmbedding } from "@/lib/intelligence/department-routing";
 
 export async function POST(request: Request) {
@@ -96,6 +100,35 @@ export async function POST(request: Request) {
       } catch {
         serverSemanticStatus = "failed";
         serverRequiresReview = true;
+      }
+    }
+
+    // Revalidate duplicate eligibility on the server before joining an existing incident
+    if (input.joinIncidentId) {
+      const { data: targetInc, error: targetErr } = await supabase
+        .from("incidents")
+        .select("id, status, locality, created_at, approx_lat, approx_lng")
+        .eq("id", input.joinIncidentId)
+        .maybeSingle();
+
+      if (targetErr) {
+        return NextResponse.json(
+          { error: "Could not verify target incident eligibility." },
+          { status: 500 }
+        );
+      }
+
+      const check = validateJoinIncidentEligibility(
+        (targetInc as JoinIncidentCandidate | null) ?? null,
+        {
+          locality: input.locality,
+          privateLat: input.privateLat,
+          privateLng: input.privateLng,
+        }
+      );
+
+      if (!check.eligible) {
+        return NextResponse.json({ error: check.reason }, { status: 409 });
       }
     }
 

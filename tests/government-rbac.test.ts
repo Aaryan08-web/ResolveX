@@ -7,6 +7,7 @@ import {
   resolveUserDepartmentId,
   resolveUserRole,
 } from "../src/lib/permissions/roles";
+import { validateJoinIncidentEligibility } from "../src/lib/intelligence/civic-matching";
 
 describe("Government RBAC role resolution", () => {
   it("defaults to citizen when user or app_metadata is missing", () => {
@@ -55,7 +56,7 @@ describe("Government RBAC role resolution", () => {
   });
 });
 
-describe("Migration 0006 RBAC & cross-department invariants", () => {
+describe("Migration 0006 RBAC, isolation & cross-department invariants", () => {
   const migrationPath = join(
     process.cwd(),
     "supabase",
@@ -64,17 +65,97 @@ describe("Migration 0006 RBAC & cross-department invariants", () => {
   );
   const sql = readFileSync(migrationPath, "utf8");
 
-  it("defines department_officer and admin in profiles_role_check and helpers", () => {
-    expect(sql).toContain("department_officer");
-    expect(sql).toContain("public.is_admin()");
-    expect(sql).toContain("public.officer_department_id()");
+  it("denies department officers without an assigned department by default", () => {
+    expect(sql).not.toContain("officer_department_id() IS NULL");
+    expect(sql).not.toContain("v_officer_dept IS NULL\n");
+    expect(sql).toContain("public.officer_department_id() IS NOT NULL");
+    expect(sql).toContain("CREATE OR REPLACE FUNCTION public.can_access_incident");
   });
 
-  it("enables RLS on incident_department_links and defines coordination RPCs", () => {
-    expect(sql).toContain(
-      "ALTER TABLE public.incident_department_links ENABLE ROW LEVEL SECURITY"
+  it("restricts cross-department link mutations to admins and blocks self-assignment", () => {
+    expect(sql).toContain('CREATE POLICY "Admins manage cross-department links"');
+    expect(sql).toContain("p_target_department_id = v_officer_dept");
+    expect(sql).toContain("Only the primary department officer or an admin can request cross-department assistance");
+  });
+
+  it("scopes status_history, resolutions, attachments, embeddings, and profiles", () => {
+    expect(sql).toContain("public.authority_record_resolution");
+    expect(sql).toContain("Scoped authorities read status history");
+    expect(sql).toContain("Scoped authorities manage resolutions");
+    expect(sql).toContain("Citizens read own attachments or scoped authority reads");
+    expect(sql).toContain("Scoped authorities read complaint embeddings");
+    expect(sql).toContain("Admins read audit logs");
+  });
+
+  it("enforces 7-day window and proximity in submit_citizen_complaint", () => {
+    expect(sql).toContain("outside the 7-day duplicate joining window");
+    expect(sql).toContain("outside geographic proximity for duplicate joining");
+  });
+});
+
+describe("Server-side duplicate eligibility revalidation", () => {
+  const now = Date.parse("2026-12-17T12:00:00Z");
+
+  it("allows valid open incident within 7 days and matching locality/coordinates", () => {
+    const res = validateJoinIncidentEligibility(
+      {
+        id: "inc-1",
+        status: "open",
+        locality: "Powai, Mumbai",
+        created_at: "2026-12-15T12:00:00Z",
+        approx_lat: 19.12,
+        approx_lng: 72.91,
+      },
+      { locality: "पवई, मुंबई", privateLat: 19.121, privateLng: 72.912 },
+      now
     );
-    expect(sql).toContain("public.authority_request_cross_department");
-    expect(sql).toContain("public.get_officer_performance_summary");
+    expect(res).toEqual({ eligible: true });
+  });
+
+  it("rejects resolved, disputed, expired (>7d), or distant incidents", () => {
+    expect(
+      validateJoinIncidentEligibility(
+        {
+          id: "inc-1",
+          status: "resolved",
+          locality: "Powai",
+          created_at: "2026-12-16T12:00:00Z",
+          approx_lat: null,
+          approx_lng: null,
+        },
+        { locality: "Powai", privateLat: null, privateLng: null },
+        now
+      ).eligible
+    ).toBe(false);
+
+    expect(
+      validateJoinIncidentEligibility(
+        {
+          id: "inc-1",
+          status: "open",
+          locality: "Powai",
+          created_at: "2026-12-01T12:00:00Z",
+          approx_lat: null,
+          approx_lng: null,
+        },
+        { locality: "Powai", privateLat: null, privateLng: null },
+        now
+      ).eligible
+    ).toBe(false);
+
+    expect(
+      validateJoinIncidentEligibility(
+        {
+          id: "inc-1",
+          status: "open",
+          locality: "Powai",
+          created_at: "2026-12-16T12:00:00Z",
+          approx_lat: 19.12,
+          approx_lng: 72.91,
+        },
+        { locality: "Dadar", privateLat: 19.017, privateLng: 72.842 },
+        now
+      ).eligible
+    ).toBe(false);
   });
 });
