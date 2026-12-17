@@ -28,7 +28,7 @@ import {
   Users,
   X,
 } from "lucide-react";
-import { JanSetuLogo, JanSetuIcon } from "@/components/brand";
+import { ResolveXLogo, ResolveXIcon } from "@/components/brand";
 import { Badge } from "@/components/ui/badge";
 import { useTheme } from "@/components/shared/ThemeProvider";
 import {
@@ -100,7 +100,7 @@ export function DashboardShell({
       >
         <div className="flex h-16 items-center justify-between px-4 border-b border-[#E2E8F0] dark:border-[#1E324D]">
           <Link href="/" className="flex items-center">
-            {collapsed ? <JanSetuIcon size={32} /> : <JanSetuLogo size="sm" />}
+            {collapsed ? <ResolveXIcon size={32} /> : <ResolveXLogo size="sm" />}
           </Link>
           <button
             type="button"
@@ -243,7 +243,7 @@ export function DashboardShell({
             />
             <div className="fixed inset-y-0 left-0 w-64 bg-white dark:bg-[#0B1626] p-4 shadow-xl flex flex-col">
               <div className="flex items-center justify-between pb-4 border-b border-[#E2E8F0] dark:border-[#1E324D]">
-                <JanSetuLogo size="sm" />
+                <ResolveXLogo size="sm" />
                 <button
                   type="button"
                   onClick={() => setMobileOpen(false)}

@@ -1,3 +1,3 @@
-export { JanSetuIcon } from "./JanSetuIcon";
-export { JanSetuWordmark } from "./JanSetuWordmark";
-export { JanSetuLogo } from "./JanSetuLogo";
+export { ResolveXIcon } from "./ResolveXIcon";
+export { ResolveXWordmark } from "./ResolveXWordmark";
+export { ResolveXLogo } from "./ResolveXLogo";

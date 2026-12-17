@@ -1,13 +1,14 @@
 import { useId } from "react";
 import { cn } from "@/lib/utilities/cn";
 
-interface JanSetuIconProps {
+interface ResolveXIconProps {
   className?: string;
   size?: number;
 }
 
-export function JanSetuIcon({ className, size = 36 }: JanSetuIconProps) {
-  const gradId = useId();
+export function ResolveXIcon({ className, size = 36 }: ResolveXIconProps) {
+  const gradAId = useId();
+  const gradBId = useId();
 
   return (
     <svg
@@ -21,15 +22,26 @@ export function JanSetuIcon({ className, size = 36 }: JanSetuIconProps) {
     >
       <defs>
         <linearGradient
-          id={gradId}
-          x1="6"
-          y1="26"
-          x2="34"
-          y2="12"
+          id={gradAId}
+          x1="8"
+          y1="8"
+          x2="32"
+          y2="32"
           gradientUnits="userSpaceOnUse"
         >
           <stop offset="0%" stopColor="#2563EB" />
           <stop offset="100%" stopColor="#0D9488" />
+        </linearGradient>
+        <linearGradient
+          id={gradBId}
+          x1="8"
+          y1="32"
+          x2="32"
+          y2="8"
+          gradientUnits="userSpaceOnUse"
+        >
+          <stop offset="0%" stopColor="#3B82F6" />
+          <stop offset="100%" stopColor="#14B8A6" />
         </linearGradient>
       </defs>
       <rect
@@ -50,41 +62,28 @@ export function JanSetuIcon({ className, size = 36 }: JanSetuIconProps) {
         strokeWidth="1"
       />
       <path
-        d="M8.5 27C11.5 17 15.8 13 20 13C24.2 13 28.5 17 31.5 27"
-        stroke={`url(#${gradId})`}
-        strokeWidth="2.8"
+        d="M11 11L20 20L29 29"
+        stroke={`url(#${gradAId})`}
+        strokeWidth="3.4"
         strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
-        d="M11 27H29"
-        stroke="#E2E8F0"
-        strokeOpacity="0.35"
-        strokeWidth="1.6"
+        d="M11 29L20 20L30.5 10.5"
+        stroke={`url(#${gradBId})`}
+        strokeWidth="3.4"
         strokeLinecap="round"
+        strokeLinejoin="round"
       />
-      <circle
-        cx="9.5"
-        cy="25.5"
-        r="2.7"
-        fill="#2563EB"
-        stroke="#F8FAFC"
-        strokeWidth="1.2"
-      />
+      <circle cx="11" cy="11" r="2.2" fill="#60A5FA" />
+      <circle cx="11" cy="29" r="2.2" fill="#3B82F6" />
       <circle
         cx="30.5"
-        cy="25.5"
-        r="2.7"
-        fill="#0D9488"
-        stroke="#F8FAFC"
-        strokeWidth="1.2"
-      />
-      <circle
-        cx="20"
-        cy="13"
-        r="3.1"
-        fill="#F59E0B"
+        cy="10.5"
+        r="2.5"
+        fill="#14B8A6"
         className="stroke-[#0B1F3A] dark:stroke-[#0F1D30]"
-        strokeWidth="1.3"
+        strokeWidth="1"
       />
     </svg>
   );

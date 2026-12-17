@@ -38,13 +38,21 @@ const LanguageContext = createContext<LanguageContextValue | undefined>(
   undefined
 );
 
-const STORAGE_KEY = "jansetu-locale";
+const STORAGE_KEY = "resolvex-locale";
+const LEGACY_STORAGE_KEY = "jansetu-locale";
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
   const [locale, setLocaleState] = useState<Locale>("en");
 
   useEffect(() => {
-    const saved = localStorage.getItem(STORAGE_KEY) as Locale | null;
+    let saved = localStorage.getItem(STORAGE_KEY) as Locale | null;
+    if (!saved) {
+      const legacy = localStorage.getItem(LEGACY_STORAGE_KEY) as Locale | null;
+      if (legacy === "en" || legacy === "hi" || legacy === "mr") {
+        localStorage.setItem(STORAGE_KEY, legacy);
+        saved = legacy;
+      }
+    }
     if (saved === "en" || saved === "hi" || saved === "mr") {
       setLocaleState(saved);
       document.documentElement.lang = saved;

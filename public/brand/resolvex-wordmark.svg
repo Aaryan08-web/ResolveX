@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 132 34" fill="none" role="img" aria-label="ResolveX">
+  <defs>
+    <linearGradient id="rx-wm-x" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2563EB" />
+      <stop offset="100%" stop-color="#0D9488" />
+    </linearGradient>
+  </defs>
+  <text x="2" y="25" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="24" font-weight="700" letter-spacing="-0.025em">
+    <tspan fill="#0B1F3A">Resolve</tspan><tspan fill="url(#rx-wm-x)">X</tspan>
+  </text>
+</svg>

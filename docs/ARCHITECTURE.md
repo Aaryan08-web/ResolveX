@@ -1,4 +1,4 @@
-# JanSetu Architecture
+# ResolveX Architecture
 
 ## High-Level Stack
 - **Frontend:** Next.js 15 App Router, TypeScript (strict), Tailwind CSS v4, Lucide React, Motion for React, React Hook Form + Zod.

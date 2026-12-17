@@ -3,21 +3,7 @@
 import { Check, Globe, Accessibility } from "lucide-react";
 import { useLanguage } from "@/components/shared/LanguageProvider";
 import { Badge } from "@/components/ui/badge";
-
-const SCHEDULED_SCRIPTS = [
-  "हिन्दी",
-  "मराठी",
-  "English",
-  "தமிழ்",
-  "తెలుగు",
-  "বাংলা",
-  "ગુજરાતી",
-  "ಕನ್ನಡ",
-  "മലയാളം",
-  "ਪੰਜਾਬੀ",
-  "ଓଡ଼ିଆ",
-  "অসমীয়া",
-];
+import { MUMBAI_MULTILINGUAL_REPORTS } from "@/data/demo/mumbai-multilingual-reports";
 
 export function LanguagesAccessibilitySection() {
   const { t } = useLanguage();
@@ -77,25 +63,33 @@ export function LanguagesAccessibilitySection() {
             </div>
 
             <div className="rounded-2xl border border-[#E2E8F0] dark:border-[#1E324D] bg-[#F8FAFC] dark:bg-[#0F1D30] p-6">
-              <h3 className="text-base font-bold text-[#0B1F3A] dark:text-white">
-                {t.languages.modelLangTitle}
-              </h3>
-              <p className="mt-1.5 text-sm text-[#475569] dark:text-slate-300 mb-4">
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                <h3 className="text-base font-bold text-[#0B1F3A] dark:text-white">
+                  {t.languages.modelLangTitle}
+                </h3>
+                <Badge variant="default" className="text-[10px]">
+                  22 Scheduled + English
+                </Badge>
+              </div>
+              <p className="text-sm text-[#475569] dark:text-slate-300 mb-4">
                 {t.languages.modelLangDesc}
               </p>
               <div className="flex flex-wrap gap-2">
-                {SCHEDULED_SCRIPTS.map((script) => (
+                {MUMBAI_MULTILINGUAL_REPORTS.map((lang) => (
                   <span
-                    key={script}
-                    className="rounded-lg border border-[#E2E8F0] dark:border-[#1E324D] bg-white dark:bg-[#0B1626] px-3 py-1.5 text-xs font-medium text-[#0F172A] dark:text-slate-200"
+                    key={lang.code}
+                    dir={lang.dir}
+                    lang={lang.code}
+                    title={`${lang.englishName} (${lang.nativeName})`}
+                    className="rounded-lg border border-[#E2E8F0] dark:border-[#1E324D] bg-white dark:bg-[#0B1626] px-2.5 py-1 text-xs font-medium text-[#0F172A] dark:text-slate-200"
                   >
-                    {script}
+                    {lang.nativeName}
                   </span>
                 ))}
-                <span className="rounded-lg border border-dashed border-[#E2E8F0] dark:border-[#1E324D] px-3 py-1.5 text-xs text-[#64748B] dark:text-slate-400">
-                  + 11 more scheduled languages (model-supported)
-                </span>
               </div>
+              <p className="mt-3 text-[11px] text-[#64748B] dark:text-slate-400">
+                Transparency note: 3 languages have complete UI translations in Phase 1; 23 languages are shown in the illustrative Mumbai demo; live Param 2 evaluation across languages is scheduled for Phase 3 &amp; 8.
+              </p>
             </div>
           </div>
 

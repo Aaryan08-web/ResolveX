@@ -1,23 +1,22 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
   <defs>
-    <linearGradient id="jansetu-app-bg" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse">
+    <linearGradient id="rx-app-bg" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#0B1F3A" />
       <stop offset="100%" stop-color="#07111F" />
     </linearGradient>
-    <linearGradient id="jansetu-app-arch" x1="24" y1="88" x2="104" y2="40" gradientUnits="userSpaceOnUse">
+    <linearGradient id="rx-app-a" x1="28" y1="28" x2="100" y2="100" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#2563EB" />
       <stop offset="100%" stop-color="#0D9488" />
     </linearGradient>
+    <linearGradient id="rx-app-b" x1="28" y1="100" x2="100" y2="28" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3B82F6" />
+      <stop offset="100%" stop-color="#14B8A6" />
+    </linearGradient>
   </defs>
-  <rect width="128" height="128" rx="30" fill="url(#jansetu-app-bg)" />
-  <path
-    d="M26 88C36 54 49 41 64 41C79 41 92 54 102 88"
-    stroke="url(#jansetu-app-arch)"
-    stroke-width="9"
-    stroke-linecap="round"
-  />
-  <path d="M34 88H94" stroke="#E2E8F0" stroke-opacity="0.3" stroke-width="4.5" stroke-linecap="round" />
-  <circle cx="29" cy="83" r="8.5" fill="#2563EB" stroke="#F8FAFC" stroke-width="3.5" />
-  <circle cx="99" cy="83" r="8.5" fill="#0D9488" stroke="#F8FAFC" stroke-width="3.5" />
-  <circle cx="64" cy="41" r="10" fill="#F59E0B" stroke="#0B1F3A" stroke-width="4" />
+  <rect width="128" height="128" rx="30" fill="url(#rx-app-bg)" />
+  <path d="M34 34L64 64L94 94" stroke="url(#rx-app-a)" stroke-width="11" stroke-linecap="round" />
+  <path d="M34 94L64 64L98 30" stroke="url(#rx-app-b)" stroke-width="11" stroke-linecap="round" />
+  <circle cx="34" cy="34" r="7" fill="#60A5FA" />
+  <circle cx="34" cy="94" r="7" fill="#3B82F6" />
+  <circle cx="98" cy="30" r="8.5" fill="#14B8A6" stroke="#0B1F3A" stroke-width="3" />
 </svg>

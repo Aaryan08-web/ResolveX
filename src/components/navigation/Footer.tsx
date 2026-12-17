@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { Globe, Moon, Sun } from "lucide-react";
-import { JanSetuLogo } from "@/components/brand";
+import { ResolveXLogo } from "@/components/brand";
 import { useTheme } from "@/components/shared/ThemeProvider";
 import {
   LOCALE_LABELS,
@@ -21,7 +21,7 @@ export function Footer() {
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-12">
           <div className="lg:col-span-4 space-y-4">
-            <JanSetuLogo size="md" showTagline />
+            <ResolveXLogo size="md" showTagline />
             <p className="max-w-sm text-sm leading-relaxed text-[#475569] dark:text-slate-300">
               {t.footer.mission}
             </p>
@@ -86,8 +86,18 @@ export function Footer() {
               </li>
               <li>
                 <Link href="/about" className="hover:text-[#2563EB] transition-colors">
-                  About JanSetu
+                  About ResolveX
                 </Link>
+              </li>
+              <li>
+                <a
+                  href="https://github.com/VedantDevTech/ResolveX"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-[#2563EB] transition-colors"
+                >
+                  GitHub Repository
+                </a>
               </li>
             </ul>
           </div>

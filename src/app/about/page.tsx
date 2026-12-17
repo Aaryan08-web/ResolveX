@@ -11,10 +11,10 @@ export default function AboutPage() {
           <div className="space-y-3">
             <Badge variant="primary">BharatGen Embeddathon 2026 • Techfest, IIT Bombay</Badge>
             <h1 className="section-heading font-bold text-[#0B1F3A] dark:text-white">
-              About JanSetu
+              About ResolveX
             </h1>
             <p className="text-base sm:text-lg leading-relaxed text-[#475569] dark:text-slate-300">
-              JanSetu (“People&apos;s Bridge”) is a multilingual civic intelligence and accountability platform developed by Team TechSpark for Problem Statement 3 (Complaint Routing) at BharatGen Embeddathon 2026, Techfest IIT Bombay.
+              ResolveX is a multilingual civic intelligence and accountability platform developed by Team TechSpark for Problem Statement 3 (Complaint Routing) at BharatGen Embeddathon 2026, Techfest IIT Bombay.
             </p>
           </div>
 
@@ -23,7 +23,7 @@ export default function AboutPage() {
               Independent Prototype Notice
             </h2>
             <p>
-              JanSetu is an independent hackathon prototype. It is not an official government application and is not affiliated with or endorsed by any municipal corporation, state government, Government of India, BharatGen, or IIT Bombay.
+              ResolveX is an independent hackathon prototype. It is not an official government application and is not affiliated with or endorsed by any municipal corporation, state government, Government of India, BharatGen, or IIT Bombay.
             </p>
             <p>
               All sample scenarios shown in Phase 1 are explicitly marked as illustrative demonstration data.

@@ -97,7 +97,7 @@ export function CivicIntelligenceSection() {
                   />
                   <text
                     x="240"
-                    y="160"
+                    y="156"
                     textAnchor="middle"
                     fill="#F8FAFC"
                     fontSize="12"
@@ -107,13 +107,13 @@ export function CivicIntelligenceSection() {
                   </text>
                   <text
                     x="240"
-                    y="177"
+                    y="173"
                     textAnchor="middle"
                     fill="#2DD4BF"
-                    fontSize="11"
+                    fontSize="10.5"
                     fontWeight="600"
                   >
-                    Embedding
+                    Embedding 1B
                   </text>
                 </g>
 
@@ -129,9 +129,9 @@ export function CivicIntelligenceSection() {
                       className="cursor-pointer"
                     >
                       <rect
-                        x={coord.x - 68}
+                        x={coord.x - 80}
                         y={coord.y - 20}
-                        width="136"
+                        width="160"
                         height="40"
                         rx="10"
                         fill={isActive ? "#1D4ED8" : "#0B1F3A"}

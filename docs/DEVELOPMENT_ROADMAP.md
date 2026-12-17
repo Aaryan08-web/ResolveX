@@ -1,6 +1,6 @@
-# JanSetu Development Roadmap
+# ResolveX Development Roadmap
 
-- [x] **Phase 1:** Foundation, brand identity, design system, i18n (`en`/`hi`/`mr`), Param 2 boundary, landing page, standalone illustrative demo, auth UI, and dashboard shells.
+- [x] **Phase 1 & 1.1:** Foundation, ResolveX brand identity, design system, i18n (`en`/`hi`/`mr`), Param 2 boundary, Mumbai landing page with 23-language explorer, standalone illustrative demo, auth UI, and dashboard shells.
 - [ ] **Phase 2:** Supabase schema migrations, RLS policies, authentication, role-based access control, and onboarding.
 - [ ] **Phase 3:** Live BharatGen Param 2 API integration, datasets, embedding storage, and semantic engine.
 - [ ] **Phase 4:** Citizen dashboard, multilingual complaint submission, tracking, and community confirmations.

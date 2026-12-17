@@ -14,13 +14,13 @@ export default function TechnologyPage() {
           <div className="space-y-4">
             <Badge variant="primary">
               <Cpu className="h-3.5 w-3.5" />
-              <span>BharatGen Param 2 Embedding Architecture</span>
+              <span>BharatGen Param 2 Embedding 1B Architecture</span>
             </Badge>
             <h1 className="section-heading font-bold text-[#0B1F3A] dark:text-white">
               Single-Model Semantic Intelligence
             </h1>
             <p className="text-base sm:text-lg leading-relaxed text-[#475569] dark:text-slate-300">
-              JanSetu strictly uses BharatGen Param 2 Embedding as its sole AI model. No generative AI, external translation API, reranker, or third-party speech recognition service is integrated.
+              ResolveX strictly uses BharatGen Param 2 Embedding 1B as its sole AI model. No generative AI, external translation API, reranker, or third-party speech recognition service is integrated.
             </p>
           </div>
 

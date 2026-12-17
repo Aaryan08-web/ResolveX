@@ -67,7 +67,7 @@ export function AuthFormShell({ mode }: { mode: AuthMode }) {
   };
 
   const titleMap: Record<AuthMode, string> = {
-    login: "Sign in to JanSetu",
+    login: "Sign in to ResolveX",
     signup: "Create your citizen account",
     "forgot-password": "Reset your password",
     "authority-login": "Authority Portal Sign In",
@@ -345,7 +345,7 @@ export function AuthFormShell({ mode }: { mode: AuthMode }) {
         {mode === "login" && (
           <>
             <span>
-              New to JanSetu?{" "}
+              New to ResolveX?{" "}
               <Link href="/signup" className="font-semibold text-[#2563EB] hover:underline">
                 Create an account
               </Link>

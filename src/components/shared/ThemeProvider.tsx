@@ -21,7 +21,8 @@ interface ThemeContextValue {
 
 const ThemeContext = createContext<ThemeContextValue | undefined>(undefined);
 
-const STORAGE_KEY = "jansetu-theme";
+const STORAGE_KEY = "resolvex-theme";
+const LEGACY_STORAGE_KEY = "jansetu-theme";
 
 function getSystemTheme(): ResolvedTheme {
   if (typeof window === "undefined") return "light";
@@ -46,7 +47,14 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   }, []);
 
   useEffect(() => {
-    const saved = localStorage.getItem(STORAGE_KEY) as ThemeMode | null;
+    let saved = localStorage.getItem(STORAGE_KEY) as ThemeMode | null;
+    if (!saved) {
+      const legacy = localStorage.getItem(LEGACY_STORAGE_KEY) as ThemeMode | null;
+      if (legacy === "light" || legacy === "dark" || legacy === "system") {
+        localStorage.setItem(STORAGE_KEY, legacy);
+        saved = legacy;
+      }
+    }
     const initial: ThemeMode =
       saved === "light" || saved === "dark" || saved === "system"
         ? saved

@@ -1,8 +1,8 @@
 import { cn } from "@/lib/utilities/cn";
-import { JanSetuIcon } from "./JanSetuIcon";
-import { JanSetuWordmark } from "./JanSetuWordmark";
+import { ResolveXIcon } from "./ResolveXIcon";
+import { ResolveXWordmark } from "./ResolveXWordmark";
 
-interface JanSetuLogoProps {
+interface ResolveXLogoProps {
   className?: string;
   size?: "sm" | "md" | "lg";
   showTagline?: boolean;
@@ -15,17 +15,17 @@ const iconSizes = {
   lg: 44,
 };
 
-export function JanSetuLogo({
+export function ResolveXLogo({
   className,
   size = "md",
   showTagline = false,
   inverted = false,
-}: JanSetuLogoProps) {
+}: ResolveXLogoProps) {
   return (
     <div className={cn("inline-flex items-center gap-2.5", className)}>
-      <JanSetuIcon size={iconSizes[size]} />
+      <ResolveXIcon size={iconSizes[size]} />
       <div className="flex flex-col leading-none">
-        <JanSetuWordmark size={size} inverted={inverted} />
+        <ResolveXWordmark size={size} inverted={inverted} />
         {showTagline && (
           <span
             className={cn(

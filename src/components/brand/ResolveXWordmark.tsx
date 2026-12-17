@@ -1,6 +1,6 @@
 import { cn } from "@/lib/utilities/cn";
 
-interface JanSetuWordmarkProps {
+interface ResolveXWordmarkProps {
   className?: string;
   size?: "sm" | "md" | "lg";
   inverted?: boolean;
@@ -12,11 +12,11 @@ const sizeClasses = {
   lg: "text-2xl",
 };
 
-export function JanSetuWordmark({
+export function ResolveXWordmark({
   className,
   size = "md",
   inverted = false,
-}: JanSetuWordmarkProps) {
+}: ResolveXWordmarkProps) {
   return (
     <span
       className={cn(
@@ -27,21 +27,13 @@ export function JanSetuWordmark({
     >
       <span
         className={cn(
-          inverted
-            ? "text-white"
-            : "text-[#0B1F3A] dark:text-[#F8FAFC]"
+          inverted ? "text-white" : "text-[#0B1F3A] dark:text-[#F8FAFC]"
         )}
       >
-        Jan
+        Resolve
       </span>
-      <span
-        className={cn(
-          inverted
-            ? "text-[#2DD4BF]"
-            : "text-[#0D9488] dark:text-[#2DD4BF]"
-        )}
-      >
-        Setu
+      <span className="bg-gradient-to-br from-[#2563EB] to-[#14B8A6] bg-clip-text text-transparent font-extrabold">
+        X
       </span>
     </span>
   );

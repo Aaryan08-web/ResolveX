@@ -3,7 +3,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { ArrowLeft, Globe2, ShieldCheck } from "lucide-react";
-import { JanSetuLogo } from "@/components/brand";
+import { ResolveXLogo } from "@/components/brand";
 import { Badge } from "@/components/ui/badge";
 
 interface AuthSplitLayoutProps {
@@ -26,9 +26,9 @@ export function AuthSplitLayout({
         <div className="relative z-10">
           <Link href="/" className="inline-flex items-center gap-2 text-xs text-slate-300 hover:text-white mb-8">
             <ArrowLeft className="h-3.5 w-3.5" />
-            <span>Back to JanSetu Home</span>
+            <span>Back to ResolveX Home</span>
           </Link>
-          <JanSetuLogo size="lg" inverted showTagline />
+          <ResolveXLogo size="lg" inverted showTagline />
           <div className="mt-8 space-y-4">
             <Badge
               variant="teal"
@@ -81,7 +81,7 @@ export function AuthSplitLayout({
         <div className="mx-auto w-full max-w-md">
           <div className="mb-8 flex items-center justify-between lg:hidden">
             <Link href="/">
-              <JanSetuLogo size="md" />
+              <ResolveXLogo size="md" />
             </Link>
             <Link
               href="/"

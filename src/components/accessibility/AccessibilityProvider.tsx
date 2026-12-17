@@ -25,7 +25,8 @@ const AccessibilityContext = createContext<AccessibilityContextValue | undefined
   undefined
 );
 
-const STORAGE_KEY = "jansetu-a11y";
+const STORAGE_KEY = "resolvex-a11y";
+const LEGACY_STORAGE_KEY = "jansetu-a11y";
 
 export function AccessibilityProvider({ children }: { children: ReactNode }) {
   const [textScale, setTextScaleState] = useState<TextScale>("normal");
@@ -44,7 +45,14 @@ export function AccessibilityProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     try {
-      const raw = localStorage.getItem(STORAGE_KEY);
+      let raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) {
+        const legacy = localStorage.getItem(LEGACY_STORAGE_KEY);
+        if (legacy) {
+          localStorage.setItem(STORAGE_KEY, legacy);
+          raw = legacy;
+        }
+      }
       if (raw) {
         const parsed = JSON.parse(raw) as Partial<{
           textScale: TextScale;

@@ -1,4 +1,4 @@
-# JanSetu Design System
+# ResolveX Design System
 
 ## Color Tokens
 - Primary Navy: `#0B1F3A`
@@ -20,5 +20,5 @@
 - Accessibility Text Scales: `16px` (normal), `18px` (large), `20px` (xlarge)
 
 ## Themes & Accessibility
-- Light and Dark modes persisted in `localStorage` (`jansetu-theme`), defaulting to system preference.
+- Light and Dark modes persisted in `localStorage` (`resolvex-theme`, with automatic migration from legacy keys), defaulting to system preference.
 - Reduced motion (`prefers-reduced-motion` + manual toggle) and high-contrast border mode.

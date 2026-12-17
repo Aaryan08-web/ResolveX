@@ -12,7 +12,7 @@ import {
   ChevronDown,
   ArrowRight,
 } from "lucide-react";
-import { JanSetuLogo } from "@/components/brand";
+import { ResolveXLogo } from "@/components/brand";
 import { Button } from "@/components/ui/button";
 import { useTheme } from "@/components/shared/ThemeProvider";
 import {
@@ -76,9 +76,9 @@ export function Navbar() {
         <Link
           href="/"
           className="flex items-center rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]"
-          aria-label="JanSetu Home"
+          aria-label="ResolveX Home"
         >
-          <JanSetuLogo size="md" />
+          <ResolveXLogo size="md" />
         </Link>
 
         {/* Center Navigation */}
@@ -215,7 +215,7 @@ export function Navbar() {
           />
           <div className="fixed inset-y-0 right-0 flex w-full max-w-xs flex-col border-l border-[#E2E8F0] dark:border-[#1E324D] bg-white dark:bg-[#07111F] p-6 shadow-xl">
             <div className="flex items-center justify-between pb-6 border-b border-[#E2E8F0] dark:border-[#1E324D]">
-              <JanSetuLogo size="sm" />
+              <ResolveXLogo size="sm" />
               <button
                 type="button"
                 onClick={() => setMobileOpen(false)}

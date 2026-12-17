@@ -30,14 +30,21 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "JanSetu — Multilingual Civic Intelligence & Accountability Platform",
-    template: "%s | JanSetu",
+    default: "ResolveX — Multilingual Civic Intelligence & Accountability Platform",
+    template: "%s | ResolveX",
   },
   description:
-    "Every Voice Connected. Every Problem Understood. Report public infrastructure issues in English, Hindi, or Marathi, connect with your community, and track transparent resolution.",
+    "From Complaints to Change. Every Voice Connected. Every Issue Understood. Powered by BharatGen Param 2 Embedding 1B.",
   icons: {
-    icon: "/brand/favicon.svg",
-    apple: "/brand/app-icon.svg",
+    icon: "/favicon.svg",
+    apple: "/brand/resolvex-icon.svg",
+  },
+  openGraph: {
+    title: "ResolveX — Multilingual Civic Intelligence & Accountability Platform",
+    description:
+      "From Complaints to Change. Report civic issues in your language, connect with your community, and track transparent resolution.",
+    type: "website",
+    siteName: "ResolveX",
   },
 };
 

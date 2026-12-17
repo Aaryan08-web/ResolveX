@@ -69,7 +69,7 @@ describe("Param 2 Service Boundary & Configuration", () => {
   });
 
   it("throws Param2ConfigurationError instead of generating fake embeddings", async () => {
-    await expect(embedCivicText("No water supply in Hadapsar")).rejects.toThrow(
+    await expect(embedCivicText("No water supply in Powai, Mumbai")).rejects.toThrow(
       Param2ConfigurationError
     );
   });
