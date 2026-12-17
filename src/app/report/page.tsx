@@ -6,9 +6,13 @@ import {
   AlertCircle,
   ArrowLeft,
   ArrowRight,
+  Check,
   CheckCircle2,
+  Copy,
   Cpu,
+  History,
   ImagePlus,
+  Layers,
   Loader2,
   MapPin,
   Mic,
@@ -48,6 +52,18 @@ interface CandidateIncident {
   community_confirmations: number;
   created_at: string;
   matchReasons?: string[];
+}
+
+interface PotentialRecurrence {
+  resolutionId: string;
+  locality: string;
+  actionTaken: string;
+  verifiedByCitizens: boolean;
+}
+
+interface ConnectedDeptLink {
+  relatedDepartment: string;
+  investigationHint: string;
 }
 
 interface UploadedAttachment {
@@ -100,15 +116,24 @@ export default function ReportIssuePage() {
   >("pending");
   const [selectedDeptId, setSelectedDeptId] = useState<string>("");
   const [candidateIncidents, setCandidateIncidents] = useState<CandidateIncident[]>([]);
+  const [candidateWarning, setCandidateWarning] = useState<string | null>(null);
+  const [potentialRecurrences, setPotentialRecurrences] = useState<PotentialRecurrence[]>([]);
+  const [connectedDepartments, setConnectedDepartments] = useState<ConnectedDeptLink[]>([]);
+  const [relatedToRecurring, setRelatedToRecurring] = useState(false);
   const [joinIncidentId, setJoinIncidentId] = useState<string | null>(null);
 
   // Step 4 state
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
+  const [copiedTrackingId, setCopiedTrackingId] = useState(false);
   const [submittedResult, setSubmittedResult] = useState<{
     complaintId: string;
     trackingId: string;
     incidentId: string;
+    semanticStatus?: string;
+    embeddingWarning?: string | null;
+    departmentName?: string;
+    submittedAt?: string;
   } | null>(null);
 
   const selectedLanguageMeta = MUMBAI_MULTILINGUAL_REPORTS.find(
@@ -233,6 +258,10 @@ export default function ReportIssuePage() {
     setAnalyzing(true);
     setAnalysisUnavailableMsg(null);
     setCandidateIncidents([]);
+    setCandidateWarning(null);
+    setPotentialRecurrences([]);
+    setConnectedDepartments([]);
+    setRelatedToRecurring(false);
 
     try {
       const res = await fetch("/api/intelligence/analyze", {
@@ -252,8 +281,7 @@ export default function ReportIssuePage() {
         setSemanticStatus("unavailable");
         setRequiresHumanReview(true);
         setAnalysisUnavailableMsg(
-          data.error ||
-            "Param 2 Embedding 1B endpoint is unavailable. Please select a department manually or submit for human review."
+          "Automated semantic analysis is currently unavailable. You can select a department manually or submit for human review."
         );
       } else {
         setSemanticStatus("completed");
@@ -263,6 +291,9 @@ export default function ReportIssuePage() {
         setRequiresHumanReview(Boolean(rec.requiresHumanReview));
         setAnalysisRationale(rec.rationale);
         setCandidateIncidents((data.candidateIncidents as CandidateIncident[]) ?? []);
+        setCandidateWarning(data.candidateWarning ? String(data.candidateWarning) : null);
+        setPotentialRecurrences((data.potentialRecurrences as PotentialRecurrence[]) ?? []);
+        setConnectedDepartments((data.connectedDepartments as ConnectedDeptLink[]) ?? []);
 
         const matchedDept = departments.find((d) => d.name === rec.primaryDepartment);
         if (matchedDept) {
@@ -331,12 +362,31 @@ export default function ReportIssuePage() {
 
       const data = await res.json();
       if (!res.ok) {
-        setSubmitError(data.error || "Unable to submit complaint.");
+        setSubmitError("We could not save your complaint right now. Please try again.");
         setSubmitting(false);
         return;
       }
 
-      setSubmittedResult(data);
+      const deptName =
+        departments.find((d) => d.id === selectedDeptId)?.name ||
+        recommendedDeptName ||
+        "Pending Human Review";
+
+      setSubmittedResult({
+        complaintId: data.complaintId,
+        trackingId: data.trackingId,
+        incidentId: data.incidentId,
+        semanticStatus: data.semanticStatus,
+        embeddingWarning: data.embeddingWarning ?? null,
+        departmentName: deptName,
+        submittedAt: new Intl.DateTimeFormat("en-IN", {
+          day: "numeric",
+          month: "short",
+          year: "numeric",
+          hour: "2-digit",
+          minute: "2-digit",
+        }).format(new Date()),
+      });
     } catch {
       setSubmitError("Network error while submitting complaint.");
     } finally {
@@ -354,23 +404,76 @@ export default function ReportIssuePage() {
                 <CheckCircle2 className="h-7 w-7" />
               </div>
               <div>
-                <Badge variant="emerald">Saved to Supabase</Badge>
+                <Badge variant="emerald">Saved Successfully</Badge>
                 <h2 className="mt-3 text-2xl font-bold text-[#0B1F3A] dark:text-white">
-                  Your civic report has been recorded
+                  Complaint Submitted Successfully
                 </h2>
                 <p className="mt-1.5 text-sm text-[#475569] dark:text-slate-300">
                   Save your tracking ID below to follow department updates and resolution verification.
                 </p>
               </div>
 
-              <div className="rounded-xl border border-[#E2E8F0] dark:border-[#1E324D] bg-[#F8FAFC] dark:bg-[#0B1626] p-4">
+              <div className="rounded-xl border border-[#E2E8F0] dark:border-[#1E324D] bg-[#F8FAFC] dark:bg-[#0B1626] p-4 space-y-3">
                 <p className="text-xs uppercase tracking-wider text-[#64748B]">
                   Complaint Tracking ID
                 </p>
-                <p className="mt-1 font-mono text-2xl font-bold text-[#2563EB]">
-                  {submittedResult.trackingId}
-                </p>
+                <div className="flex items-center justify-center gap-2">
+                  <p className="font-mono text-2xl font-bold text-[#2563EB]">
+                    {submittedResult.trackingId}
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      navigator.clipboard?.writeText(submittedResult.trackingId);
+                      setCopiedTrackingId(true);
+                      setTimeout(() => setCopiedTrackingId(false), 2000);
+                    }}
+                    aria-label="Copy tracking ID"
+                    className="inline-flex h-8 items-center gap-1 rounded-lg border border-[#E2E8F0] dark:border-[#1E324D] bg-white dark:bg-[#0F1D30] px-2.5 text-xs font-medium text-[#0B1F3A] dark:text-white hover:bg-slate-50 cursor-pointer"
+                  >
+                    {copiedTrackingId ? (
+                      <>
+                        <Check className="h-3.5 w-3.5 text-[#059669]" />
+                        <span>Copied</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="h-3.5 w-3.5" />
+                        <span>Copy</span>
+                      </>
+                    )}
+                  </button>
+                </div>
+
+                <div className="grid grid-cols-1 gap-2 pt-3 border-t border-[#E2E8F0] dark:border-[#1E324D] text-xs sm:grid-cols-3">
+                  <div>
+                    <span className="text-[#64748B] block">Department</span>
+                    <span className="font-semibold text-[#0B1F3A] dark:text-white">
+                      {submittedResult.departmentName}
+                    </span>
+                  </div>
+                  <div>
+                    <span className="text-[#64748B] block">Current Status</span>
+                    <span className="font-semibold text-[#2563EB]">
+                      {joinIncidentId ? "Grouped" : "Submitted"}
+                    </span>
+                  </div>
+                  <div>
+                    <span className="text-[#64748B] block">Submitted</span>
+                    <span className="font-semibold text-[#0B1F3A] dark:text-white">
+                      {submittedResult.submittedAt}
+                    </span>
+                  </div>
+                </div>
               </div>
+
+              {(submittedResult.embeddingWarning ||
+                submittedResult.semanticStatus === "unavailable" ||
+                submittedResult.semanticStatus === "failed") && (
+                <div className="rounded-xl border border-amber-200 dark:border-amber-800/60 bg-amber-50/80 dark:bg-amber-950/30 p-3.5 text-xs text-amber-900 dark:text-amber-200 text-left">
+                  Your complaint and tracking ID are safely saved. Intelligent semantic indexing is pending and will be processed for authority review.
+                </div>
+              )}
 
               <div className="flex flex-wrap justify-center gap-3 pt-2">
                 <Link href={`/complaints/${submittedResult.complaintId}`}>
@@ -789,18 +892,93 @@ export default function ReportIssuePage() {
                     </select>
                   </div>
 
+                  {/* Connected Departments Requiring Coordination */}
+                  {connectedDepartments.length > 0 && (
+                    <div className="rounded-xl border border-[#E2E8F0] dark:border-[#1E324D] bg-[#F8FAFC] dark:bg-[#0B1626] p-4 space-y-2.5">
+                      <p className="text-xs font-semibold uppercase tracking-wider text-[#0D9488] flex items-center gap-1.5">
+                        <Layers className="h-3.5 w-3.5" />
+                        <span>Connected Departments Requiring Coordination</span>
+                      </p>
+                      <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                        {connectedDepartments.map((cd) => (
+                          <div
+                            key={cd.relatedDepartment}
+                            className="rounded-lg border border-[#E2E8F0] dark:border-[#1E324D] bg-white dark:bg-[#0F1D30] p-3 text-xs"
+                          >
+                            <p className="font-bold text-[#0B1F3A] dark:text-white">
+                              {cd.relatedDepartment}
+                            </p>
+                            <p className="mt-1 text-[#475569] dark:text-slate-300">
+                              {cd.investigationHint}
+                            </p>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Similar Issues Previously Reported (Recurring Problem Discovery) */}
+                  {potentialRecurrences.length > 0 && (
+                    <div className="rounded-xl border border-amber-200 dark:border-amber-800/60 bg-amber-50/50 dark:bg-amber-950/20 p-4 space-y-3">
+                      <div className="flex items-center justify-between gap-2">
+                        <p className="text-xs font-semibold uppercase tracking-wider text-amber-800 dark:text-amber-300 flex items-center gap-1.5">
+                          <History className="h-3.5 w-3.5" />
+                          <span>Similar Issues Previously Reported</span>
+                        </p>
+                        <Badge variant="demo">Possible Recurrence</Badge>
+                      </div>
+                      <div className="space-y-2">
+                        {potentialRecurrences.map((pr) => (
+                          <div
+                            key={pr.resolutionId}
+                            className="rounded-lg border border-[#E2E8F0] dark:border-[#1E324D] bg-white dark:bg-[#0F1D30] p-3 text-xs space-y-1"
+                          >
+                            <div className="flex items-center justify-between">
+                              <span className="font-semibold text-[#0B1F3A] dark:text-white">
+                                {pr.locality}
+                              </span>
+                              <Badge variant={pr.verifiedByCitizens ? "emerald" : "default"}>
+                                {pr.verifiedByCitizens ? "Citizen Verified" : "Recorded Resolution"}
+                              </Badge>
+                            </div>
+                            <p className="text-[#475569] dark:text-slate-300">
+                              Previous action: {pr.actionTaken}
+                            </p>
+                          </div>
+                        ))}
+                      </div>
+                      <label className="flex items-center gap-2 text-xs font-medium text-[#0B1F3A] dark:text-slate-200 cursor-pointer">
+                        <input
+                          type="checkbox"
+                          checked={relatedToRecurring}
+                          onChange={(e) => setRelatedToRecurring(e.target.checked)}
+                          className="h-4 w-4 rounded border-slate-300"
+                        />
+                        <span>
+                          Yes, this issue appears to be recurring after a previous resolution.
+                        </span>
+                      </label>
+                    </div>
+                  )}
+
                   {/* Duplicate / Shared Incident Discovery */}
                   <div className="space-y-3 border-t border-[#E2E8F0] dark:border-[#1E324D] pt-5">
                     <div className="flex items-center justify-between">
                       <p className="text-sm font-semibold text-[#0B1F3A] dark:text-white">
                         Potentially Related Incidents in {locality}
                       </p>
-                      <Badge variant="default">
-                        {candidateIncidents.length} found
-                      </Badge>
+                      {!candidateWarning && (
+                        <Badge variant="default">
+                          {candidateIncidents.length} found
+                        </Badge>
+                      )}
                     </div>
 
-                    {candidateIncidents.length === 0 ? (
+                    {candidateWarning ? (
+                      <div className="rounded-xl border border-amber-200 dark:border-amber-800/60 bg-amber-50/70 dark:bg-amber-950/20 p-3.5 text-xs text-amber-900 dark:text-amber-200">
+                        Related incident search is temporarily unavailable. Your report will still be submitted and reviewed by the civic team.
+                      </div>
+                    ) : candidateIncidents.length === 0 ? (
                       <p className="text-xs text-[#64748B]">
                         No open incidents matched this locality yet. Your submission will start a new trackable incident.
                       </p>
