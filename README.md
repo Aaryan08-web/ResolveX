@@ -1,4 +1,8 @@
-![ResolveX — From Complaints to Change. Three languages, one civic incident. Team TechSpark at BharatGen Embeddathon 2026, Techfest IIT Bombay.](docs/assets/resolvex-banner.svg)
+<p align="center">
+  <img width="100%" alt="ResolveX — From Complaints to Change." src="https://capsule-render.vercel.app/api?type=waving&amp;color=0:081633,100:10665F&amp;height=220&amp;section=header&amp;text=ResolveX&amp;fontSize=78&amp;fontColor=FFFFFF&amp;fontAlignY=37&amp;desc=From%20Complaints%20to%20Change.&amp;descSize=22&amp;descAlignY=60" />
+</p>
+
+<p align="center"><strong>Team TechSpark · BharatGen Embeddathon 2026 · Techfest, IIT Bombay</strong></p>
 
 <p align="center">
   <img alt="BharatGen Param 2 Embedding 1B" src="https://img.shields.io/badge/BharatGen-Param_2_Embedding_1B-087F75?style=flat-square" />
@@ -107,7 +111,18 @@ See the [routing code](src/lib/intelligence/department-routing.ts), [suggestion 
 
 ## Benchmark results
 
-![Param 2 routed 94 of 108 complaints correctly, compared with 36 of 108 for keyword matching.](docs/assets/routing-accuracy.svg)
+| Routing method | Correct predictions | Accuracy |
+|---|---:|---:|
+| **Param 2 Embedding 1B** | **94 / 108** | **87.04%** |
+| Keyword matching | 36 / 108 | 33.33% |
+
+```mermaid
+pie showData
+    title Duplicate classification across 24 pairs
+    "Correctly matched" : 12
+    "Correctly kept separate" : 10
+    "Incorrectly matched" : 2
+```
 
 The benchmark used **36 authored queries per language** across nine departments. Param 2 routed **58 more queries correctly** than the keyword baseline on this set.
 
@@ -157,7 +172,7 @@ cp .env.example .env.local
 ```
 
 1. Fill in [the environment template](.env.example) in your local copy. Set `NEXT_PUBLIC_APP_URL` to `http://localhost:3000`, add the Supabase URL and publishable key, and set `PARAM2_API_URL`, `PARAM2_API_KEY` and `PARAM2_MODEL=param2-embedding`. Keep secret keys server-side and out of Git.
-2. In a fresh Supabase project, apply the [SQL migrations](supabase/migrations/) in order from **0001 through 0006**. The final migration adds officer permissions and cross-department links.
+2. In a fresh Supabase project, apply the [SQL migrations](supabase/migrations/) in order from **0001 through 0007**. Migration 0006 adds officer permissions and cross-department links. [Migration 0007](supabase/migrations/0007_phase9_consolidation_and_demo.sql) adds demo flags and consolidates status notifications by citizen.
 3. Configure email authentication and, if using Google login, allow the local `/auth/callback` redirect in Supabase.
 4. Run `npm run dev` and open [localhost:3000](http://localhost:3000).
 
