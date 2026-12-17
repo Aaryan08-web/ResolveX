@@ -228,9 +228,42 @@ CREATE TABLE IF NOT EXISTS public.status_history (
   actor_id uuid REFERENCES public.profiles(id) ON DELETE SET NULL,
   previous_status text,
   new_status text NOT NULL,
-  note text,
+  public_note text,
+  internal_note text,
+  is_internal boolean NOT NULL DEFAULT false,
   created_at timestamptz NOT NULL DEFAULT now()
 );
+
+-- Citizen-safe status history RPC: never exposes actor_id or internal_note
+CREATE OR REPLACE FUNCTION public.get_citizen_status_history(target_incident_id uuid)
+RETURNS TABLE (
+  id uuid,
+  incident_id uuid,
+  previous_status text,
+  new_status text,
+  public_note text,
+  created_at timestamptz
+)
+LANGUAGE sql
+STABLE
+SECURITY DEFINER
+SET search_path = public
+AS $$
+  SELECT
+    sh.id,
+    sh.incident_id,
+    sh.previous_status,
+    sh.new_status,
+    sh.public_note,
+    sh.created_at
+  FROM public.status_history sh
+  WHERE sh.incident_id = target_incident_id
+    AND sh.is_internal = false
+  ORDER BY sh.created_at ASC;
+$$;
+
+REVOKE ALL ON FUNCTION public.get_citizen_status_history(uuid) FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION public.get_citizen_status_history(uuid) TO authenticated;
 
 CREATE TABLE IF NOT EXISTS public.notifications (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -356,11 +389,13 @@ CREATE POLICY "Citizens insert own confirmation"
   ON public.community_confirmations FOR INSERT
   WITH CHECK (auth.uid() = citizen_id);
 
--- status_history: authenticated read, authority-only insert
+-- status_history: authority-only direct SELECT (protects actor_id and internal_note);
+-- citizens use get_citizen_status_history(uuid) RPC.
 DROP POLICY IF EXISTS "Authenticated users read status history" ON public.status_history;
-CREATE POLICY "Authenticated users read status history"
+DROP POLICY IF EXISTS "Authorities read status history" ON public.status_history;
+CREATE POLICY "Authorities read status history"
   ON public.status_history FOR SELECT
-  USING (auth.role() = 'authenticated');
+  USING (public.is_authority());
 
 DROP POLICY IF EXISTS "Authorities insert status history" ON public.status_history;
 CREATE POLICY "Authorities insert status history"

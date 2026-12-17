@@ -22,9 +22,16 @@ export async function GET(request: Request) {
     const { data, error } = await supabase.auth.exchangeCodeForSession(code);
     if (!error && data.user) {
       const role = resolveUserRole(data.user);
-      const onboardingCompleted = Boolean(
-        data.user.user_metadata?.onboarding_completed
-      );
+      let onboardingCompleted = false;
+
+      if (!isAuthorityRole(role)) {
+        const { data: profile } = await supabase
+          .from("profiles")
+          .select("onboarding_completed")
+          .eq("id", data.user.id)
+          .maybeSingle();
+        onboardingCompleted = Boolean(profile?.onboarding_completed);
+      }
 
       let defaultDestination = "/dashboard";
       if (isAuthorityRole(role)) {

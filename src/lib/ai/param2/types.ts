@@ -22,6 +22,7 @@ export interface Param2EmbeddingResponse {
   model: string;
   dimension: Param2Dimension;
   vectors: Param2EmbeddingVector[];
+  latencyMs: number;
   mode: "live";
 }
 

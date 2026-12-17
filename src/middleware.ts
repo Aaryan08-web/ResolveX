@@ -55,9 +55,9 @@ export async function middleware(request: NextRequest) {
   } = await supabase.auth.getUser();
 
   const role = resolveUserRole(user);
-  let onboardingCompleted = Boolean(user?.user_metadata?.onboarding_completed);
+  let onboardingCompleted = false;
 
-  // If citizen is accessing a private citizen route, verify persisted profile onboarding_completed
+  // public.profiles is the authoritative source of truth for onboarding_completed
   if (user && !isAuthorityRole(role) && isPrivateCitizenRoute(pathname)) {
     const { data: profile, error: profileError } = await supabase
       .from("profiles")

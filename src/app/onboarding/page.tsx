@@ -46,14 +46,14 @@ export default function OnboardingPage() {
         return;
       }
 
-      // Check persisted profile first, falling back to user_metadata
+      // public.profiles is authoritative for onboarding_completed (prevents metadata redirect loops)
       const { data: profile } = await supabase
         .from("profiles")
         .select("full_name, preferred_language, locality, onboarding_completed")
         .eq("id", user.id)
         .maybeSingle();
 
-      if (profile?.onboarding_completed || user.user_metadata?.onboarding_completed) {
+      if (profile?.onboarding_completed) {
         router.replace("/dashboard");
         return;
       }

@@ -102,8 +102,13 @@ export function AuthFormShell({ mode }: { mode: AuthMode }) {
 
     if (isAuthorityRole(role)) {
       router.push("/authority/dashboard");
-    } else if (!data.user?.user_metadata?.onboarding_completed) {
-      router.push("/onboarding");
+    } else if (data.user) {
+      const { data: profile } = await supabase
+        .from("profiles")
+        .select("onboarding_completed")
+        .eq("id", data.user.id)
+        .maybeSingle();
+      router.push(profile?.onboarding_completed ? "/dashboard" : "/onboarding");
     } else {
       router.push("/dashboard");
     }
