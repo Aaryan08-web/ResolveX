@@ -7,67 +7,49 @@
 </p>
 
 <p align="center">
-  <strong>Built by Team TechSpark</strong> · BharatGen Embeddathon 2026 · Techfest, IIT Bombay
+  <strong>Built by Team TechSpark</strong><br />
+  <sub>BharatGen Embeddathon 2026 · IIT Bombay</sub>
 </p>
+
+<br />
 
 <p align="center">
   <a href="https://resolvex.velourastores.in">
-    <img src="https://img.shields.io/badge/LIVE_WEBSITE-resolvex.velourastores.in-0D9488?style=for-the-badge&amp;logo=vercel&amp;logoColor=white" alt="Live Website" />
+    <img src="docs/assets/buttons/live-demo.svg" alt="Launch Live Demo — ResolveX" width="340" height="72" />
   </a>
-  <a href="https://resolvex.velourastores.in/demo">
-    <img src="https://img.shields.io/badge/EXPLORE_DEMO-Interactive_Walkthrough-2563EB?style=for-the-badge" alt="Explore Demo" />
-  </a>
+</p>
+
+<p align="center">
+  <a href="https://resolvex.velourastores.in"><strong>resolvex.velourastores.in</strong></a>
+</p>
+
+<br />
+
+<p align="center">
   <a href="https://resolvex.velourastores.in/login">
-    <img src="https://img.shields.io/badge/CITIZEN_PORTAL-Sign_In-06B6D4?style=for-the-badge" alt="Citizen Portal" />
+    <img src="https://img.shields.io/badge/Citizen_Portal-Sign_In-2563EB?style=for-the-badge" alt="Citizen Portal" />
   </a>
-  <a href="https://resolvex.velourastores.in/authority/login">
-    <img src="https://img.shields.io/badge/GOVERNMENT_PORTAL-Restricted_Access-081633?style=for-the-badge" alt="Government Portal (Restricted to Provisioned Accounts)" />
+  &nbsp;
+  <a href="https://resolvex.velourastores.in/authority/demo">
+    <img src="https://img.shields.io/badge/Government_Demo-Interactive_Preview-0D9488?style=for-the-badge" alt="Government Demo" />
   </a>
+  &nbsp;
   <a href="https://resolvex.velourastores.in/evaluation">
-    <img src="https://img.shields.io/badge/EVALUATION-Benchmark_Metrics-0D9488?style=for-the-badge" alt="Evaluation" />
-  </a>
-  <a href="https://github.com/VedantDevTech/ResolveX">
-    <img src="https://img.shields.io/badge/GITHUB-VedantDevTech%2FResolveX-1E293B?style=for-the-badge&amp;logo=github&amp;logoColor=white" alt="GitHub Repository" />
+    <img src="https://img.shields.io/badge/Evaluation-Benchmark_Metrics-7C3AED?style=for-the-badge" alt="Evaluation" />
   </a>
 </p>
 
-<p align="center">
-  <sub>Government Portal access is restricted to server-provisioned officer and administrator accounts.</sub>
-</p>
+<br />
 
-<p align="center">
-  <img src="https://img.shields.io/badge/BharatGen_Embeddathon-2026-081633?style=flat-square" alt="BharatGen Embeddathon 2026" />
-  <img src="https://img.shields.io/badge/IIT_Bombay-Techfest-2563EB?style=flat-square" alt="IIT Bombay Techfest" />
-  <img src="https://img.shields.io/badge/Team-TechSpark-06B6D4?style=flat-square" alt="Team TechSpark" />
-  <img src="https://img.shields.io/badge/Status-Hackathon_Prototype-995014?style=flat-square" alt="Hackathon Prototype" />
-  <img src="https://img.shields.io/badge/Live_Demo-Deployed-0D9488?style=flat-square" alt="Live Demo" />
-</p>
+### Quick Start for Judges
 
-<p align="center">
-  <img src="https://img.shields.io/badge/AI_Model-Param_2_Embedding_1B-0D9488?style=flat-square" alt="Param 2 Embedding 1B" />
-  <img src="https://img.shields.io/badge/Vector_Dimensions-2048-2563EB?style=flat-square" alt="2048 Dimensions" />
-  <img src="https://img.shields.io/badge/Search-Semantic_Cosine-06B6D4?style=flat-square" alt="Semantic Search" />
-  <img src="https://img.shields.io/badge/Matching-Cross--Lingual-081633?style=flat-square" alt="Cross-Lingual Matching" />
-  <img src="https://img.shields.io/badge/Input_Languages-23-0D9488?style=flat-square" alt="23 Input Languages" />
-</p>
+| Portal | Link | What to Explore |
+|---|---|---|
+| **Citizen Portal** | [resolvex.velourastores.in/login](https://resolvex.velourastores.in/login) | Sign in to submit a multilingual report, test Param 2 matching, and track status updates. |
+| **Government Demo** | [resolvex.velourastores.in/authority/demo](https://resolvex.velourastores.in/authority/demo) | No login required — inspect 5 consolidated reports, simulate status updates, and test coordination. |
+| **Guided Walkthrough** | [resolvex.velourastores.in/demo](https://resolvex.velourastores.in/demo) | Step-by-step interactive walkthrough of the Powai water supply scenario. |
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Next.js-15.5.31-111827?style=flat-square&amp;logo=nextdotjs" alt="Next.js 15" />
-  <img src="https://img.shields.io/badge/React-19.1.0-087EA4?style=flat-square&amp;logo=react&amp;logoColor=white" alt="React 19" />
-  <img src="https://img.shields.io/badge/TypeScript-5-3178C6?style=flat-square&amp;logo=typescript&amp;logoColor=white" alt="TypeScript" />
-  <img src="https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?style=flat-square&amp;logo=tailwindcss&amp;logoColor=white" alt="Tailwind CSS" />
-  <img src="https://img.shields.io/badge/Supabase-PostgreSQL-096D58?style=flat-square&amp;logo=supabase" alt="Supabase" />
-  <img src="https://img.shields.io/badge/pgvector-2048d-2563EB?style=flat-square&amp;logo=postgresql&amp;logoColor=white" alt="pgvector" />
-  <img src="https://img.shields.io/badge/AWS_EC2-Mumbai-081633?style=flat-square&amp;logo=amazonaws&amp;logoColor=white" alt="AWS EC2" />
-</p>
-
-<p align="center">
-  <img src="https://img.shields.io/github/stars/VedantDevTech/ResolveX?style=flat-square&amp;color=2563EB" alt="GitHub stars" />
-  <img src="https://img.shields.io/github/forks/VedantDevTech/ResolveX?style=flat-square&amp;color=06B6D4" alt="GitHub forks" />
-  <img src="https://img.shields.io/github/last-commit/VedantDevTech/ResolveX?style=flat-square&amp;color=0D9488" alt="Last commit" />
-  <img src="https://img.shields.io/github/repo-size/VedantDevTech/ResolveX?style=flat-square&amp;color=081633" alt="Repository size" />
-  <img src="https://img.shields.io/github/contributors/VedantDevTech/ResolveX?style=flat-square&amp;color=2563EB" alt="Contributors" />
-</p>
+<sub>Note: Adding the new <code>/authority/demo</code> route to the live server requires pulling <code>main</code> and rebuilding on EC2; all other routes are live.</sub>
 
 ---
 
@@ -83,6 +65,13 @@
 ---
 
 ## Overview
+
+<p>
+  <img src="https://img.shields.io/badge/BharatGen_Embeddathon-2026-081633?style=flat-square" alt="BharatGen Embeddathon 2026" />
+  <img src="https://img.shields.io/badge/IIT_Bombay-Techfest-2563EB?style=flat-square" alt="IIT Bombay Techfest" />
+  <img src="https://img.shields.io/badge/Team-TechSpark-06B6D4?style=flat-square" alt="Team TechSpark" />
+  <img src="https://img.shields.io/badge/Status-Hackathon_Prototype-995014?style=flat-square" alt="Hackathon Prototype" />
+</p>
 
 **ResolveX** is a multilingual civic intelligence and public accountability platform built for **PS 3 – Complaint Routing** at **BharatGen Embeddathon 2026 (Techfest, IIT Bombay)**.
 
@@ -211,6 +200,13 @@ flowchart TD
 
 ## BharatGen Param 2 Intelligence
 
+<p>
+  <img src="https://img.shields.io/badge/AI_Model-Param_2_Embedding_1B-0D9488?style=flat-square" alt="Param 2 Embedding 1B" />
+  <img src="https://img.shields.io/badge/Vector_Dimensions-2048-2563EB?style=flat-square" alt="2048 Dimensions" />
+  <img src="https://img.shields.io/badge/Matching-Cross--Lingual-081633?style=flat-square" alt="Cross-Lingual Matching" />
+  <img src="https://img.shields.io/badge/Input_Languages-23-0D9488?style=flat-square" alt="23 Input Languages" />
+</p>
+
 **BharatGen Param 2 Embedding 1B (`param2-embedding`) is the sole AI model permitted and used in ResolveX.** ResolveX uses no generative LLM, no external translation API, no external reranker, and no speech-to-text API (voice typing uses the user's device keyboard).
 
 <p align="center">
@@ -244,6 +240,15 @@ flowchart TD
 
 ## Technology Stack
 
+<p>
+  <img src="https://img.shields.io/badge/Next.js-15.5.31-111827?style=flat-square&amp;logo=nextdotjs" alt="Next.js 15" />
+  <img src="https://img.shields.io/badge/React-19.1.0-087EA4?style=flat-square&amp;logo=react&amp;logoColor=white" alt="React 19" />
+  <img src="https://img.shields.io/badge/TypeScript-5-3178C6?style=flat-square&amp;logo=typescript&amp;logoColor=white" alt="TypeScript" />
+  <img src="https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?style=flat-square&amp;logo=tailwindcss&amp;logoColor=white" alt="Tailwind CSS" />
+  <img src="https://img.shields.io/badge/Supabase-PostgreSQL-096D58?style=flat-square&amp;logo=supabase" alt="Supabase" />
+  <img src="https://img.shields.io/badge/pgvector-2048d-2563EB?style=flat-square&amp;logo=postgresql&amp;logoColor=white" alt="pgvector" />
+</p>
+
 <p align="center">
   <img src="docs/assets/infographics/technology-stack.svg" alt="ResolveX Technology Stack" width="100%" />
 </p>
@@ -259,6 +264,12 @@ flowchart TD
 ---
 
 ## Evaluation
+
+<p>
+  <img src="https://img.shields.io/badge/Routing_Accuracy-87.04%25_(94%2F108)-0D9488?style=flat-square" alt="Routing Accuracy" />
+  <img src="https://img.shields.io/badge/Duplicate_F1-92.31%25-2563EB?style=flat-square" alt="Duplicate F1" />
+  <img src="https://img.shields.io/badge/Recall%403-100%25_(108%2F108)-06B6D4?style=flat-square" alt="Recall@3" />
+</p>
 
 All metrics below are measured directly from [evaluation/actual_results.json](evaluation/actual_results.json) on our curated benchmark of **108 labelled queries** (36 English, 36 Hindi, 36 Marathi across 9 departments) and **24 labelled duplicate pairs**.
 
@@ -283,6 +294,12 @@ All metrics below are measured directly from [evaluation/actual_results.json](ev
 <a id="deployment"></a>
 
 ## Live Deployment
+
+<p>
+  <img src="https://img.shields.io/badge/AWS_EC2-Mumbai_t3.micro-081633?style=flat-square&amp;logo=amazonaws&amp;logoColor=white" alt="AWS EC2" />
+  <img src="https://img.shields.io/badge/HTTPS-Let's_Encrypt-0D9488?style=flat-square" alt="HTTPS" />
+  <img src="https://img.shields.io/badge/Process-PM2_%2B_Nginx-2563EB?style=flat-square" alt="PM2 and Nginx" />
+</p>
 
 <p align="center">
   <img src="docs/assets/architecture/deployment-topology.svg" alt="ResolveX AWS EC2 and Managed Services Topology" width="100%" />
@@ -460,6 +477,14 @@ Additional workflow views (`03-report-issue.png`, `04-intelligent-matching.png`,
 
 <p align="center">
   <img src="docs/assets/banners/footer-banner.svg" alt="ResolveX Footer Banner" width="100%" />
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/github/stars/VedantDevTech/ResolveX?style=flat-square&amp;color=2563EB" alt="GitHub stars" />
+  <img src="https://img.shields.io/github/forks/VedantDevTech/ResolveX?style=flat-square&amp;color=06B6D4" alt="GitHub forks" />
+  <img src="https://img.shields.io/github/last-commit/VedantDevTech/ResolveX?style=flat-square&amp;color=0D9488" alt="Last commit" />
+  <img src="https://img.shields.io/github/repo-size/VedantDevTech/ResolveX?style=flat-square&amp;color=081633" alt="Repository size" />
+  <img src="https://img.shields.io/github/contributors/VedantDevTech/ResolveX?style=flat-square&amp;color=2563EB" alt="Contributors" />
 </p>
 
 <p align="center">
