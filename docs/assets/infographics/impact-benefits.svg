@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 380" fill="none" role="img" aria-label="ResolveX Impact and Benefits Across Four Stakeholder Groups">
+  <rect width="1200" height="380" rx="16" fill="#081633"/>
+  <text x="40" y="38" fill="#38BDF8" font-family="system-ui, sans-serif" font-size="12" font-weight="700" letter-spacing="1.2">EXPECTED IMPACT &amp; STAKEHOLDER BENEFITS (PROTOTYPE FRAMEWORK)</text>
+
+  <g transform="translate(40, 58)">
+    <rect width="265" height="206" rx="12" fill="#0F2347" stroke="#2563EB"/>
+    <text x="18" y="30" fill="#60A5FA" font-family="system-ui, sans-serif" font-size="12" font-weight="800">CITIZENS</text>
+    <text x="18" y="60" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="12">• Report in familiar languages</text>
+    <text x="18" y="88" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="12">• Reduced reporting friction</text>
+    <text x="18" y="116" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="12">• Individual tracking IDs</text>
+    <text x="18" y="144" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="12">• Transparent resolution check</text>
+    <text x="18" y="182" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="11">Accessible across 23 inputs</text>
+  </g>
+
+  <g transform="translate(325, 58)">
+    <rect width="265" height="206" rx="12" fill="#0F2347" stroke="#06B6D4"/>
+    <text x="18" y="30" fill="#22D3EE" font-family="system-ui, sans-serif" font-size="12" font-weight="800">GOVERNMENT OFFICERS</text>
+    <text x="18" y="60" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="12">• Reduced repetitive review</text>
+    <text x="18" y="88" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="12">• Consolidated incident queues</text>
+    <text x="18" y="116" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="12">• Better departmental routing</text>
+    <text x="18" y="144" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="12">• Access to past resolutions</text>
+    <text x="18" y="182" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="11">Scoped to assigned department</text>
+  </g>
+
+  <g transform="translate(610, 58)">
+    <rect width="265" height="206" rx="12" fill="#0F2347" stroke="#0D9488"/>
+    <text x="18" y="30" fill="#2DD4BF" font-family="system-ui, sans-serif" font-size="12" font-weight="800">MUNICIPAL ADMINISTRATORS</text>
+    <text x="18" y="60" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="12">• Locality-level visibility</text>
+    <text x="18" y="88" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="12">• Performance monitoring</text>
+    <text x="18" y="116" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="12">• Cross-dept coordination</text>
+    <text x="18" y="144" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="12">• Recurring fault analysis</text>
+    <text x="18" y="182" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="11">City-wide admin oversight</text>
+  </g>
+
+  <g transform="translate(895, 58)">
+    <rect width="265" height="206" rx="12" fill="#0F2347" stroke="#14B8A6"/>
+    <text x="18" y="30" fill="#5EEAD4" font-family="system-ui, sans-serif" font-size="12" font-weight="800">COMMUNITIES</text>
+    <text x="18" y="60" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="12">• Collective representation</text>
+    <text x="18" y="88" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="12">• Inclusive participation</text>
+    <text x="18" y="116" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="12">• Improved accountability</text>
+    <text x="18" y="144" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="12">• Shared civic issue clarity</text>
+    <text x="18" y="182" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="11">Citizen verification loop</text>
+  </g>
+
+  <!-- Illustrative Scenario Strip -->
+  <g transform="translate(40, 282)">
+    <rect width="1120" height="72" rx="12" fill="#0D3440" stroke="#14B8A6" stroke-opacity="0.6"/>
+    <text x="20" y="26" fill="#5EEAD4" font-family="system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="1">ILLUSTRATIVE WORKLOAD CONSOLIDATION SCENARIO (NOT A MEASURED MUNICIPAL DEPLOYMENT METRIC)</text>
+    <text x="20" y="52" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="15" font-weight="700">5 individual reports  →  1 consolidated incident  →  4 potentially avoided duplicate work items</text>
+  </g>
+</svg>

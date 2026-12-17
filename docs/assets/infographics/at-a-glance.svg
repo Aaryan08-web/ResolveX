@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 260" fill="none" role="img" aria-label="ResolveX Project at a Glance">
+  <rect width="1200" height="260" rx="16" fill="#081633"/>
+  <text x="40" y="38" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="12" font-weight="700" letter-spacing="1.2">PROJECT AT A GLANCE · VERIFIED SYSTEM &amp; BENCHMARK METRICS</text>
+
+  <!-- Row 1: 4 cards -->
+  <g transform="translate(40, 56)">
+    <rect width="265" height="82" rx="12" fill="#0F2347" stroke="#2563EB" stroke-opacity="0.5"/>
+    <text x="20" y="38" fill="#60A5FA" font-family="system-ui, sans-serif" font-size="30" font-weight="800">23</text>
+    <text x="20" y="60" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="13" font-weight="600">Input Languages Supported</text>
+    <text x="20" y="74" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="10">3 UI &amp; benchmarked · 23 demo/input</text>
+  </g>
+  <g transform="translate(325, 56)">
+    <rect width="265" height="82" rx="12" fill="#0F2347" stroke="#06B6D4" stroke-opacity="0.5"/>
+    <text x="20" y="38" fill="#22D3EE" font-family="system-ui, sans-serif" font-size="30" font-weight="800">9</text>
+    <text x="20" y="60" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="13" font-weight="600">Civic Departments</text>
+    <text x="20" y="74" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="10">Semantic routing + review flag</text>
+  </g>
+  <g transform="translate(610, 56)">
+    <rect width="265" height="82" rx="12" fill="#0F2347" stroke="#0D9488" stroke-opacity="0.5"/>
+    <text x="20" y="38" fill="#2DD4BF" font-family="system-ui, sans-serif" font-size="30" font-weight="800">1B</text>
+    <text x="20" y="60" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="13" font-weight="600">Model Parameters</text>
+    <text x="20" y="74" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="10">BharatGen Param 2 Embedding</text>
+  </g>
+  <g transform="translate(895, 56)">
+    <rect width="265" height="82" rx="12" fill="#0F2347" stroke="#3B82F6" stroke-opacity="0.5"/>
+    <text x="20" y="38" fill="#93C5FD" font-family="system-ui, sans-serif" font-size="30" font-weight="800">2048</text>
+    <text x="20" y="60" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="13" font-weight="600">Embedding Dimensions</text>
+    <text x="20" y="74" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="10">pgvector cosine similarity</text>
+  </g>
+
+  <!-- Row 2: 4 cards -->
+  <g transform="translate(40, 154)">
+    <rect width="265" height="82" rx="12" fill="#0F2347" stroke="#2563EB" stroke-opacity="0.5"/>
+    <text x="20" y="38" fill="#60A5FA" font-family="system-ui, sans-serif" font-size="30" font-weight="800">108</text>
+    <text x="20" y="60" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="13" font-weight="600">Labelled Evaluation Queries</text>
+    <text x="20" y="74" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="10">36 EN · 36 HI · 36 MR</text>
+  </g>
+  <g transform="translate(325, 154)">
+    <rect width="265" height="82" rx="12" fill="#0F2347" stroke="#06B6D4" stroke-opacity="0.5"/>
+    <text x="20" y="38" fill="#22D3EE" font-family="system-ui, sans-serif" font-size="30" font-weight="800">24</text>
+    <text x="20" y="60" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="13" font-weight="600">Duplicate Evaluation Pairs</text>
+    <text x="20" y="74" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="10">Semantic threshold 0.78</text>
+  </g>
+  <g transform="translate(610, 154)">
+    <rect width="265" height="82" rx="12" fill="#0D3440" stroke="#14B8A6" stroke-opacity="0.7"/>
+    <text x="20" y="38" fill="#5EEAD4" font-family="system-ui, sans-serif" font-size="30" font-weight="800">87.04%</text>
+    <text x="20" y="60" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="13" font-weight="600">Department Routing Accuracy</text>
+    <text x="20" y="74" fill="#99F6E4" font-family="system-ui, sans-serif" font-size="10">94/108 vs 36/108 keyword baseline</text>
+  </g>
+  <g transform="translate(895, 154)">
+    <rect width="265" height="82" rx="12" fill="#0D3440" stroke="#14B8A6" stroke-opacity="0.7"/>
+    <text x="20" y="38" fill="#5EEAD4" font-family="system-ui, sans-serif" font-size="30" font-weight="800">92.31%</text>
+    <text x="20" y="60" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="13" font-weight="600">Duplicate Detection F1</text>
+    <text x="20" y="74" fill="#99F6E4" font-family="system-ui, sans-serif" font-size="10">85.71% Precision · 100% Recall</text>
+  </g>
+</svg>

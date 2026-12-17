@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" fill="none" role="img" aria-label="ResolveX Multilayer System Architecture">
+  <rect width="1200" height="620" rx="16" fill="#081633"/>
+  <text x="40" y="38" fill="#38BDF8" font-family="system-ui, sans-serif" font-size="12" font-weight="700" letter-spacing="1.2">MULTILAYER SYSTEM ARCHITECTURE · EC2 RUNTIME VS EXTERNAL MANAGED SERVICES</text>
+
+  <!-- Left Column: EC2 Hosted Stack (Layers 1-4 + Infrastructure) -->
+  <!-- Layer 1: User Layer -->
+  <g transform="translate(40, 56)">
+    <rect width="740" height="78" rx="12" fill="#0F2347" stroke="#3B82F6"/>
+    <text x="20" y="24" fill="#93C5FD" font-family="system-ui, sans-serif" font-size="11" font-weight="700">1. USER LAYER</text>
+    <rect x="20" y="34" width="210" height="32" rx="8" fill="#173466"/>
+    <text x="125" y="55" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="12" font-weight="600">Citizens (23 Input Languages)</text>
+    <rect x="248" y="34" width="220" height="32" rx="8" fill="#173466"/>
+    <text x="358" y="55" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="12" font-weight="600">Department Officers (Scoped)</text>
+    <rect x="486" y="34" width="234" height="32" rx="8" fill="#173466"/>
+    <text x="603" y="55" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="12" font-weight="600">Government Administrators</text>
+  </g>
+
+  <!-- Arrow down -->
+  <line x1="410" y1="134" x2="410" y2="152" stroke="#38BDF8" stroke-width="2"/>
+
+  <!-- EC2 Boundary Box -->
+  <rect x="30" y="152" width="760" height="436" rx="16" fill="#0A1B38" stroke="#06B6D4" stroke-dasharray="6 4" stroke-width="1.5"/>
+  <text x="50" y="176" fill="#67E8F9" font-family="system-ui, sans-serif" font-size="11" font-weight="700">AWS EC2 (t3.micro · Asia Pacific Mumbai · Ubuntu · Nginx + Let's Encrypt HTTPS + PM2)</text>
+
+  <!-- Layer 2: Frontend Layer -->
+  <g transform="translate(50, 192)">
+    <rect width="720" height="86" rx="12" fill="#112A52" stroke="#2563EB"/>
+    <text x="20" y="24" fill="#60A5FA" font-family="system-ui, sans-serif" font-size="11" font-weight="700">2. FRONTEND LAYER</text>
+    <text x="20" y="48" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="13" font-weight="700">Next.js 15 (App Router) · React 19 · TypeScript · Tailwind CSS 4</text>
+    <text x="20" y="70" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="12">Responsive UI · Leaflet + OpenStreetMap · Recharts · EN / HI / MR UI + 23-Language Explorer</text>
+  </g>
+
+  <line x1="410" y1="278" x2="410" y2="296" stroke="#38BDF8" stroke-width="2"/>
+
+  <!-- Layer 3: Application Layer -->
+  <g transform="translate(50, 296)">
+    <rect width="720" height="86" rx="12" fill="#112A52" stroke="#06B6D4"/>
+    <text x="20" y="24" fill="#22D3EE" font-family="system-ui, sans-serif" font-size="11" font-weight="700">3. APPLICATION LAYER (SERVER-SIDE)</text>
+    <text x="20" y="48" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="13" font-weight="700">Next.js Route Handlers · Zod Validation · Supabase SSR Auth · 3-Role RBAC</text>
+    <text x="20" y="70" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="12">Complaint Lifecycle · Duplicate Eligibility Revalidation · Cross-Dept Requests · Notifications</text>
+  </g>
+
+  <line x1="410" y1="382" x2="410" y2="400" stroke="#14B8A6" stroke-width="2"/>
+
+  <!-- Layer 4: Intelligence Layer -->
+  <g transform="translate(50, 400)">
+    <rect width="720" height="86" rx="12" fill="#0E3442" stroke="#0D9488"/>
+    <text x="20" y="24" fill="#5EEAD4" font-family="system-ui, sans-serif" font-size="11" font-weight="700">4. SEMANTIC INTELLIGENCE LAYER</text>
+    <text x="20" y="48" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="13" font-weight="700">Cosine Similarity · Department Routing · Candidate Filter (0.72) · Duplicate Check (0.78)</text>
+    <text x="20" y="70" fill="#99F6E4" font-family="system-ui, sans-serif" font-size="12">Resolution Memory Retrieval · Cross-Department Overlap · Pure Math &amp; Deterministic Rules</text>
+  </g>
+
+  <!-- Infrastructure Strip -->
+  <g transform="translate(50, 504)">
+    <rect width="720" height="64" rx="12" fill="#0D223E" stroke="#475569"/>
+    <text x="20" y="24" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="11" font-weight="700">5. INFRASTRUCTURE LAYER (EC2 HOST)</text>
+    <text x="20" y="47" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="12">Nginx Reverse Proxy (443 → 3000) · Let's Encrypt SSL · PM2 Process Manager · Node.js 22</text>
+  </g>
+
+  <!-- Right Column: External Managed Services -->
+  <g transform="translate(820, 192)">
+    <rect width="340" height="176" rx="14" fill="#0E2E3E" stroke="#14B8A6" stroke-width="1.5"/>
+    <text x="22" y="30" fill="#5EEAD4" font-family="system-ui, sans-serif" font-size="11" font-weight="700">EXTERNAL AI SERVICE</text>
+    <text x="22" y="56" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="17" font-weight="800">BharatGen Param 2 API</text>
+    <text x="22" y="82" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="12">Model: param2-embedding (1B)</text>
+    <text x="22" y="102" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="12">Output: 2048-dim Float Vectors</text>
+    <text x="22" y="122" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="12">Server-only API key (never client)</text>
+    <text x="22" y="148" fill="#99F6E4" font-family="system-ui, sans-serif" font-size="11">Sole AI model used in ResolveX</text>
+  </g>
+
+  <g transform="translate(820, 392)">
+    <rect width="340" height="196" rx="14" fill="#102546" stroke="#2563EB" stroke-width="1.5"/>
+    <text x="22" y="30" fill="#93C5FD" font-family="system-ui, sans-serif" font-size="11" font-weight="700">EXTERNAL DATA LAYER (SUPABASE)</text>
+    <text x="22" y="56" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="17" font-weight="800">Supabase PostgreSQL</text>
+    <text x="22" y="82" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="12">• pgvector (2048d vector search)</text>
+    <text x="22" y="104" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="12">• Row-Level Security (0001–0007)</text>
+    <text x="22" y="126" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="12">• Supabase Auth &amp; Google OAuth</text>
+    <text x="22" y="148" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="12">• Private Storage + Signed URLs</text>
+    <text x="22" y="170" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="12">• Atomic SQL RPCs &amp; Audit Logs</text>
+  </g>
+
+  <!-- Bidirectional arrows EC2 <-> External -->
+  <line x1="770" y1="335" x2="820" y2="280" stroke="#14B8A6" stroke-width="2"/>
+  <line x1="770" y1="440" x2="820" y2="480" stroke="#3B82F6" stroke-width="2"/>
+</svg>

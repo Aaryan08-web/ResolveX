@@ -1,168 +1,310 @@
-<p align="center">
-  <img width="100%" alt="ResolveX — From Complaints to Change." src="https://capsule-render.vercel.app/api?type=waving&amp;color=0:081633,100:10665F&amp;height=220&amp;section=header&amp;text=ResolveX&amp;fontSize=78&amp;fontColor=FFFFFF&amp;fontAlignY=37&amp;desc=From%20Complaints%20to%20Change.&amp;descSize=22&amp;descAlignY=60" />
-</p>
-
-<p align="center"><strong>Team TechSpark · BharatGen Embeddathon 2026 · Techfest, IIT Bombay</strong></p>
+<a id="top"></a>
 
 <p align="center">
-  <img alt="BharatGen Param 2 Embedding 1B" src="https://img.shields.io/badge/BharatGen-Param_2_Embedding_1B-087F75?style=flat-square" />
-  <img alt="Next.js 15" src="https://img.shields.io/badge/Next.js-15-111827?style=flat-square&amp;logo=nextdotjs" />
-  <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&amp;logo=typescript&amp;logoColor=white" />
-  <img alt="Supabase and pgvector" src="https://img.shields.io/badge/Supabase-pgvector-096D58?style=flat-square&amp;logo=supabase" />
-  <img alt="Hackathon prototype" src="https://img.shields.io/badge/Status-Prototype-995014?style=flat-square" />
+  <a href="https://resolvex.velourastores.in">
+    <img src="docs/assets/banners/resolvex-hero.svg" alt="ResolveX — From Complaints to Change. Multilingual Civic Intelligence and Accountability Platform" width="100%" />
+  </a>
 </p>
 
-# ResolveX · Multilingual Civic Intelligence & Accountability Platform
+<p align="center">
+  <strong>Built by Team TechSpark</strong> · BharatGen Embeddathon 2026 · Techfest, IIT Bombay
+</p>
 
-Three neighbours report the same pothole in three languages. Who should fix it? How can the city avoid sending three crews? And who checks that the repair worked?
+<p align="center">
+  <a href="https://resolvex.velourastores.in">
+    <img src="https://img.shields.io/badge/LIVE_WEBSITE-resolvex.velourastores.in-0D9488?style=for-the-badge&amp;logo=vercel&amp;logoColor=white" alt="Live Website" />
+  </a>
+  <a href="https://resolvex.velourastores.in/demo">
+    <img src="https://img.shields.io/badge/EXPLORE_DEMO-Interactive_Walkthrough-2563EB?style=for-the-badge" alt="Explore Demo" />
+  </a>
+  <a href="https://resolvex.velourastores.in/login">
+    <img src="https://img.shields.io/badge/CITIZEN_PORTAL-Sign_In-06B6D4?style=for-the-badge" alt="Citizen Portal" />
+  </a>
+  <a href="https://resolvex.velourastores.in/authority/login">
+    <img src="https://img.shields.io/badge/GOVERNMENT_PORTAL-Restricted_Access-081633?style=for-the-badge" alt="Government Portal (Restricted to Provisioned Accounts)" />
+  </a>
+  <a href="https://resolvex.velourastores.in/evaluation">
+    <img src="https://img.shields.io/badge/EVALUATION-Benchmark_Metrics-0D9488?style=for-the-badge" alt="Evaluation" />
+  </a>
+  <a href="https://github.com/VedantDevTech/ResolveX">
+    <img src="https://img.shields.io/badge/GITHUB-VedantDevTech%2FResolveX-1E293B?style=for-the-badge&amp;logo=github&amp;logoColor=white" alt="GitHub Repository" />
+  </a>
+</p>
 
-**ResolveX** recommends a civic department, connects related reports to a shared incident and lets each resident confirm or dispute the outcome.
+<p align="center">
+  <sub>Government Portal access is restricted to server-provisioned officer and administrator accounts.</sub>
+</p>
 
-[Solution](#proposed-solution) · [Architecture](#architectural-workflow) · [Innovation](#innovation) · [Benchmarks](#benchmark-results) · [Setup](#run-locally) · [Roadmap](#future-scope)
+<p align="center">
+  <img src="https://img.shields.io/badge/BharatGen_Embeddathon-2026-081633?style=flat-square" alt="BharatGen Embeddathon 2026" />
+  <img src="https://img.shields.io/badge/IIT_Bombay-Techfest-2563EB?style=flat-square" alt="IIT Bombay Techfest" />
+  <img src="https://img.shields.io/badge/Team-TechSpark-06B6D4?style=flat-square" alt="Team TechSpark" />
+  <img src="https://img.shields.io/badge/Status-Hackathon_Prototype-995014?style=flat-square" alt="Hackathon Prototype" />
+  <img src="https://img.shields.io/badge/Live_Demo-Deployed-0D9488?style=flat-square" alt="Live Demo" />
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/AI_Model-Param_2_Embedding_1B-0D9488?style=flat-square" alt="Param 2 Embedding 1B" />
+  <img src="https://img.shields.io/badge/Vector_Dimensions-2048-2563EB?style=flat-square" alt="2048 Dimensions" />
+  <img src="https://img.shields.io/badge/Search-Semantic_Cosine-06B6D4?style=flat-square" alt="Semantic Search" />
+  <img src="https://img.shields.io/badge/Matching-Cross--Lingual-081633?style=flat-square" alt="Cross-Lingual Matching" />
+  <img src="https://img.shields.io/badge/Input_Languages-23-0D9488?style=flat-square" alt="23 Input Languages" />
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Next.js-15.5.31-111827?style=flat-square&amp;logo=nextdotjs" alt="Next.js 15" />
+  <img src="https://img.shields.io/badge/React-19.1.0-087EA4?style=flat-square&amp;logo=react&amp;logoColor=white" alt="React 19" />
+  <img src="https://img.shields.io/badge/TypeScript-5-3178C6?style=flat-square&amp;logo=typescript&amp;logoColor=white" alt="TypeScript" />
+  <img src="https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?style=flat-square&amp;logo=tailwindcss&amp;logoColor=white" alt="Tailwind CSS" />
+  <img src="https://img.shields.io/badge/Supabase-PostgreSQL-096D58?style=flat-square&amp;logo=supabase" alt="Supabase" />
+  <img src="https://img.shields.io/badge/pgvector-2048d-2563EB?style=flat-square&amp;logo=postgresql&amp;logoColor=white" alt="pgvector" />
+  <img src="https://img.shields.io/badge/AWS_EC2-Mumbai-081633?style=flat-square&amp;logo=amazonaws&amp;logoColor=white" alt="AWS EC2" />
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/github/stars/VedantDevTech/ResolveX?style=flat-square&amp;color=2563EB" alt="GitHub stars" />
+  <img src="https://img.shields.io/github/forks/VedantDevTech/ResolveX?style=flat-square&amp;color=06B6D4" alt="GitHub forks" />
+  <img src="https://img.shields.io/github/last-commit/VedantDevTech/ResolveX?style=flat-square&amp;color=0D9488" alt="Last commit" />
+  <img src="https://img.shields.io/github/repo-size/VedantDevTech/ResolveX?style=flat-square&amp;color=081633" alt="Repository size" />
+  <img src="https://img.shields.io/github/contributors/VedantDevTech/ResolveX?style=flat-square&amp;color=2563EB" alt="Contributors" />
+</p>
+
+---
+
+## Table of Contents
+
+- [Overview](#overview) · [Live Demo](#live-demo) · [Project at a Glance](#project-at-a-glance)
+- [Theme](#theme) · [Problem Statement](#problem-statement) · [Proposed Solution](#proposed-solution)
+- [How It Works](#how-it-works) · [Architecture](#architecture) · [Core Features](#core-features)
+- [Innovation](#innovation) · [Param 2 Intelligence](#param-2-intelligence) · [Technology Stack](#technology-stack)
+- [Impact & Benefits](#impact--benefits) · [Evaluation](#evaluation) · [Deployment](#deployment)
+- [Installation](#installation) · [Future Scope](#future-scope) · [Product Gallery](#product-gallery) · [Team](#team)
+
+---
+
+## Overview
+
+**ResolveX** is a multilingual civic intelligence and public accountability platform built for **PS 3 – Complaint Routing** at **BharatGen Embeddathon 2026 (Techfest, IIT Bombay)**.
+
+Citizens report public infrastructure issues in their preferred language without needing to know which municipal department is responsible. ResolveX embeds each report with **BharatGen Param 2 Embedding 1B**, recommends the right civic department, identifies potentially duplicate reports across languages using semantic, geographic, and temporal checks, consolidates them into one actionable incident for government officers, preserves every citizen's individual tracking ID, and closes the loop through citizen-verified resolution tracking.
+
+> **Disclaimer:** ResolveX is an independent hackathon prototype created by Team TechSpark. It has no official affiliation with or endorsement from any government body, BharatGen, or IIT Bombay.
+
+<a id="live-demo"></a>
+
+## Live Demo
+
+| Experience | URL | Access |
+|---|---|---|
+| **Public Website** | [https://resolvex.velourastores.in](https://resolvex.velourastores.in) | Open |
+| **Guided Interactive Demo** | [https://resolvex.velourastores.in/demo](https://resolvex.velourastores.in/demo) | Open (no sign-in required) |
+| **Citizen Portal** | [https://resolvex.velourastores.in/login](https://resolvex.velourastores.in/login) | Email/Password or Google OAuth |
+| **Government Portal** | [https://resolvex.velourastores.in/authority/login](https://resolvex.velourastores.in/authority/login) | Restricted to provisioned officer/admin accounts |
+| **Evaluation Workbench** | [https://resolvex.velourastores.in/evaluation](https://resolvex.velourastores.in/evaluation) | Open |
+
+## Project at a Glance
+
+<p align="center">
+  <img src="docs/assets/infographics/at-a-glance.svg" alt="ResolveX Project at a Glance Metrics" width="100%" />
+</p>
+
+> **Language Coverage Note:** The complaint input selector and landing-page explorer cover **23 languages** (English + 22 scheduled Indian languages). The full application interface is translated into **English, Hindi, and Marathi**, and the formal benchmark evaluates **English, Hindi, and Marathi** (36 queries per language).
+
+[↑ Back to Top](#top)
+
+---
 
 ## Theme
 
-| | |
-|---|---|
-| **Theme** | Multilingual access to civic services and public accountability |
-| **Challenge** | BharatGen Embeddathon 2026 · Techfest, IIT Bombay |
-| **Problem statement** | PS 3 · Complaint Routing |
-| **Team** | TechSpark |
-| **Intended users** | Residents, community groups, department officers and municipal administrators |
+**Multilingual Civic Intelligence and Public Accountability** — making civic grievance reporting accessible across Indian languages while keeping municipal incident resolution transparent and verifiable.
 
-ResolveX is an independent hackathon prototype. It has no official affiliation with or endorsement from any government body, BharatGen or IIT Bombay.
+## Problem Statement
 
-## Problem statement
+**Official Problem Statement:** `PS 3 – Complaint Routing` — Sort citizen complaints into the correct department and identify repeated complaints irrespective of the language in which they are submitted.
 
-Route citizen complaints to the right department and identify repeated reports even when residents use different languages. Two complications matter in practice. A single water leak can damage a road, and two nearly identical pothole reports can describe different streets.
+<p align="center">
+  <img src="docs/assets/infographics/problem-statement.svg" alt="Six Core Civic Routing Challenges and Powai Illustrative Example" width="100%" />
+</p>
 
-## Proposed solution
+## Proposed Solution
 
-Consider three reports submitted near the same junction in Powai, Mumbai, on the same morning.
+<p align="center">
+  <img src="docs/assets/infographics/solution-overview.svg" alt="Traditional Workflow vs ResolveX Illustrative Consolidation Workflow" width="100%" />
+</p>
 
-| Language | Example complaint |
-|---|---|
-| English | There’s a large pothole near Powai Lake. |
-| हिन्दी | पवई झील के पास सड़क पर बड़ा गड्ढा है। |
-| मराठी | पवई तलावाजवळ रस्त्यावर मोठा खड्डा आहे. |
+Every citizen complaint stays intact with its original text, language code, and unique tracking ID (`RX-YYYY-XXXXXX`). Duplicate detection never deletes citizen reports; instead, citizens confirm whether to join an active incident so officers work from one consolidated queue.
 
-ResolveX compares the meaning of each report with nine department descriptions. **Roads and Infrastructure** is the expected destination in this example. If the reports also match in place and time, residents can confirm that they refer to the same incident. Each complaint retains its own tracking ID.
+[↑ Back to Top](#top)
 
-| Workspace | What people can do |
-|---|---|
-| **Citizen** | Submit a four-step report with a category, GPS location or map pin and optional private photo. Track progress, explore nearby incidents, receive updates and review the repair. |
-| **Department officer** | Review assigned incidents, coordinate with related departments, adjust priority with a reason, record actions and separate public updates from internal notes. |
-| **Government admin** | Review activity across departments, inspect hotspot maps and emerging alerts, compare performance and follow disputed resolutions. |
+---
 
-**Department coverage** includes Water Supply, Roads and Infrastructure, Electricity and Streetlights, Sanitation and Waste Management, Drainage and Sewage, Public Transport, Parks and Public Spaces, Public Health and Hygiene, and Other Civic Services.
+<a id="how-it-works"></a>
 
-**Language and access** • The explorer covers English and all 22 scheduled Indian languages. The full interface supports English, Hindi and Marathi. Accessibility options include text scaling, high contrast, reduced motion and light or dark themes.
-
-## Architectural workflow
+## How It Works & End-to-End Lifecycle
 
 ```mermaid
 flowchart TD
-    A["Citizen report"] --> B["Next.js API · validate input and session"]
-    B --> C["Param 2 · embed complaint"]
-    C --> D["Rank department profiles"]
-    C --> E["pgvector · search incidents and past fixes"]
-    E --> F{"Similar, nearby and recent?"}
-    F -->|Yes| G{"Citizen confirms match?"}
-    F -->|No| H["New incident"]
-    G -->|No| H
-    G -->|Yes| I["Revalidate and link report"]
-    D --> J["Department review"]
-    H --> J
+    A["Submit Complaint (23 Input Languages)"] --> B["Validate Input, Auth & Attachment Ownership"]
+    B --> C["Embed with BharatGen Param 2 (2048-dim)"]
+    C --> D["Rank 9 Civic Departments (Cosine Similarity)"]
+    C --> E["Retrieve Candidates via pgvector (≥ 0.72) & Past Fixes"]
+    E --> F{"Duplicate Check: ≥ 0.78, ≤ 1 km / Locality, ≤ 7 Days?"}
+    F -->|No| G["Create New Incident"]
+    F -->|Yes| H{"Citizen Confirms Joining?"}
+    H -->|No — Report Separately| G
+    H -->|Yes| I["Server & DB Revalidation → Link to Existing Incident"]
+    D --> J["Assign Department & Priority Queue"]
+    G --> J
     I --> J
-    J --> K["Record resolution and notify citizen"]
-    K --> L{"Citizen review"}
-    L -->|Disputed| J
-    L -->|Confirmed| M["Verified outcome"]
-    classDef action fill:#104957,stroke:#62d9c6,color:#fff
-    class A,C,J,M action
+    J --> K["Government Officer Updates Status / Records Resolution"]
+    K --> L["Sync All Linked Complaints + 1 Notification per Citizen"]
+    L --> M{"Citizen Verification"}
+    M -->|Disputed| J
+    M -->|Confirmed| N["Verified Resolution Stored in Memory"]
 ```
 
-A **complaint** belongs to a resident. An **incident** groups reports about the same physical problem. A **resolution** records what an officer did and gives residents a chance to challenge the result.
+## Architecture
+
+<p align="center">
+  <img src="docs/assets/architecture/architecture-workflow.svg" alt="ResolveX Multilayer System Architecture" width="100%" />
+</p>
+
+[↑ Back to Top](#top)
+
+---
+
+## Core Features
+
+| Citizen Portal | Government Portal |
+|---|---|
+| **Multilingual Reporting:** 23 input languages; EN/HI/MR UI; device keyboard voice typing | **Role-Based Access:** Separate Citizen, Department Officer (scoped), and Admin roles via JWT `app_metadata` + RLS |
+| **Smart Category Dropdown:** Searchable `Auto-detect using Param 2` + 9 departments; flags disagreements | **Consolidated Incident Groups:** One actionable item per incident with `report_count`, `unique_citizens`, and languages |
+| **Location & Map Pinning:** Browser GPS, Leaflet + OpenStreetMap pin, manual locality fallback | **Original Report Inspection:** Expandable `View Original Reports` panel preserving every citizen text & tracking ID |
+| **Private Photo Evidence:** Up to 3 images (JPG/PNG/WebP, ≤ 5 MB) in private Supabase Storage with signed URLs | **Cross-Department Coordination:** Links related faults (e.g., Water Supply ↔ Roads) via `authority_request_cross_department` |
+| **Semantic Duplicate Suggestions:** Citizen-confirmed incident joining with server-side eligibility revalidation | **Resolution Recording & Memory:** Search historical fixes semantically across languages via Param 2 |
+| **Individual Tracking & Verification:** Unique tracking IDs, live timelines, and Confirm/Dispute resolution loop | **Priority Queue, Map & Analytics:** Priority scoring, Leaflet hotspot map, emerging alerts, and Recharts analytics |
+| **Accessibility & Community:** Text scaling, high contrast, reduced motion, Nearby Issues, Community confirmations | **Single-Action Sync:** Updating an incident syncs all linked complaints and sends 1 notification per distinct citizen |
+
+[↑ Back to Top](#top)
+
+---
 
 ## Innovation
 
-| Design choice | How it works |
-|---|---|
-| Cross-language routing | Param 2 converts complaints and department descriptions into 2,048-dimensional vectors. Cosine similarity ranks the departments. The server caches department vectors. |
-| Human review of routing | If a citizen chooses a different category, ResolveX keeps that choice, shows the model recommendation and flags the disagreement for review. |
-| Location-aware duplicate suggestions | Vector search retrieves candidates at **0.72** similarity. A suggestion requires **≥ 0.78**, a report within **7 days** and a distance of **≤ 1 km** or a matching locality when coordinates are unavailable. |
-| Confirmation before linking | The citizen decides whether to join. The server checks eligibility again and rejects resolved or disputed incidents. |
-| Cross-department coordination | A water leak that damages a road can connect Water Supply and Roads officers through one incident. |
-| Resolution memory | Officers can search earlier fixes by meaning across languages. Related historical cases help distinguish a recurring problem from an active duplicate. |
+<p align="center">
+  <img src="docs/assets/infographics/innovation-highlights.svg" alt="Six Core Innovations in ResolveX" width="100%" />
+</p>
 
-See the [routing code](src/lib/intelligence/department-routing.ts), [suggestion rules](src/lib/intelligence/duplicate-detection.ts) and [join checks](src/lib/intelligence/civic-matching.ts).
-
-### Model use and disclosure
-
-**BharatGen Param 2 Embedding 1B** (`param2-embedding`) is the sole AI model. The app uses no generative model, external translation service, speech API or AI reranker. Dictation depends on the device keyboard. Geographic checks, priority rules and trend calculations run in application code or SQL.
-
-| Call site | Purpose |
-|---|---|
-| [Department cache](src/lib/intelligence/department-cache.ts) | Embed the nine department descriptions once per model and dimension. |
-| [Analyze](src/app/api/intelligence/analyze/route.ts) | Rank departments and find related incidents and historical resolutions. |
-| [Submit](src/app/api/complaints/submit/route.ts) | Validate routing and store the complaint vector. |
-| [Record](src/app/api/resolutions/record/route.ts) and [search](src/app/api/resolutions/search/route.ts) | Embed resolution actions and retrieve similar fixes. Search labels the keyword fallback. |
-| [Diagnostic endpoint](src/app/api/param2/embed/route.ts) and [evaluation](evaluation/) | Check live embeddings and measure performance on labelled examples. |
-
-## Benchmark results
-
-| Routing method | Correct predictions | Accuracy |
-|---|---:|---:|
-| **Param 2 Embedding 1B** | **94 / 108** | **87.04%** |
-| Keyword matching | 36 / 108 | 33.33% |
-
-```mermaid
-pie showData
-    title Duplicate classification across 24 pairs
-    "Correctly matched" : 12
-    "Correctly kept separate" : 10
-    "Incorrectly matched" : 2
-```
-
-The benchmark used **36 authored queries per language** across nine departments. Param 2 routed **58 more queries correctly** than the keyword baseline on this set.
-
-| Measure | Recorded result |
-|---|---|
-| Department accuracy | English **34/36** · Hindi **30/36** · Marathi **30/36** |
-| Cross-language retrieval, Recall@3 | **108/108** had a relevant match in the top three, excluding the query itself |
-| Duplicate classification at 0.78 | **12** true positives · **10** true negatives · **2** false positives · **0** false negatives |
-| Duplicate precision / recall / F1 | **85.71%** / **100%** / **92.31%** |
-
-The 24-pair test measures semantic similarity alone. Two distinct pairs crossed the threshold, which illustrates why the application also checks location and time and asks for confirmation. These results cover three languages on a curated set. Performance across all 23 input languages and real municipal workloads remains unverified.
-
-[Labelled queries](evaluation/test_queries.json) · [Raw predictions](evaluation/actual_results.json) · [Evaluation report](evaluation/evaluation_report.md)
-
-## Tech stack
-
-| Layer | Technologies |
-|---|---|
-| Web and API | Next.js 15, React 19, TypeScript, Next.js route handlers |
-| Interface and forms | Tailwind CSS, Motion, Lucide React, React Hook Form, Zod |
-| Semantic search | BharatGen Param 2 Embedding 1B, cosine similarity, pgvector |
-| Data and identity | Supabase PostgreSQL, Auth, Google OAuth, email/password, private Storage |
-| Maps and analytics | Leaflet, OpenStreetMap, Recharts |
-| Quality checks | Vitest, ESLint, TypeScript |
-| Deployment target | AWS EC2, Ubuntu, PM2, Nginx · [deployment guide](docs/DEPLOYMENT.md) |
-
-## Impact & benefits
-
-These are intended benefits for a municipal pilot. The benchmark measures model performance only.
-
-| Audience | Expected benefit | How to measure it |
+| Dimension | Conventional Keyword Desk | ResolveX |
 |---|---|---|
-| Residents | Report an issue in familiar words and follow the repair | Completion rate and time to first update by language |
-| Officers | Spend less time reviewing repeated reports | Duplicate review time and incorrect links |
-| Department leads | Coordinate shared work and identify recurring faults | Handoff time and repeat incidents per locality |
-| Communities | Challenge premature closures | Dispute rate and time to verified resolution |
+| **Language Handling** | Exact keyword/string rules per language | Zero-translation 2048-dim semantic matching across scripts |
+| **Duplicate Handling** | Separate tickets or manual triage | Multi-signal check (`≥ 0.78`, `≤ 1 km`, `≤ 7d`) + citizen confirmation |
+| **Citizen Traceability** | Duplicate tickets closed or merged away | Every citizen keeps their original report & unique tracking ID |
+| **Cross-Department Faults** | Siloed queues | Suggests & tracks related department links without merging incidents |
+| **Accountability** | One-way ticket closure | Citizen confirmation or dispute + searchable historical resolution memory |
 
-## Run locally
+[↑ Back to Top](#top)
 
-Use Node.js 22, npm, a Supabase project with pgvector and valid BharatGen credentials for live inference.
+---
+
+<a id="param-2-intelligence"></a>
+
+## BharatGen Param 2 Intelligence
+
+**BharatGen Param 2 Embedding 1B (`param2-embedding`) is the sole AI model permitted and used in ResolveX.** ResolveX uses no generative LLM, no external translation API, no external reranker, and no speech-to-text API (voice typing uses the user's device keyboard).
+
+<p align="center">
+  <img src="docs/assets/infographics/semantic-deduplication.svg" alt="Param 2 Conceptual Vector Space and Duplicate Eligibility Flow" width="100%" />
+</p>
+
+### Exact Model & Matching Parameters (Verified in Code)
+
+| Parameter | Value | Source |
+|---|---|---|
+| **Model & Dimension** | `param2-embedding` · `2048` dimensions | [src/lib/ai/param2/configuration.ts](src/lib/ai/param2/configuration.ts) |
+| **Comparison Method** | Cosine similarity (pgvector `<=>` & TypeScript math) | [src/lib/ai/param2/similarity.ts](src/lib/ai/param2/similarity.ts) |
+| **Candidate Pre-Filter** | `≥ 0.72` semantic similarity | [src/app/api/intelligence/analyze/route.ts](src/app/api/intelligence/analyze/route.ts) |
+| **Duplicate Suggestion** | `≥ 0.78` similarity + `≤ 1 km` (or locality match) + `≤ 7 days` + citizen confirmation | [src/lib/intelligence/duplicate-detection.ts](src/lib/intelligence/duplicate-detection.ts) |
+| **Submit Revalidation** | Rejects `resolved`/`disputed`, `> 7 days`, or `> 2.5 km` (rounded `approx_lat/lng`) joins | [src/lib/intelligence/civic-matching.ts](src/lib/intelligence/civic-matching.ts) |
+
+### Complete Model-Call Disclosure
+
+| Call Site | Purpose |
+|---|---|
+| [src/lib/intelligence/department-cache.ts](src/lib/intelligence/department-cache.ts) | Embeds the 9 canonical department descriptions once per model/dimension and caches vectors in memory. |
+| [src/app/api/intelligence/analyze/route.ts](src/app/api/intelligence/analyze/route.ts) | Embeds incoming complaint text to rank departments, retrieve candidate incidents (`≥ 0.72`), and check past resolutions. |
+| [src/app/api/complaints/submit/route.ts](src/app/api/complaints/submit/route.ts) | Validates semantic routing server-side and persists the 2048-dim complaint vector in Supabase `pgvector`. |
+| [src/app/api/resolutions/record/route.ts](src/app/api/resolutions/record/route.ts) | Embeds verified authority resolution actions into `resolution_embeddings` for future retrieval. |
+| [src/app/api/resolutions/search/route.ts](src/app/api/resolutions/search/route.ts) | Embeds search queries for cross-language resolution memory lookup (labels keyword fallback when offline). |
+| [src/app/api/param2/embed/route.ts](src/app/api/param2/embed/route.ts) & [evaluation/](evaluation/) | Live diagnostic embedding endpoint and reproducible 108-query / 24-pair evaluation suite. |
+
+[↑ Back to Top](#top)
+
+---
+
+## Technology Stack
+
+<p align="center">
+  <img src="docs/assets/infographics/technology-stack.svg" alt="ResolveX Technology Stack" width="100%" />
+</p>
+
+## Impact & Benefits
+
+<p align="center">
+  <img src="docs/assets/infographics/impact-benefits.svg" alt="ResolveX Impact and Benefits Across Stakeholders" width="100%" />
+</p>
+
+[↑ Back to Top](#top)
+
+---
+
+## Evaluation
+
+All metrics below are measured directly from [evaluation/actual_results.json](evaluation/actual_results.json) on our curated benchmark of **108 labelled queries** (36 English, 36 Hindi, 36 Marathi across 9 departments) and **24 labelled duplicate pairs**.
+
+<p align="center">
+  <img src="docs/assets/infographics/evaluation-results.svg" alt="ResolveX Evaluation Charts from actual_results.json" width="100%" />
+</p>
+
+| Metric | Param 2 Embedding 1B | Keyword Baseline | Notes |
+|---|---:|---:|---|
+| **Overall Routing Accuracy** | **87.04% (94 / 108)** | 33.33% (36 / 108) | **+58** correct queries (**+53.70 pp**) |
+| **English / Hindi / Marathi** | **94.44%** / **83.33%** / **83.33%** | — | 34/36 EN · 30/36 HI · 30/36 MR |
+| **Cross-Language Recall@3** | **100% (108 / 108)** | — | Excludes self-match on curated 36 scenario groups |
+| **Duplicate Detection (at 0.78)** | **F1: 92.31%** | — | Precision **85.71%** · Recall **100%** · TP 12 · TN 10 · FP 2 · FN 0 |
+
+- **Methodology & Limitations:** The 24-pair benchmark evaluates semantic cosine similarity alone; two distinct pairs exceeded `0.78`, demonstrating why the live application also enforces geographic proximity, a 7-day window, and citizen confirmation. Results cover English, Hindi, and Marathi on authored test queries; real-world municipal workloads and the remaining 20 input languages require native-speaker field validation.
+- **Artifacts:** [Labelled Queries](evaluation/test_queries.json) · [Raw Predictions](evaluation/actual_results.json) · [Evaluation Report](evaluation/evaluation_report.md)
+
+[↑ Back to Top](#top)
+
+---
+
+<a id="deployment"></a>
+
+## Live Deployment
+
+<p align="center">
+  <img src="docs/assets/architecture/deployment-topology.svg" alt="ResolveX AWS EC2 and Managed Services Topology" width="100%" />
+</p>
+
+- **Production URL:** [https://resolvex.velourastores.in](https://resolvex.velourastores.in)
+- **Host:** AWS EC2 `t3.micro` (Asia Pacific – Mumbai, Ubuntu), Nginx reverse proxy with Let's Encrypt HTTPS, PM2 process manager running Next.js 15 on Node.js 22.
+- **Managed Backends:** Supabase (PostgreSQL, `pgvector`, Auth, Google OAuth, private Storage) and BharatGen Param 2 API (`param2-embedding`).
+- **Availability Note:** Live semantic inference depends on BharatGen competition API availability and time-limited hackathon credentials.
+
+[↑ Back to Top](#top)
+
+---
+
+<a id="installation"></a>
+
+## Installation & Setup
+
+<details>
+<summary><strong>1. Prerequisites &amp; Local Installation</strong></summary>
+
+- Node.js 22, npm, a Supabase project with `pgvector` enabled, and valid BharatGen Param 2 credentials.
 
 ```bash
 git clone https://github.com/VedantDevTech/ResolveX.git
@@ -171,45 +313,162 @@ npm install
 cp .env.example .env.local
 ```
 
-1. Fill in [the environment template](.env.example) in your local copy. Set `NEXT_PUBLIC_APP_URL` to `http://localhost:3000`, add the Supabase URL and publishable key, and set `PARAM2_API_URL`, `PARAM2_API_KEY` and `PARAM2_MODEL=param2-embedding`. Keep secret keys server-side and out of Git.
-2. In a fresh Supabase project, apply the [SQL migrations](supabase/migrations/) in order from **0001 through 0007**. Migration 0006 adds officer permissions and cross-department links. [Migration 0007](supabase/migrations/0007_phase9_consolidation_and_demo.sql) adds demo flags and consolidates status notifications by citizen.
-3. Configure email authentication and, if using Google login, allow the local `/auth/callback` redirect in Supabase.
-4. Run `npm run dev` and open [localhost:3000](http://localhost:3000).
+Run `npm run dev` and open `http://localhost:3000`.
 
-### Walkthrough for reviewers
-
-| Open locally | What to look for |
-|---|---|
-| [Guided demo](http://localhost:3000/demo) | Follow the eight-stage example without signing in or calling the live model. |
-| [Evaluation](http://localhost:3000/evaluation) | Inspect recorded predictions and compare routing methods. |
-| [Citizen report](http://localhost:3000/report) | Sign in, complete onboarding and try the Powai example with live credentials. |
-| [Government login](http://localhost:3000/authority/login) | Use a provisioned officer or admin account to review incidents and record outcomes. |
+</details>
 
 <details>
-<summary><strong>Permissions, privacy and verification</strong></summary>
+<summary><strong>2. Environment Variables (Placeholders Only)</strong></summary>
 
-Provision privileged users through a trusted Supabase administrator. Set the server-controlled `app_metadata.role` to `department_officer` with the assigned department UUID in `app_metadata.department_id`, or use `admin` for cross-department administration. Keep the profile role consistent and refresh the session after changes. See [migration 0006](supabase/migrations/0006_government_rbac_and_cross_connections.sql).
+Configure `.env.local` using [the environment template](.env.example). Never commit `.env.local` or expose secret keys to the client:
 
-Row-level security scopes database access. Public incident views use locality information while exact coordinates and citizen profiles stay private. Photo evidence uses private storage and signed URLs. Complaint text is sent to the embedding provider for live analysis. Use fictional reports for demonstrations.
+- `NEXT_PUBLIC_SUPABASE_URL` — Supabase project URL
+- `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` — Supabase publishable/anon key
+- `NEXT_PUBLIC_APP_URL` — `http://localhost:3000` (or production origin)
+- `PARAM2_API_URL` — BharatGen embeddings endpoint
+- `PARAM2_API_KEY` — Server-only BharatGen bearer token
+- `PARAM2_MODEL` — `param2-embedding`
+- `SUPABASE_SERVICE_ROLE_KEY` — Required only for server-side demo seeding/admin scripts
+
+</details>
+
+<details>
+<summary><strong>3. Supabase Migrations (0001–0007) &amp; Authentication</strong></summary>
+
+Apply all migrations in [supabase/migrations/](supabase/migrations/) in order:
+1. `0001_initial_schema.sql` — Core tables, `pgvector`, and initial RLS
+2. `0002_citizen_portal.sql` — Tracking IDs, private evidence storage, citizen RPCs
+3. `0003_semantic_and_authority.sql` — Vector persistence, candidate matching, authority RPCs
+4. `0004_phase6_intelligence.sql` — Resolution memory search & ranking fixes
+5. `0005_final_hardening.sql` — Dispute summary & hardening
+6. `0006_government_rbac_and_cross_connections.sql` — 3-role RBAC (`admin`, `department_officer`, `citizen`), strict department isolation, `incident_department_links`
+7. `0007_phase9_consolidation_and_demo.sql` — `is_demo` isolation flags and single-notification-per-citizen synchronization
+
+Enable Email/Password and (optionally) Google OAuth in Supabase Auth with `/auth/callback` allowed. To provision Government Admin or Department Officer accounts securely via `app_metadata`, follow [docs/GOVERNMENT_ACCOUNT_SETUP.md](docs/GOVERNMENT_ACCOUNT_SETUP.md).
+
+</details>
+
+<details>
+<summary><strong>4. Demo Data Seeding, Reset &amp; Verification Tests</strong></summary>
 
 ```bash
+# Seed 6 Mumbai demo scenarios with real Param 2 vectors (leaves IIT Bombay Hostel 12 empty)
+node scripts/seed-demo-data.mjs
+
+# Remove ONLY is_demo = true rows (never touches users or genuine complaints)
+node scripts/reset-demo-data.mjs
+# or run supabase/demo/reset_demo.sql in Supabase SQL Editor
+
+# Verification suite
 npm run lint
 npm run typecheck
 npm test
 npm run build
 ```
 
-With the app running, check [/api/health](http://localhost:3000/api/health). Separately verify that a citizen can submit a complaint, an assigned officer can resolve it, an unrelated officer cannot access private evidence and the citizen can dispute the result.
+Production deployment details (Nginx, PM2, Let's Encrypt) are documented in [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) and [docs/NGINX_EC2_EXAMPLE.conf](docs/NGINX_EC2_EXAMPLE.conf).
 
 </details>
 
-## Future scope
+---
 
-- **Language coverage** — Build native-speaker test sets for the remaining languages, including transliteration, local slang and mixed-language reports.
-- **Municipal pilot** — Compare routing errors, officer workload and resolution times against an existing complaint desk.
-- **Better duplicate decisions** — Evaluate dense urban areas and rural localities separately, then tune distance and time limits by issue type.
-- **Low-connectivity access** — Let residents save a report offline and retry evidence uploads when connectivity returns.
+## Future Scope
+
+<p align="center">
+  <img src="docs/assets/infographics/future-roadmap.svg" alt="ResolveX Planned Future Scope and Roadmap" width="100%" />
+</p>
+
+All items above represent planned post-hackathon phases.
 
 ---
 
-**Team TechSpark** · BharatGen Embeddathon 2026 · Techfest, IIT Bombay · [Return to the solution](#proposed-solution)
+<a id="product-gallery"></a>
+
+## Explore ResolveX — Product Gallery
+
+> All screenshots below are real captures from the deployed ResolveX application using demonstration data (`DEMO-RX-2026-*`), with no personal credentials or private information.
+
+### Featured — Public Landing Page & 23-Language Civic Grid
+
+<p align="center">
+  <a href="docs/assets/screenshots/01-landing-page.jpg">
+    <img src="docs/assets/screenshots/01-landing-page.jpg" alt="ResolveX Landing Page with Mumbai Civic Grid and 23-Language Explorer" width="100%" />
+  </a>
+</p>
+
+### Citizen & Government Portals
+
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <a href="docs/assets/screenshots/02-citizen-dashboard.jpg">
+        <img src="docs/assets/screenshots/02-citizen-dashboard.jpg" alt="Citizen Portal Dashboard" width="100%" />
+      </a>
+      <br />
+      <sub><strong>Citizen Dashboard</strong> — Real-time counts, recent complaints, and quick actions.</sub>
+    </td>
+    <td width="50%" align="center">
+      <a href="docs/assets/screenshots/05-my-complaints.jpg">
+        <img src="docs/assets/screenshots/05-my-complaints.jpg" alt="Citizen My Complaints Table" width="100%" />
+      </a>
+      <br />
+      <sub><strong>My Complaints</strong> — Individual tracking IDs, language badges, and incident links.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <a href="docs/assets/screenshots/07-government-dashboard.jpg">
+        <img src="docs/assets/screenshots/07-government-dashboard.jpg" alt="Government Admin Overview" width="100%" />
+      </a>
+      <br />
+      <sub><strong>Government Admin Overview</strong> — City-wide queue, department breakdown, and coordination.</sub>
+    </td>
+    <td width="50%" align="center">
+      <a href="docs/assets/screenshots/08-complaint-inbox.png">
+        <img src="docs/assets/screenshots/08-complaint-inbox.png" alt="Authority Complaint Inbox" width="100%" />
+      </a>
+      <br />
+      <sub><strong>Authority Complaint Inbox</strong> — Consolidated view with individual-report toggle.</sub>
+    </td>
+  </tr>
+</table>
+
+<details>
+<summary><strong>Additional Planned Gallery Slots</strong></summary>
+
+Additional workflow views (`03-report-issue.png`, `04-intelligent-matching.png`, `06-nearby-issues.png`, `08-incident-consolidation.png`, `09-cross-department.png`, `10-civic-analytics.png`, `11-resolution-memory.png`, `12-resolution-tracking.png`) are catalogued in [docs/assets/screenshots/README.md](docs/assets/screenshots/README.md).
+
+</details>
+
+[↑ Back to Top](#top)
+
+---
+
+<a id="team"></a>
+
+## Team
+
+<p align="center">
+  <strong>TEAM TECHSPARK</strong><br />
+  Vedant Chidrawar · Aaryan Chippa<br />
+  <sub>BharatGen Embeddathon 2026 · Techfest, IIT Bombay · <a href="https://github.com/VedantDevTech/ResolveX">github.com/VedantDevTech/ResolveX</a></sub>
+</p>
+
+---
+
+## Footer
+
+<p align="center">
+  <img src="docs/assets/banners/footer-banner.svg" alt="ResolveX Footer Banner" width="100%" />
+</p>
+
+<p align="center">
+  <a href="https://resolvex.velourastores.in">Live Website</a> ·
+  <a href="https://github.com/VedantDevTech/ResolveX">GitHub</a> ·
+  <a href="https://resolvex.velourastores.in/evaluation">Evaluation</a> ·
+  <a href="#top">Back to Top</a>
+</p>
+
+<p align="center">
+  <sub><strong>Disclaimer:</strong> ResolveX is an independent hackathon prototype developed by Team TechSpark. It has no official government affiliation or endorsement. Built with open-source libraries including Next.js, React, TypeScript, Tailwind CSS, Lucide Icons, Motion, Recharts, Leaflet, OpenStreetMap contributors, Zod, and Supabase.</sub>
+</p>

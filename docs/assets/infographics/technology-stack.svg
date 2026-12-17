@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 340" fill="none" role="img" aria-label="ResolveX Technology Stack">
+  <rect width="1200" height="340" rx="16" fill="#081633"/>
+  <text x="40" y="38" fill="#38BDF8" font-family="system-ui, sans-serif" font-size="12" font-weight="700" letter-spacing="1.2">TECHNOLOGY STACK · VERIFIED FROM PACKAGE.JSON &amp; INFRASTRUCTURE</text>
+
+  <!-- 4 columns x 2 rows -->
+  <g transform="translate(40, 56)">
+    <rect width="265" height="120" rx="12" fill="#0F2347" stroke="#2563EB"/>
+    <text x="18" y="28" fill="#60A5FA" font-family="system-ui, sans-serif" font-size="11" font-weight="800">FRONTEND</text>
+    <text x="18" y="54" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="13" font-weight="700">Next.js 15.5.31 · React 19.1</text>
+    <text x="18" y="76" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="12">TypeScript 5 · Tailwind CSS 4</text>
+    <text x="18" y="96" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="12">Motion 15 · Lucide React</text>
+  </g>
+
+  <g transform="translate(325, 56)">
+    <rect width="265" height="120" rx="12" fill="#0F2347" stroke="#06B6D4"/>
+    <text x="18" y="28" fill="#22D3EE" font-family="system-ui, sans-serif" font-size="11" font-weight="800">BACKEND &amp; VALIDATION</text>
+    <text x="18" y="54" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="13" font-weight="700">Next.js Route Handlers</text>
+    <text x="18" y="76" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="12">Node.js 22 · React Hook Form</text>
+    <text x="18" y="96" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="12">Zod 4.6.7 Schema Validation</text>
+  </g>
+
+  <g transform="translate(610, 56)">
+    <rect width="265" height="120" rx="12" fill="#0F2347" stroke="#0D9488"/>
+    <text x="18" y="28" fill="#2DD4BF" font-family="system-ui, sans-serif" font-size="11" font-weight="800">DATABASE &amp; AUTH</text>
+    <text x="18" y="54" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="13" font-weight="700">Supabase PostgreSQL</text>
+    <text x="18" y="76" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="12">pgvector (2048d) · RLS Policies</text>
+    <text x="18" y="96" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="12">Supabase Auth · Google OAuth</text>
+  </g>
+
+  <g transform="translate(895, 56)">
+    <rect width="265" height="120" rx="12" fill="#0D3B3E" stroke="#14B8A6"/>
+    <text x="18" y="28" fill="#5EEAD4" font-family="system-ui, sans-serif" font-size="11" font-weight="800">AI &amp; SEMANTIC SEARCH</text>
+    <text x="18" y="54" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="13" font-weight="700">BharatGen Param 2 (1B)</text>
+    <text x="18" y="76" fill="#99F6E4" font-family="system-ui, sans-serif" font-size="12">param2-embedding · 2048 dims</text>
+    <text x="18" y="96" fill="#99F6E4" font-family="system-ui, sans-serif" font-size="12">Cosine Similarity · Sole AI</text>
+  </g>
+
+  <!-- Row 2 -->
+  <g transform="translate(40, 194)">
+    <rect width="360" height="114" rx="12" fill="#0F2347" stroke="#2563EB"/>
+    <text x="18" y="28" fill="#60A5FA" font-family="system-ui, sans-serif" font-size="11" font-weight="800">MAPS &amp; ANALYTICS</text>
+    <text x="18" y="54" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="13" font-weight="700">Leaflet 1.9.4 · OpenStreetMap</text>
+    <text x="18" y="78" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="12">Recharts 3.11.3 · Hotspot &amp; Dept Charts</text>
+  </g>
+
+  <g transform="translate(420, 194)">
+    <rect width="360" height="114" rx="12" fill="#0F2347" stroke="#06B6D4"/>
+    <text x="18" y="28" fill="#22D3EE" font-family="system-ui, sans-serif" font-size="11" font-weight="800">CLOUD &amp; DEPLOYMENT</text>
+    <text x="18" y="54" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="13" font-weight="700">AWS EC2 (t3.micro Mumbai) · Ubuntu</text>
+    <text x="18" y="78" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="12">Nginx Reverse Proxy · PM2 · Let's Encrypt SSL</text>
+  </g>
+
+  <g transform="translate(800, 194)">
+    <rect width="360" height="114" rx="12" fill="#0F2347" stroke="#0D9488"/>
+    <text x="18" y="28" fill="#2DD4BF" font-family="system-ui, sans-serif" font-size="11" font-weight="800">TESTING &amp; QUALITY</text>
+    <text x="18" y="54" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="13" font-weight="700">Vitest 3.2.4 · ESLint 9 · tsc</text>
+    <text x="18" y="78" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="12">Git · GitHub · Private Storage + RLS</text>
+  </g>
+</svg>

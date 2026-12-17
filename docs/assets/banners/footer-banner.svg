@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 200" fill="none" role="img" aria-label="ResolveX Footer Banner">
+  <defs>
+    <linearGradient id="f-bg" x1="0" y1="0" x2="1200" y2="200" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#081633"/>
+      <stop offset="60%" stop-color="#0D274D"/>
+      <stop offset="100%" stop-color="#0D9488"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="200" rx="18" fill="url(#f-bg)"/>
+  <g transform="translate(56, 56)">
+    <rect width="60" height="60" rx="15" fill="#0B1F3A" stroke="#38BDF8" stroke-opacity="0.45"/>
+    <path d="M16 16L30 30L44 44" stroke="#3B82F6" stroke-width="5" stroke-linecap="round"/>
+    <path d="M16 44L30 30L46 15" stroke="#14B8A6" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="46" cy="15" r="3.5" fill="#5EEAD4"/>
+  </g>
+  <text x="136" y="84" fill="#FFFFFF" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="34" font-weight="800">Resolve<tspan fill="#5EEAD4">X</tspan></text>
+  <text x="136" y="114" fill="#E2E8F0" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="16" font-weight="600">From Complaints to Change. · Every Voice Connected. Every Problem Understood.</text>
+  <text x="136" y="142" fill="#99F6E4" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="600">Built for India. · Powered by BharatGen Param 2 Embedding 1B.</text>
+  <text x="1140" y="96" text-anchor="end" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="15" font-weight="700">Team TechSpark</text>
+  <text x="1140" y="120" text-anchor="end" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="13">BharatGen Embeddathon 2026</text>
+  <text x="1140" y="142" text-anchor="end" fill="#99F6E4" font-family="system-ui, sans-serif" font-size="13">Techfest, IIT Bombay</text>
+</svg>

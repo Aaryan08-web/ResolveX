@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 540" fill="none" role="img" aria-label="ResolveX Benchmark and Evaluation Charts from actual_results.json">
+  <rect width="1200" height="540" rx="16" fill="#081633"/>
+  <text x="40" y="38" fill="#38BDF8" font-family="system-ui, sans-serif" font-size="12" font-weight="700" letter-spacing="1.2">BENCHMARK RESULTS · VERIFIED FROM EVALUATION/ACTUAL_RESULTS.JSON (108 QUERIES · 24 PAIRS)</text>
+
+  <!-- Chart 1: Department Routing Accuracy -->
+  <g transform="translate(40, 58)">
+    <rect width="550" height="214" rx="12" fill="#0F2347" stroke="#1E40AF"/>
+    <text x="22" y="28" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="14" font-weight="700">1. Department Routing Accuracy (108 Queries)</text>
+    <text x="22" y="48" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="11">+58 correct predictions (+53.70 percentage-point gain over keyword search)</text>
+
+    <text x="22" y="88" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="13" font-weight="600">Param 2 Embedding 1B</text>
+    <rect x="22" y="98" width="430" height="26" rx="6" fill="#1E293B"/>
+    <rect x="22" y="98" width="374" height="26" rx="6" fill="#14B8A6"/>
+    <text x="464" y="116" fill="#5EEAD4" font-family="system-ui, sans-serif" font-size="13" font-weight="800">87.04% (94/108)</text>
+
+    <text x="22" y="152" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="13" font-weight="600">Keyword Matching Baseline</text>
+    <rect x="22" y="162" width="430" height="26" rx="6" fill="#1E293B"/>
+    <rect x="22" y="162" width="143" height="26" rx="6" fill="#64748B"/>
+    <text x="464" y="180" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="13" font-weight="800">33.33% (36/108)</text>
+  </g>
+
+  <!-- Chart 2: Language-wise Accuracy -->
+  <g transform="translate(610, 58)">
+    <rect width="550" height="214" rx="12" fill="#0F2347" stroke="#06B6D4"/>
+    <text x="22" y="28" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="14" font-weight="700">2. Language-Wise Classification Accuracy (36 / Language)</text>
+    <text x="22" y="48" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="11">Formally evaluated across English, Hindi, and Marathi</text>
+
+    <text x="22" y="84" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="12" font-weight="600">English (34 / 36)</text>
+    <rect x="160" y="70" width="290" height="20" rx="5" fill="#1E293B"/>
+    <rect x="160" y="70" width="274" height="20" rx="5" fill="#3B82F6"/>
+    <text x="464" y="85" fill="#93C5FD" font-family="system-ui, sans-serif" font-size="12" font-weight="800">94.44%</text>
+
+    <text x="22" y="124" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="12" font-weight="600">Hindi (30 / 36)</text>
+    <rect x="160" y="110" width="290" height="20" rx="5" fill="#1E293B"/>
+    <rect x="160" y="110" width="242" height="20" rx="5" fill="#06B6D4"/>
+    <text x="464" y="125" fill="#67E8F9" font-family="system-ui, sans-serif" font-size="12" font-weight="800">83.33%</text>
+
+    <text x="22" y="164" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="12" font-weight="600">Marathi (30 / 36)</text>
+    <rect x="160" y="150" width="290" height="20" rx="5" fill="#1E293B"/>
+    <rect x="160" y="150" width="242" height="20" rx="5" fill="#0D9488"/>
+    <text x="464" y="165" fill="#5EEAD4" font-family="system-ui, sans-serif" font-size="12" font-weight="800">83.33%</text>
+
+    <text x="22" y="198" fill="#99F6E4" font-family="system-ui, sans-serif" font-size="11" font-weight="600">5. Cross-Language Retrieval Recall@3 (excl. self-match): 100% (108/108)</text>
+  </g>
+
+  <!-- Chart 3: Duplicate Detection Metrics -->
+  <g transform="translate(40, 290)">
+    <rect width="550" height="218" rx="12" fill="#0F2347" stroke="#0D9488"/>
+    <text x="22" y="28" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="14" font-weight="700">3. Duplicate Detection (24 Pairs · Threshold 0.78)</text>
+    <text x="22" y="48" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="11">Semantic-only pair test (app adds ≤1 km, ≤7 days &amp; citizen confirmation)</text>
+
+    <text x="22" y="88" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="12" font-weight="600">Precision</text>
+    <rect x="120" y="74" width="330" height="22" rx="5" fill="#1E293B"/>
+    <rect x="120" y="74" width="283" height="22" rx="5" fill="#3B82F6"/>
+    <text x="464" y="90" fill="#93C5FD" font-family="system-ui, sans-serif" font-size="12" font-weight="800">85.71%</text>
+
+    <text x="22" y="130" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="12" font-weight="600">Recall</text>
+    <rect x="120" y="116" width="330" height="22" rx="5" fill="#1E293B"/>
+    <rect x="120" y="116" width="330" height="22" rx="5" fill="#06B6D4"/>
+    <text x="464" y="132" fill="#67E8F9" font-family="system-ui, sans-serif" font-size="12" font-weight="800">100.00%</text>
+
+    <text x="22" y="172" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="12" font-weight="600">F1 Score</text>
+    <rect x="120" y="158" width="330" height="22" rx="5" fill="#1E293B"/>
+    <rect x="120" y="158" width="305" height="22" rx="5" fill="#14B8A6"/>
+    <text x="464" y="174" fill="#5EEAD4" font-family="system-ui, sans-serif" font-size="12" font-weight="800">92.31%</text>
+  </g>
+
+  <!-- Chart 4: Confusion Matrix -->
+  <g transform="translate(610, 290)">
+    <rect width="550" height="218" rx="12" fill="#0F2347" stroke="#2563EB"/>
+    <text x="22" y="28" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="14" font-weight="700">4. Duplicate Confusion Matrix (24 Pairs)</text>
+    <text x="22" y="48" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="11">Curated benchmark set across 9 departments</text>
+
+    <g transform="translate(22, 66)">
+      <rect width="244" height="62" rx="10" fill="#0D3B3E" stroke="#14B8A6"/>
+      <text x="16" y="26" fill="#5EEAD4" font-family="system-ui, sans-serif" font-size="11" font-weight="700">TRUE POSITIVES</text>
+      <text x="16" y="49" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="22" font-weight="800">12</text>
+    </g>
+    <g transform="translate(284, 66)">
+      <rect width="244" height="62" rx="10" fill="#2A1F2D" stroke="#F59E0B"/>
+      <text x="16" y="26" fill="#FCD34D" font-family="system-ui, sans-serif" font-size="11" font-weight="700">FALSE POSITIVES</text>
+      <text x="16" y="49" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="22" font-weight="800">2</text>
+    </g>
+    <g transform="translate(22, 138)">
+      <rect width="244" height="62" rx="10" fill="#132D58" stroke="#3B82F6"/>
+      <text x="16" y="26" fill="#93C5FD" font-family="system-ui, sans-serif" font-size="11" font-weight="700">FALSE NEGATIVES</text>
+      <text x="16" y="49" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="22" font-weight="800">0</text>
+    </g>
+    <g transform="translate(284, 138)">
+      <rect width="244" height="62" rx="10" fill="#0D3B3E" stroke="#14B8A6"/>
+      <text x="16" y="26" fill="#5EEAD4" font-family="system-ui, sans-serif" font-size="11" font-weight="700">TRUE NEGATIVES</text>
+      <text x="16" y="49" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="22" font-weight="800">10</text>
+    </g>
+  </g>
+</svg>

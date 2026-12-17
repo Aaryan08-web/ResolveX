@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 380" fill="none" role="img" aria-label="Six Key Innovations in ResolveX">
+  <rect width="1200" height="380" rx="16" fill="#081633"/>
+  <text x="40" y="38" fill="#38BDF8" font-family="system-ui, sans-serif" font-size="12" font-weight="700" letter-spacing="1.2">INNOVATION &amp; DIFFERENTIATION · SIX CORE CAPABILITIES</text>
+
+  <g transform="translate(40, 58)">
+    <rect width="360" height="140" rx="12" fill="#0F2347" stroke="#2563EB"/>
+    <text x="20" y="32" fill="#60A5FA" font-family="system-ui, sans-serif" font-size="12" font-weight="800">01 · CROSS-LANGUAGE SEMANTIC MATCHING</text>
+    <text x="20" y="60" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="14" font-weight="700">Meaning Over Keywords</text>
+    <text x="20" y="86" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="12">Param 2 maps English, Hindi, Marathi, and</text>
+    <text x="20" y="104" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="12">regional scripts into one 2048d space</text>
+    <text x="20" y="122" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="11">without needing a translation API.</text>
+  </g>
+
+  <g transform="translate(420, 58)">
+    <rect width="360" height="140" rx="12" fill="#0F2347" stroke="#06B6D4"/>
+    <text x="20" y="32" fill="#22D3EE" font-family="system-ui, sans-serif" font-size="12" font-weight="800">02 · CITIZEN-CENTRIC DEDUPLICATION</text>
+    <text x="20" y="60" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="14" font-weight="700">Consolidate Without Erasing</text>
+    <text x="20" y="86" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="12">Officers get 1 consolidated incident while</text>
+    <text x="20" y="104" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="12">each citizen keeps their original report</text>
+    <text x="20" y="122" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="11">and unique tracking ID.</text>
+  </g>
+
+  <g transform="translate(800, 58)">
+    <rect width="360" height="140" rx="12" fill="#0F2347" stroke="#0D9488"/>
+    <text x="20" y="32" fill="#2DD4BF" font-family="system-ui, sans-serif" font-size="12" font-weight="800">03 · CONTEXT-AWARE MATCHING</text>
+    <text x="20" y="60" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="14" font-weight="700">Multi-Signal Verification</text>
+    <text x="20" y="86" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="12">Combines vector similarity (≥0.78), category</text>
+    <text x="20" y="104" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="12">fit, ≤1 km proximity (or locality), and</text>
+    <text x="20" y="122" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="11">a 7-day time window.</text>
+  </g>
+
+  <g transform="translate(40, 214)">
+    <rect width="360" height="140" rx="12" fill="#0F2347" stroke="#2563EB"/>
+    <text x="20" y="32" fill="#60A5FA" font-family="system-ui, sans-serif" font-size="12" font-weight="800">04 · CROSS-DEPARTMENT INTELLIGENCE</text>
+    <text x="20" y="60" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="14" font-weight="700">Connect Without Merging</text>
+    <text x="20" y="86" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="12">Links related faults like a water leak</text>
+    <text x="20" y="104" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="12">causing nearby road damage for joint</text>
+    <text x="20" y="122" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="11">investigation without claiming causation.</text>
+  </g>
+
+  <g transform="translate(420, 214)">
+    <rect width="360" height="140" rx="12" fill="#0F2347" stroke="#06B6D4"/>
+    <text x="20" y="32" fill="#22D3EE" font-family="system-ui, sans-serif" font-size="12" font-weight="800">05 · SEMANTIC RESOLUTION MEMORY</text>
+    <text x="20" y="60" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="14" font-weight="700">Learn From Past Fixes</text>
+    <text x="20" y="86" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="12">Retrieves historically resolved cases via</text>
+    <text x="20" y="104" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="12">Param 2 embeddings to flag recurring</text>
+    <text x="20" y="122" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="11">infrastructure issues.</text>
+  </g>
+
+  <g transform="translate(800, 214)">
+    <rect width="360" height="140" rx="12" fill="#0F2347" stroke="#0D9488"/>
+    <text x="20" y="32" fill="#2DD4BF" font-family="system-ui, sans-serif" font-size="12" font-weight="800">06 · CITIZEN-VERIFIED RESOLUTION</text>
+    <text x="20" y="60" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="14" font-weight="700">Accountable Closure</text>
+    <text x="20" y="86" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="12">Residents can confirm or dispute recorded</text>
+    <text x="20" y="104" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="12">resolutions so premature closures can</text>
+    <text x="20" y="122" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="11">be reopened for review.</text>
+  </g>
+</svg>

@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 380" fill="none" role="img" aria-label="Param 2 Conceptual Vector Space and Duplicate Eligibility Decision Flow">
+  <rect width="1200" height="380" rx="16" fill="#081633"/>
+  <text x="40" y="38" fill="#38BDF8" font-family="system-ui, sans-serif" font-size="12" font-weight="700" letter-spacing="1.2">BHARATGEN PARAM 2 EMBEDDING 1B · SEMANTIC SPACE (CONCEPTUAL) &amp; ELIGIBILITY RULES</text>
+
+  <!-- Left: Conceptual 2D Vector Space -->
+  <g transform="translate(40, 56)">
+    <rect width="530" height="296" rx="14" fill="#0B2042" stroke="#1E40AF"/>
+    <text x="20" y="28" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="11" font-weight="700">CONCEPTUAL 2048-DIM VECTOR PROJECTION</text>
+
+    <!-- Water Cluster -->
+    <circle cx="170" cy="145" r="95" fill="#0D9488" fill-opacity="0.14" stroke="#14B8A6" stroke-dasharray="4 4"/>
+    <text x="170" y="72" text-anchor="middle" fill="#5EEAD4" font-family="system-ui, sans-serif" font-size="11" font-weight="700">WATER SUPPLY CLUSTER</text>
+    <circle cx="135" cy="122" r="7" fill="#3B82F6"/>
+    <text x="148" y="126" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="12">EN: No water in Powai</text>
+    <circle cx="145" cy="154" r="7" fill="#06B6D4"/>
+    <text x="158" y="158" fill="#FFFFFF" font-family="system-ui, 'Noto Sans Devanagari', sans-serif" font-size="12">HI: पवई में पानी नहीं</text>
+    <circle cx="138" cy="186" r="7" fill="#14B8A6"/>
+    <text x="151" y="190" fill="#FFFFFF" font-family="system-ui, 'Noto Sans Devanagari', sans-serif" font-size="12">MR: पवईत पाणी नाही</text>
+
+    <!-- Unrelated Cluster -->
+    <circle cx="420" cy="220" r="62" fill="#475569" fill-opacity="0.2" stroke="#64748B" stroke-dasharray="4 4"/>
+    <text x="420" y="176" text-anchor="middle" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="11" font-weight="700">UNRELATED</text>
+    <circle cx="386" cy="215" r="6" fill="#F59E0B"/>
+    <text x="398" y="219" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="11">Streetlight off</text>
+    <circle cx="390" cy="242" r="6" fill="#F59E0B"/>
+    <text x="402" y="246" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="11">Garbage bin</text>
+
+    <text x="20" y="280" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="10">Illustrative projection only; actual matching uses 2048-dim cosine similarity.</text>
+  </g>
+
+  <!-- Right: Exact Code Thresholds -->
+  <g transform="translate(596, 56)">
+    <rect width="564" height="296" rx="14" fill="#0F2347" stroke="#0D9488"/>
+    <text x="22" y="28" fill="#5EEAD4" font-family="system-ui, sans-serif" font-size="11" font-weight="700">VERIFIED APPLICATION DUPLICATE ELIGIBILITY RULES</text>
+
+    <rect x="22" y="46" width="250" height="58" rx="10" fill="#132D58"/>
+    <text x="36" y="69" fill="#93C5FD" font-family="system-ui, sans-serif" font-size="11" font-weight="700">1. CANDIDATE PRE-FILTER</text>
+    <text x="36" y="90" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="15" font-weight="800">Cosine Similarity ≥ 0.72</text>
+
+    <rect x="292" y="46" width="250" height="58" rx="10" fill="#132D58"/>
+    <text x="306" y="69" fill="#67E8F9" font-family="system-ui, sans-serif" font-size="11" font-weight="700">2. DUPLICATE SUGGESTION</text>
+    <text x="306" y="90" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="15" font-weight="800">Cosine Similarity ≥ 0.78</text>
+
+    <rect x="22" y="120" width="250" height="58" rx="10" fill="#132D58"/>
+    <text x="36" y="143" fill="#5EEAD4" font-family="system-ui, sans-serif" font-size="11" font-weight="700">3. GEOGRAPHIC CHECK</text>
+    <text x="36" y="164" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="14" font-weight="800">≤ 1 km (or Locality Match)</text>
+
+    <rect x="292" y="120" width="250" height="58" rx="10" fill="#132D58"/>
+    <text x="306" y="143" fill="#5EEAD4" font-family="system-ui, sans-serif" font-size="11" font-weight="700">4. TEMPORAL WINDOW</text>
+    <text x="306" y="164" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="14" font-weight="800">Within 7 Days (≤ 168 hrs)</text>
+
+    <rect x="22" y="196" width="520" height="80" rx="10" fill="#0D3B3E" stroke="#14B8A6"/>
+    <text x="38" y="222" fill="#5EEAD4" font-family="system-ui, sans-serif" font-size="12" font-weight="800">5. CITIZEN CONFIRMATION + SERVER REVALIDATION</text>
+    <text x="38" y="244" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="12">Citizen chooses "Join Existing Incident" or "Report Separately".</text>
+    <text x="38" y="263" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="12">Server &amp; PostgreSQL RPC reject resolved/disputed or expired joins.</text>
+  </g>
+</svg>
