@@ -3,14 +3,45 @@ import { z } from "zod";
 import { embedCivicText } from "@/lib/ai/param2/embeddings";
 import { Param2ConfigurationError } from "@/lib/ai/param2/configuration";
 import { Param2RequestError } from "@/lib/ai/param2/client";
+import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { checkRateLimit } from "@/lib/security/rate-limit";
 
 const embedBodySchema = z.object({
   text: z.string().trim().min(3, "Text must be at least 3 characters.").max(8000),
-  dimension: z.union([z.literal(2048), z.literal(1024), z.literal(512), z.literal(256)]).optional(),
+  dimension: z
+    .union([z.literal(2048), z.literal(1024), z.literal(512), z.literal(256)])
+    .optional(),
 });
 
 export async function POST(request: Request) {
   try {
+    const supabase = await createSupabaseServerClient();
+    if (!supabase) {
+      return NextResponse.json(
+        { error: "Authentication service is not configured." },
+        { status: 503 }
+      );
+    }
+
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
+
+    if (!user) {
+      return NextResponse.json(
+        { error: "Authentication required for Param 2 inference." },
+        { status: 401 }
+      );
+    }
+
+    const limit = checkRateLimit(`embed:${user.id}`, 20, 60_000);
+    if (!limit.allowed) {
+      return NextResponse.json(
+        { error: "Rate limit exceeded. Please wait before retrying." },
+        { status: 429 }
+      );
+    }
+
     const json: unknown = await request.json();
     const parsed = embedBodySchema.safeParse(json);
 

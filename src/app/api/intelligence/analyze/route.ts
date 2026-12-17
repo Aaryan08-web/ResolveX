@@ -1,12 +1,15 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { embedCivicBatch } from "@/lib/ai/param2/embeddings";
-import { Param2ConfigurationError } from "@/lib/ai/param2/configuration";
-import { Param2RequestError } from "@/lib/ai/param2/client";
+import { embedCivicText } from "@/lib/ai/param2/embeddings";
 import {
-  DEPARTMENT_PROFILES,
-  rankDepartmentsByEmbedding,
-} from "@/lib/intelligence/department-routing";
+  getParam2ServiceStatus,
+  Param2ConfigurationError,
+} from "@/lib/ai/param2/configuration";
+import { Param2RequestError } from "@/lib/ai/param2/client";
+import { rankDepartmentsByEmbedding } from "@/lib/intelligence/department-routing";
+import { getCachedDepartmentVectors } from "@/lib/intelligence/department-cache";
+import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { checkRateLimit } from "@/lib/security/rate-limit";
 
 const analyzeSchema = z.object({
   description: z
@@ -22,6 +25,33 @@ const analyzeSchema = z.object({
 
 export async function POST(request: Request) {
   try {
+    const supabase = await createSupabaseServerClient();
+    if (!supabase) {
+      return NextResponse.json(
+        { error: "Authentication service is not configured." },
+        { status: 503 }
+      );
+    }
+
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
+
+    if (!user) {
+      return NextResponse.json(
+        { error: "Authentication required for semantic analysis." },
+        { status: 401 }
+      );
+    }
+
+    const limit = checkRateLimit(`analyze:${user.id}`, 20, 60_000);
+    if (!limit.allowed) {
+      return NextResponse.json(
+        { error: "Rate limit exceeded. Please wait before retrying." },
+        { status: 429 }
+      );
+    }
+
     const json: unknown = await request.json();
     const parsed = analyzeSchema.safeParse(json);
 
@@ -32,26 +62,32 @@ export async function POST(request: Request) {
       );
     }
 
+    const status = getParam2ServiceStatus();
+    if (!status.configured) {
+      return NextResponse.json(
+        {
+          error: status.reason,
+          missingKeys: status.missingKeys,
+          configured: false,
+        },
+        { status: 503 }
+      );
+    }
+
     const dimension = parsed.data.dimension ?? 2048;
-    const batchInputs = [
-      parsed.data.description,
-      ...DEPARTMENT_PROFILES.map((d) => `${d.name}: ${d.description}`),
-    ];
 
-    const embeddingResult = await embedCivicBatch(batchInputs, dimension);
-    const complaintVector = embeddingResult.vectors[0]?.embedding;
+    const [complaintEmbedding, departmentVectors] = await Promise.all([
+      embedCivicText(parsed.data.description, dimension),
+      getCachedDepartmentVectors(status.model, dimension),
+    ]);
 
+    const complaintVector = complaintEmbedding.vectors[0]?.embedding;
     if (!complaintVector) {
       return NextResponse.json(
         { error: "Failed to obtain complaint embedding vector." },
         { status: 502 }
       );
     }
-
-    const departmentVectors = DEPARTMENT_PROFILES.map((profile, idx) => ({
-      department: profile.name,
-      vector: embeddingResult.vectors[idx + 1]?.embedding ?? [],
-    })).filter((d) => d.vector.length === complaintVector.length);
 
     const recommendation = rankDepartmentsByEmbedding(
       complaintVector,
@@ -60,9 +96,9 @@ export async function POST(request: Request) {
 
     return NextResponse.json({
       mode: "live",
-      model: embeddingResult.model,
-      dimension: embeddingResult.dimension,
-      latencyMs: embeddingResult.latencyMs,
+      model: complaintEmbedding.model,
+      dimension: complaintEmbedding.dimension,
+      latencyMs: complaintEmbedding.latencyMs,
       locality: parsed.data.locality ?? null,
       recommendation,
     });

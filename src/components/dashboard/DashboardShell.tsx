@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
@@ -21,16 +21,19 @@ import {
   MapPin,
   Menu,
   Moon,
+  Plus,
   PlusCircle,
   Search,
   Settings,
   Shield,
   Sun,
+  User,
   Users,
   X,
 } from "lucide-react";
 import { ResolveXLogo, ResolveXIcon } from "@/components/brand";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { useTheme } from "@/components/shared/ThemeProvider";
 import {
   LOCALE_LABELS,
@@ -46,28 +49,60 @@ interface NavItem {
   icon: typeof LayoutDashboard;
 }
 
-const CITIZEN_NAV: NavItem[] = [
-  { label: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
-  { label: "Report an Issue", href: "/report", icon: PlusCircle },
-  { label: "My Complaints", href: "/complaints", icon: ClipboardList },
-  { label: "Nearby Issues", href: "/nearby", icon: MapPin },
-  { label: "Community Issues", href: "/community", icon: Users },
-  { label: "Track Complaint", href: "/track", icon: Search },
-  { label: "Resolution Verification", href: "/resolutions", icon: CheckCircle2 },
-  { label: "Civic Knowledge", href: "/knowledge", icon: BookOpen },
-  { label: "Notifications", href: "/notifications", icon: Bell },
-  { label: "Settings", href: "/settings", icon: Settings },
+interface NavGroup {
+  heading: string;
+  items: NavItem[];
+}
+
+const CITIZEN_NAV_GROUPS: NavGroup[] = [
+  {
+    heading: "OVERVIEW",
+    items: [{ label: "Dashboard", href: "/dashboard", icon: LayoutDashboard }],
+  },
+  {
+    heading: "CIVIC SERVICES",
+    items: [
+      { label: "Report an Issue", href: "/report", icon: PlusCircle },
+      { label: "My Complaints", href: "/complaints", icon: ClipboardList },
+      { label: "Track Complaint", href: "/track", icon: Search },
+    ],
+  },
+  {
+    heading: "COMMUNITY",
+    items: [
+      { label: "Nearby Issues", href: "/nearby", icon: MapPin },
+      { label: "Community Issues", href: "/community", icon: Users },
+      { label: "Resolution History", href: "/resolutions", icon: CheckCircle2 },
+    ],
+  },
+  {
+    heading: "RESOURCES",
+    items: [{ label: "Civic Knowledge", href: "/knowledge", icon: BookOpen }],
+  },
+  {
+    heading: "ACCOUNT",
+    items: [
+      { label: "Notifications", href: "/notifications", icon: Bell },
+      { label: "Profile", href: "/profile", icon: User },
+      { label: "Settings", href: "/settings", icon: Settings },
+    ],
+  },
 ];
 
-const AUTHORITY_NAV: NavItem[] = [
-  { label: "Overview", href: "/authority/dashboard", icon: LayoutDashboard },
-  { label: "Complaint Inbox", href: "/authority/complaints", icon: Inbox },
-  { label: "Incident Groups", href: "/authority/incidents", icon: Layers },
-  { label: "Priority Queue", href: "/authority/priority", icon: AlertTriangle },
-  { label: "Geographic Map", href: "/authority/map", icon: MapPin },
-  { label: "Resolution Memory", href: "/authority/resolutions", icon: History },
-  { label: "Emerging Alerts", href: "/authority/alerts", icon: Bell },
-  { label: "Analytics & Reports", href: "/authority/analytics", icon: BarChart3 },
+const AUTHORITY_NAV_GROUPS: NavGroup[] = [
+  {
+    heading: "OPERATIONS",
+    items: [
+      { label: "Overview", href: "/authority/dashboard", icon: LayoutDashboard },
+      { label: "Complaint Inbox", href: "/authority/complaints", icon: Inbox },
+      { label: "Incident Groups", href: "/authority/incidents", icon: Layers },
+      { label: "Priority Queue", href: "/authority/priority", icon: AlertTriangle },
+      { label: "Geographic Map", href: "/authority/map", icon: MapPin },
+      { label: "Resolution Memory", href: "/authority/resolutions", icon: History },
+      { label: "Emerging Alerts", href: "/authority/alerts", icon: Bell },
+      { label: "Analytics & Reports", href: "/authority/analytics", icon: BarChart3 },
+    ],
+  },
 ];
 
 interface DashboardShellProps {
@@ -75,6 +110,13 @@ interface DashboardShellProps {
   title: string;
   breadcrumb: string;
   children: ReactNode;
+}
+
+function getTimeGreeting(): string {
+  const hour = new Date().getHours();
+  if (hour < 12) return "Good morning";
+  if (hour < 17) return "Good afternoon";
+  return "Good evening";
 }
 
 export function DashboardShell({
@@ -89,15 +131,64 @@ export function DashboardShell({
   const { locale, setLocale } = useLanguage();
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [profileMenuOpen, setProfileMenuOpen] = useState(false);
   const [userEmail, setUserEmail] = useState<string | null>(null);
+  const [firstName, setFirstName] = useState<string>("");
+  const [avatarUrl, setAvatarUrl] = useState<string | null>(null);
+  const [locality, setLocality] = useState<string | null>(null);
+  const [unreadCount, setUnreadCount] = useState<number>(0);
+
+  const navGroups = role === "authority" ? AUTHORITY_NAV_GROUPS : CITIZEN_NAV_GROUPS;
+  const formattedDate = useMemo(
+    () =>
+      new Intl.DateTimeFormat("en-IN", {
+        weekday: "short",
+        day: "numeric",
+        month: "short",
+        year: "numeric",
+      }).format(new Date()),
+    []
+  );
 
   useEffect(() => {
     const supabase = createSupabaseBrowserClient();
     if (!supabase) return;
-    supabase.auth.getUser().then(({ data }) => {
-      setUserEmail(data.user?.email ?? null);
-    });
-  }, []);
+
+    const loadUserContext = async () => {
+      const { data } = await supabase.auth.getUser();
+      const user = data.user;
+      if (!user) return;
+
+      setUserEmail(user.email ?? null);
+      const avatar =
+        user.user_metadata?.avatar_url || user.user_metadata?.picture || null;
+      setAvatarUrl(typeof avatar === "string" ? avatar : null);
+
+      const { data: profile } = await supabase
+        .from("profiles")
+        .select("full_name, locality, avatar_url")
+        .eq("id", user.id)
+        .maybeSingle();
+
+      const full = String(
+        profile?.full_name || user.user_metadata?.full_name || ""
+      ).trim();
+      setFirstName(full ? full.split(/\s+/)[0] : "Citizen");
+      setLocality(profile?.locality ? String(profile.locality) : null);
+      if (profile?.avatar_url) {
+        setAvatarUrl(String(profile.avatar_url));
+      }
+
+      const { count } = await supabase
+        .from("notifications")
+        .select("id", { count: "exact", head: true })
+        .eq("user_id", user.id)
+        .eq("read", false);
+      setUnreadCount(count ?? 0);
+    };
+
+    loadUserContext();
+  }, [pathname]);
 
   const handleSignOut = async () => {
     const supabase = createSupabaseBrowserClient();
@@ -108,7 +199,47 @@ export function DashboardShell({
     router.refresh();
   };
 
-  const navItems = role === "authority" ? AUTHORITY_NAV : CITIZEN_NAV;
+  const renderNavGroups = (isMobile = false) => (
+    <div className="space-y-5">
+      {navGroups.map((group) => (
+        <div key={group.heading}>
+          {(!collapsed || isMobile) && (
+            <p className="px-3 mb-1.5 text-[10px] font-bold uppercase tracking-wider text-[#64748B] dark:text-slate-400">
+              {group.heading}
+            </p>
+          )}
+          <div className="space-y-1">
+            {group.items.map((item) => {
+              const active =
+                pathname === item.href ||
+                (item.href !== "/dashboard" &&
+                  item.href !== "/authority/dashboard" &&
+                  pathname.startsWith(`${item.href}/`));
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => isMobile && setMobileOpen(false)}
+                  title={collapsed && !isMobile ? item.label : undefined}
+                  className={cn(
+                    "flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors",
+                    active
+                      ? "bg-[#2563EB] text-white shadow-xs"
+                      : "text-[#475569] dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-[#15253C]"
+                  )}
+                >
+                  <item.icon className="h-4 w-4 shrink-0" />
+                  {(!collapsed || isMobile) && (
+                    <span className="truncate">{item.label}</span>
+                  )}
+                </Link>
+              );
+            })}
+          </div>
+        </div>
+      ))}
+    </div>
+  );
 
   return (
     <div className="flex min-h-screen bg-[#F8FAFC] dark:bg-[#07111F]">
@@ -149,41 +280,27 @@ export function DashboardShell({
           )}
         </div>
 
-        <nav className="flex-1 space-y-1 px-3 py-2 overflow-y-auto" aria-label="Dashboard navigation">
-          {navItems.map((item) => {
-            const active = pathname === item.href;
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                title={collapsed ? item.label : undefined}
-                className={cn(
-                  "flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors",
-                  active
-                    ? "bg-[#2563EB] text-white"
-                    : "text-[#475569] dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-[#15253C]"
-                )}
-              >
-                <item.icon className="h-4 w-4 shrink-0" />
-                {!collapsed && <span className="truncate">{item.label}</span>}
-              </Link>
-            );
-          })}
+        <nav className="flex-1 px-3 py-2 overflow-y-auto" aria-label="Dashboard navigation">
+          {renderNavGroups(false)}
         </nav>
 
-        <div className="border-t border-[#E2E8F0] dark:border-[#1E324D] p-3 text-xs text-[#64748B] dark:text-slate-400">
-          {!collapsed && (
-            <Link href="/demo" className="block rounded-lg bg-[#F8FAFC] dark:bg-[#0F1D30] p-2.5 text-center font-medium text-[#2563EB] hover:underline">
-              Open Illustrative Demo
-            </Link>
-          )}
+        <div className="border-t border-[#E2E8F0] dark:border-[#1E324D] p-3">
+          <button
+            type="button"
+            onClick={handleSignOut}
+            title={collapsed ? "Sign Out" : undefined}
+            className="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-[#DC2626] dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/30 transition-colors cursor-pointer"
+          >
+            <LogOut className="h-4 w-4 shrink-0" />
+            {!collapsed && <span>Sign Out</span>}
+          </button>
         </div>
       </aside>
 
       {/* Main Column */}
       <div className="flex flex-1 flex-col min-w-0">
         {/* Top Header */}
-        <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-[#E2E8F0] dark:border-[#1E324D] bg-white/90 dark:bg-[#0B1626]/90 backdrop-blur-md px-4 sm:px-6">
+        <header className="sticky top-0 z-30 flex min-h-16 items-center justify-between gap-3 border-b border-[#E2E8F0] dark:border-[#1E324D] bg-white/95 dark:bg-[#0B1626]/95 backdrop-blur-md px-4 py-2.5 sm:px-6">
           <div className="flex items-center gap-3 min-w-0">
             <button
               type="button"
@@ -194,30 +311,41 @@ export function DashboardShell({
               <Menu className="h-4 w-4" />
             </button>
             <div className="min-w-0">
-              <p className="text-[11px] font-medium text-[#64748B] dark:text-slate-400 truncate">
-                {role === "authority" ? "Authority" : "Citizen"} / {breadcrumb}
-              </p>
+              <div className="flex flex-wrap items-center gap-2 text-[11px] font-medium text-[#64748B] dark:text-slate-400">
+                <span>
+                  {role === "authority" ? "Authority" : "Citizen"} / {breadcrumb}
+                </span>
+                <span className="hidden sm:inline">•</span>
+                <span className="hidden sm:inline">{formattedDate}</span>
+                {locality && (
+                  <>
+                    <span className="hidden md:inline">•</span>
+                    <span className="hidden md:inline-flex items-center gap-1 text-[#0D9488] dark:text-teal-300">
+                      <MapPin className="h-3 w-3" />
+                      {locality}
+                    </span>
+                  </>
+                )}
+              </div>
               <h1 className="text-base sm:text-lg font-bold text-[#0B1F3A] dark:text-white truncate">
-                {title}
+                {pathname === "/dashboard" && firstName
+                  ? `${getTimeGreeting()}, ${firstName}`
+                  : title}
               </h1>
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
-            {role === "authority" && (
-              <select
-                aria-label="Department filter"
-                defaultValue="all"
-                className="hidden sm:block h-9 rounded-lg border border-[#E2E8F0] dark:border-[#1E324D] bg-[#F8FAFC] dark:bg-[#0F1D30] px-2.5 text-xs font-medium text-[#0F172A] dark:text-slate-200"
-              >
-                <option value="all">All Departments (Phase 5)</option>
-                <option value="water">Water Supply</option>
-                <option value="roads">Roads & Infrastructure</option>
-                <option value="sanitation">Sanitation & Waste</option>
-              </select>
+          <div className="flex items-center gap-2 shrink-0">
+            {role === "citizen" && (
+              <Link href="/report" className="hidden sm:block">
+                <Button variant="primary" size="sm">
+                  <Plus className="h-3.5 w-3.5" />
+                  <span>Report an Issue</span>
+                </Button>
+              </Link>
             )}
 
-            <div className="hidden sm:flex items-center rounded-lg border border-[#E2E8F0] dark:border-[#1E324D] bg-[#F8FAFC] dark:bg-[#0F1D30] px-2 py-1">
+            <div className="hidden md:flex items-center rounded-lg border border-[#E2E8F0] dark:border-[#1E324D] bg-[#F8FAFC] dark:bg-[#0F1D30] px-2 py-1">
               <Globe className="h-3.5 w-3.5 text-[#2563EB] mr-1.5" />
               <select
                 aria-label="Select language"
@@ -233,6 +361,21 @@ export function DashboardShell({
               </select>
             </div>
 
+            {role === "citizen" && (
+              <Link
+                href="/notifications"
+                aria-label="Notifications"
+                className="relative inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#E2E8F0] dark:border-[#1E324D] bg-[#F8FAFC] dark:bg-[#0F1D30] text-[#0B1F3A] dark:text-slate-200"
+              >
+                <Bell className="h-4 w-4" />
+                {unreadCount > 0 && (
+                  <span className="absolute -top-1 -right-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#DC2626] px-1 text-[10px] font-bold text-white">
+                    {unreadCount > 9 ? "9+" : unreadCount}
+                  </span>
+                )}
+              </Link>
+            )}
+
             <button
               type="button"
               onClick={toggleTheme}
@@ -246,28 +389,65 @@ export function DashboardShell({
               )}
             </button>
 
-            {userEmail ? (
-              <div className="flex items-center gap-2">
-                <span className="hidden md:inline-block max-w-[160px] truncate text-xs font-medium text-[#475569] dark:text-slate-300">
-                  {userEmail}
-                </span>
-                <button
-                  type="button"
-                  onClick={handleSignOut}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-[#E2E8F0] dark:border-[#1E324D] px-3 py-1.5 text-xs font-semibold text-[#0B1F3A] dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-[#15253C] cursor-pointer"
-                >
-                  <LogOut className="h-3.5 w-3.5" />
-                  <span>Sign Out</span>
-                </button>
-              </div>
-            ) : (
-              <Link
-                href={role === "authority" ? "/authority/login" : "/login"}
-                className="rounded-lg border border-[#E2E8F0] dark:border-[#1E324D] px-3 py-1.5 text-xs font-semibold text-[#0B1F3A] dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-[#15253C]"
+            <div className="relative">
+              <button
+                type="button"
+                onClick={() => setProfileMenuOpen((o) => !o)}
+                aria-label="Profile menu"
+                aria-expanded={profileMenuOpen}
+                className="flex h-9 w-9 items-center justify-center overflow-hidden rounded-full border border-[#E2E8F0] dark:border-[#1E324D] bg-[#0B1F3A] text-xs font-bold text-white cursor-pointer"
               >
-                Sign In
-              </Link>
-            )}
+                {avatarUrl ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={avatarUrl}
+                    alt={firstName || "User avatar"}
+                    className="h-full w-full object-cover"
+                  />
+                ) : (
+                  <span>{(firstName || "C").charAt(0).toUpperCase()}</span>
+                )}
+              </button>
+
+              {profileMenuOpen && (
+                <div className="absolute right-0 mt-2 w-56 rounded-xl border border-[#E2E8F0] dark:border-[#1E324D] bg-white dark:bg-[#0F1D30] p-2 shadow-lg z-40">
+                  {userEmail && (
+                    <div className="px-3 py-2 border-b border-[#E2E8F0] dark:border-[#1E324D] mb-1">
+                      <p className="text-xs font-semibold text-[#0B1F3A] dark:text-white truncate">
+                        {firstName || "Citizen"}
+                      </p>
+                      <p className="text-[11px] text-[#64748B] dark:text-slate-400 truncate">
+                        {userEmail}
+                      </p>
+                    </div>
+                  )}
+                  <Link
+                    href="/profile"
+                    onClick={() => setProfileMenuOpen(false)}
+                    className="flex items-center gap-2 rounded-lg px-3 py-2 text-xs font-medium text-[#0F172A] dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-[#15253C]"
+                  >
+                    <User className="h-3.5 w-3.5" />
+                    <span>Profile</span>
+                  </Link>
+                  <Link
+                    href="/settings"
+                    onClick={() => setProfileMenuOpen(false)}
+                    className="flex items-center gap-2 rounded-lg px-3 py-2 text-xs font-medium text-[#0F172A] dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-[#15253C]"
+                  >
+                    <Settings className="h-3.5 w-3.5" />
+                    <span>Settings</span>
+                  </Link>
+                  <button
+                    type="button"
+                    onClick={handleSignOut}
+                    className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-xs font-medium text-[#DC2626] hover:bg-red-50 dark:hover:bg-red-950/30 cursor-pointer"
+                  >
+                    <LogOut className="h-3.5 w-3.5" />
+                    <span>Sign Out</span>
+                  </button>
+                </div>
+              )}
+            </div>
           </div>
         </header>
 
@@ -290,27 +470,17 @@ export function DashboardShell({
                   <X className="h-4 w-4" />
                 </button>
               </div>
-              <nav className="mt-4 space-y-1 overflow-y-auto">
-                {navItems.map((item) => {
-                  const active = pathname === item.href;
-                  return (
-                    <Link
-                      key={item.href}
-                      href={item.href}
-                      onClick={() => setMobileOpen(false)}
-                      className={cn(
-                        "flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium",
-                        active
-                          ? "bg-[#2563EB] text-white"
-                          : "text-[#475569] dark:text-slate-300"
-                      )}
-                    >
-                      <item.icon className="h-4 w-4" />
-                      <span>{item.label}</span>
-                    </Link>
-                  );
-                })}
+              <nav className="mt-4 flex-1 overflow-y-auto">
+                {renderNavGroups(true)}
               </nav>
+              <button
+                type="button"
+                onClick={handleSignOut}
+                className="mt-4 flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-[#DC2626]"
+              >
+                <LogOut className="h-4 w-4" />
+                <span>Sign Out</span>
+              </button>
             </div>
           </div>
         )}

@@ -10,6 +10,7 @@ export const PRIVATE_CITIZEN_PREFIXES = [
   "/resolutions",
   "/knowledge",
   "/notifications",
+  "/profile",
   "/settings",
   "/onboarding",
 ] as const;
