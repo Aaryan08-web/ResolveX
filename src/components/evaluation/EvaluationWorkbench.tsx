@@ -195,34 +195,72 @@ export function EvaluationWorkbench() {
       <div className="rounded-2xl border border-[#E2E8F0] dark:border-[#1E324D] bg-white dark:bg-[#0F1D30] p-6 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h3 className="text-base font-bold text-[#0B1F3A] dark:text-white">
-            Measured Live Benchmark ({actualResults.model}, {actualResults.dimension}d)
+            Measured 108-Query Live Benchmark ({actualResults.model}, {actualResults.dimension}d)
           </h3>
           <Badge variant="emerald">HTTP {actualResults.apiVerification.complaintsBatchHttpStatus} Verified</Badge>
         </div>
 
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 text-xs">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-3 text-xs">
           <div className="rounded-xl border border-[#E2E8F0] dark:border-[#1E324D] p-4 space-y-2">
             <p className="font-semibold text-[#0B1F3A] dark:text-white">
-              Related Cross-Language Water Complaints (Cosine Similarity)
+              Department Classification ({actualResults.totalQueries} queries)
             </p>
-            {actualResults.crossLanguageRelatedPairs.map((p) => (
-              <div key={p.pair} className="flex justify-between">
-                <span className="text-[#475569] dark:text-slate-300">{p.pair}</span>
-                <span className="font-mono font-bold text-[#059669]">{p.similarity}</span>
-              </div>
-            ))}
+            <div className="flex justify-between">
+              <span className="text-[#475569] dark:text-slate-300">Param 2 Overall</span>
+              <span className="font-mono font-bold text-[#059669]">
+                {(actualResults.departmentClassification.overallAccuracy * 100).toFixed(2)}%
+              </span>
+            </div>
+            <div className="flex justify-between">
+              <span className="text-[#475569] dark:text-slate-300">EN / HI / MR</span>
+              <span className="font-mono font-semibold text-[#0B1F3A] dark:text-white">
+                {(actualResults.departmentClassification.byLanguage.english * 100).toFixed(1)}% /{" "}
+                {(actualResults.departmentClassification.byLanguage.hindi * 100).toFixed(1)}% /{" "}
+                {(actualResults.departmentClassification.byLanguage.marathi * 100).toFixed(1)}%
+              </span>
+            </div>
+            <div className="flex justify-between">
+              <span className="text-[#475569] dark:text-slate-300">Keyword Baseline</span>
+              <span className="font-mono font-semibold text-[#64748B]">
+                {(actualResults.departmentClassification.keywordBaselineAccuracy * 100).toFixed(2)}%
+              </span>
+            </div>
           </div>
 
           <div className="rounded-xl border border-[#E2E8F0] dark:border-[#1E324D] p-4 space-y-2">
             <p className="font-semibold text-[#0B1F3A] dark:text-white">
-              Unrelated Complaints vs. Water (Cosine Similarity)
+              Cross-Language Retrieval &amp; Latency
             </p>
-            {actualResults.unrelatedComparisonPairs.map((p) => (
-              <div key={p.pair} className="flex justify-between">
-                <span className="text-[#475569] dark:text-slate-300">{p.pair}</span>
-                <span className="font-mono font-bold text-[#475569] dark:text-slate-300">{p.similarity}</span>
-              </div>
-            ))}
+            <div className="flex justify-between">
+              <span className="text-[#475569] dark:text-slate-300">Recall@3 (EN/HI/MR)</span>
+              <span className="font-mono font-bold text-[#059669]">
+                {(actualResults.crossLanguageRetrieval.recallAt3 * 100).toFixed(1)}%
+              </span>
+            </div>
+            <div className="flex justify-between">
+              <span className="text-[#475569] dark:text-slate-300">Avg Batch Latency</span>
+              <span className="font-mono font-semibold text-[#2563EB]">
+                {actualResults.apiVerification.averageBatchLatencyMs} ms
+              </span>
+            </div>
+          </div>
+
+          <div className="rounded-xl border border-[#E2E8F0] dark:border-[#1E324D] p-4 space-y-2">
+            <p className="font-semibold text-[#0B1F3A] dark:text-white">
+              Duplicate Detection ({actualResults.duplicateDetection.totalPairs} pairs)
+            </p>
+            <div className="flex justify-between">
+              <span className="text-[#475569] dark:text-slate-300">Precision / Recall</span>
+              <span className="font-mono font-bold text-[#059669]">
+                {actualResults.duplicateDetection.precision} / {actualResults.duplicateDetection.recall}
+              </span>
+            </div>
+            <div className="flex justify-between">
+              <span className="text-[#475569] dark:text-slate-300">F1 Score</span>
+              <span className="font-mono font-bold text-[#2563EB]">
+                {actualResults.duplicateDetection.f1}
+              </span>
+            </div>
           </div>
         </div>
       </div>

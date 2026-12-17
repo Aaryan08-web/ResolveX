@@ -1,5 +1,977 @@
 {
-  "status": "pending_phase_3",
-  "note": "Test queries for genuine Param 2 Embedding 1B evaluation will be populated in Phase 3. Illustrative demo data is kept separate in src/data/demo/.",
-  "queries": []
+  "totalQueries": 108,
+  "queries": [
+    {
+      "id": "g01_en",
+      "groupId": "g01",
+      "category": "cross_language_same_issue",
+      "language": "English",
+      "languageCode": "en",
+      "locality": "Powai, Mumbai",
+      "text": "No drinking water supply in Powai taps for three days."
+    },
+    {
+      "id": "g01_hi",
+      "groupId": "g01",
+      "category": "cross_language_same_issue",
+      "language": "Hindi",
+      "languageCode": "hi",
+      "locality": "Powai, Mumbai",
+      "text": "पवई में तीन दिनों से नल में पीने का पानी नहीं आ रहा है।"
+    },
+    {
+      "id": "g01_mr",
+      "groupId": "g01",
+      "category": "cross_language_same_issue",
+      "language": "Marathi",
+      "languageCode": "mr",
+      "locality": "Powai, Mumbai",
+      "text": "पवईमध्ये तीन दिवसांपासून नळाला पिण्याचे पाणी येत नाही."
+    },
+    {
+      "id": "g02_en",
+      "groupId": "g02",
+      "category": "same_category_diff_location",
+      "language": "English",
+      "languageCode": "en",
+      "locality": "Kothrud, Pune",
+      "text": "Main water pipeline burst near Kothrud bus depot wasting clean water."
+    },
+    {
+      "id": "g02_hi",
+      "groupId": "g02",
+      "category": "same_category_diff_location",
+      "language": "Hindi",
+      "languageCode": "hi",
+      "locality": "Kothrud, Pune",
+      "text": "कोथरूड बस डिपो के पास मुख्य पानी की पाइपलाइन फूट गई है।"
+    },
+    {
+      "id": "g02_mr",
+      "groupId": "g02",
+      "category": "same_category_diff_location",
+      "language": "Marathi",
+      "languageCode": "mr",
+      "locality": "Kothrud, Pune",
+      "text": "कोथरूड बस डेपोजवळ पाण्याची मुख्य पाइपलाइन फुटली आहे."
+    },
+    {
+      "id": "g03_en",
+      "groupId": "g03",
+      "category": "diff_problem_same_locality",
+      "language": "English",
+      "languageCode": "en",
+      "locality": "Dadar West, Mumbai",
+      "text": "Muddy and foul-smelling tap water coming in Dadar West morning supply."
+    },
+    {
+      "id": "g03_hi",
+      "groupId": "g03",
+      "category": "diff_problem_same_locality",
+      "language": "Hindi",
+      "languageCode": "hi",
+      "locality": "Dadar West, Mumbai",
+      "text": "दादर पश्चिम में सुबह की सप्लाई में गंदा और बदबूदार पानी आ रहा है।"
+    },
+    {
+      "id": "g03_mr",
+      "groupId": "g03",
+      "category": "diff_problem_same_locality",
+      "language": "Marathi",
+      "languageCode": "mr",
+      "locality": "Dadar West, Mumbai",
+      "text": "दादर पश्चिममध्ये सकाळच्या पुरवठ्यात गढूळ व दुर्गंधीयुक्त पाणी येत आहे."
+    },
+    {
+      "id": "g04_en",
+      "groupId": "g04",
+      "category": "recurring",
+      "language": "English",
+      "languageCode": "en",
+      "locality": "Vashi, Navi Mumbai",
+      "text": "Very low water pressure in Sector 9 apartments every evening this week."
+    },
+    {
+      "id": "g04_hi",
+      "groupId": "g04",
+      "category": "recurring",
+      "language": "Hindi",
+      "languageCode": "hi",
+      "locality": "Vashi, Navi Mumbai",
+      "text": "इस सप्ताह हर शाम सेक्टर 9 अपार्टमेंट में पानी का दबाव बहुत कम है।"
+    },
+    {
+      "id": "g04_mr",
+      "groupId": "g04",
+      "category": "recurring",
+      "language": "Marathi",
+      "languageCode": "mr",
+      "locality": "Vashi, Navi Mumbai",
+      "text": "या आठवड्यात दररोज संध्याकाळी सेक्टर 9 मध्ये पाण्याचा दाब खूप कमी आहे."
+    },
+    {
+      "id": "g05_en",
+      "groupId": "g05",
+      "category": "cross_language_same_issue",
+      "language": "English",
+      "languageCode": "en",
+      "locality": "Andheri West, Mumbai",
+      "text": "Deep potholes on Link Road are causing two-wheeler accidents."
+    },
+    {
+      "id": "g05_hi",
+      "groupId": "g05",
+      "category": "cross_language_same_issue",
+      "language": "Hindi",
+      "languageCode": "hi",
+      "locality": "Andheri West, Mumbai",
+      "text": "लिंक रोड पर गहरे गड्ढों के कारण दोपहिया वाहन दुर्घटनाग्रस्त हो रहे हैं।"
+    },
+    {
+      "id": "g05_mr",
+      "groupId": "g05",
+      "category": "cross_language_same_issue",
+      "language": "Marathi",
+      "languageCode": "mr",
+      "locality": "Andheri West, Mumbai",
+      "text": "लिंक रोडवरील मोठ्या खड्ड्यांमुळे दुचाकी अपघात होत आहेत."
+    },
+    {
+      "id": "g06_en",
+      "groupId": "g06",
+      "category": "same_category_diff_location",
+      "language": "English",
+      "languageCode": "en",
+      "locality": "Civil Lines, Nagpur",
+      "text": "Broken footpath tiles near Civil Lines square make walking unsafe for elderly."
+    },
+    {
+      "id": "g06_hi",
+      "groupId": "g06",
+      "category": "same_category_diff_location",
+      "language": "Hindi",
+      "languageCode": "hi",
+      "locality": "Civil Lines, Nagpur",
+      "text": "सिविल लाइंस चौक के पास टूटे फुटपाथ से बुजुर्गों को चलने में खतरा है।"
+    },
+    {
+      "id": "g06_mr",
+      "groupId": "g06",
+      "category": "same_category_diff_location",
+      "language": "Marathi",
+      "languageCode": "mr",
+      "locality": "Civil Lines, Nagpur",
+      "text": "सिव्हिल लाइन्स चौकाजवळ तुटलेल्या पदपथामुळे ज्येष्ठांना चालणे धोकादायक झाले आहे."
+    },
+    {
+      "id": "g07_en",
+      "groupId": "g07",
+      "category": "diff_problem_same_locality",
+      "language": "English",
+      "languageCode": "en",
+      "locality": "Powai, Mumbai",
+      "text": "Road surface caved in near Powai junction creating a dangerous crater."
+    },
+    {
+      "id": "g07_hi",
+      "groupId": "g07",
+      "category": "diff_problem_same_locality",
+      "language": "Hindi",
+      "languageCode": "hi",
+      "locality": "Powai, Mumbai",
+      "text": "पवई जंक्शन के पास सड़क धंस गई है और बड़ा गड्ढा बन गया है।"
+    },
+    {
+      "id": "g07_mr",
+      "groupId": "g07",
+      "category": "diff_problem_same_locality",
+      "language": "Marathi",
+      "languageCode": "mr",
+      "locality": "Powai, Mumbai",
+      "text": "पवई जंक्शनजवळ रस्ता खचला असून मोठा खड्डा पडला आहे."
+    },
+    {
+      "id": "g08_en",
+      "groupId": "g08",
+      "category": "recurring",
+      "language": "English",
+      "languageCode": "en",
+      "locality": "Thane West",
+      "text": "Unmarked speed breaker near school gate is damaging vehicles repeatedly."
+    },
+    {
+      "id": "g08_hi",
+      "groupId": "g08",
+      "category": "recurring",
+      "language": "Hindi",
+      "languageCode": "hi",
+      "locality": "Thane West",
+      "text": "स्कूल गेट के पास बिना निशान वाले स्पीड ब्रेकर से वाहन बार-बार क्षतिग्रस्त हो रहे हैं।"
+    },
+    {
+      "id": "g08_mr",
+      "groupId": "g08",
+      "category": "recurring",
+      "language": "Marathi",
+      "languageCode": "mr",
+      "locality": "Thane West",
+      "text": "शाळेच्या गेटजवळील चिन्हांशिवाय स्पीड ब्रेकरमुळे वाहनांचे वारंवार नुकसान होत आहे."
+    },
+    {
+      "id": "g09_en",
+      "groupId": "g09",
+      "category": "cross_language_same_issue",
+      "language": "English",
+      "languageCode": "en",
+      "locality": "Bandra East, Mumbai",
+      "text": "Four streetlights along Bandra East footpath are completely dark at night."
+    },
+    {
+      "id": "g09_hi",
+      "groupId": "g09",
+      "category": "cross_language_same_issue",
+      "language": "Hindi",
+      "languageCode": "hi",
+      "locality": "Bandra East, Mumbai",
+      "text": "बांद्रा पूर्व फुटपाथ पर चार स्ट्रीटलाइट्स रात में पूरी तरह बंद हैं।"
+    },
+    {
+      "id": "g09_mr",
+      "groupId": "g09",
+      "category": "cross_language_same_issue",
+      "language": "Marathi",
+      "languageCode": "mr",
+      "locality": "Bandra East, Mumbai",
+      "text": "वांद्रे पूर्व पदपथावरील चार पथदिवे रात्री पूर्णपणे बंद असतात."
+    },
+    {
+      "id": "g10_en",
+      "groupId": "g10",
+      "category": "same_category_diff_location",
+      "language": "English",
+      "languageCode": "en",
+      "locality": "Shivajinagar, Pune",
+      "text": "Flickering street lamp pole sparking near Shivajinagar market."
+    },
+    {
+      "id": "g10_hi",
+      "groupId": "g10",
+      "category": "same_category_diff_location",
+      "language": "Hindi",
+      "languageCode": "hi",
+      "locality": "Shivajinagar, Pune",
+      "text": "शिवाजीनगर बाजार के पास स्ट्रीट लाइट के खंभे से चिंगारी निकल रही है।"
+    },
+    {
+      "id": "g10_mr",
+      "groupId": "g10",
+      "category": "same_category_diff_location",
+      "language": "Marathi",
+      "languageCode": "mr",
+      "locality": "Shivajinagar, Pune",
+      "text": "शिवाजीनगर बाजाराजवळ पथदिव्याच्या खांबातून ठिणग्या उडत आहेत."
+    },
+    {
+      "id": "g11_en",
+      "groupId": "g11",
+      "category": "diff_problem_same_locality",
+      "language": "English",
+      "languageCode": "en",
+      "locality": "Dadar West, Mumbai",
+      "text": "Exposed live electrical wires hanging from streetlight junction box."
+    },
+    {
+      "id": "g11_hi",
+      "groupId": "g11",
+      "category": "diff_problem_same_locality",
+      "language": "Hindi",
+      "languageCode": "hi",
+      "locality": "Dadar West, Mumbai",
+      "text": "स्ट्रीटलाइट जंक्शन बॉक्स से खुले बिजली के तार लटक रहे हैं।"
+    },
+    {
+      "id": "g11_mr",
+      "groupId": "g11",
+      "category": "diff_problem_same_locality",
+      "language": "Marathi",
+      "languageCode": "mr",
+      "locality": "Dadar West, Mumbai",
+      "text": "पथदिव्याच्या जंक्शन बॉक्समधून उघड्या विजेच्या तारा लोंबकळत आहेत."
+    },
+    {
+      "id": "g12_en",
+      "groupId": "g12",
+      "category": "recurring",
+      "language": "English",
+      "languageCode": "en",
+      "locality": "Nashik Road",
+      "text": "Streetlights on station road have been off again after last month repair."
+    },
+    {
+      "id": "g12_hi",
+      "groupId": "g12",
+      "category": "recurring",
+      "language": "Hindi",
+      "languageCode": "hi",
+      "locality": "Nashik Road",
+      "text": "पिछले महीने की मरम्मत के बाद स्टेशन रोड की स्ट्रीटलाइट फिर बंद हो गई है।"
+    },
+    {
+      "id": "g12_mr",
+      "groupId": "g12",
+      "category": "recurring",
+      "language": "Marathi",
+      "languageCode": "mr",
+      "locality": "Nashik Road",
+      "text": "मागील महिन्याच्या दुरुस्तीनंतर स्टेशन रोडवरील पथदिवे पुन्हा बंद पडले आहेत."
+    },
+    {
+      "id": "g13_en",
+      "groupId": "g13",
+      "category": "cross_language_same_issue",
+      "language": "English",
+      "languageCode": "en",
+      "locality": "Dadar West, Mumbai",
+      "text": "Garbage bin near Ranade Road has not been collected for four days."
+    },
+    {
+      "id": "g13_hi",
+      "groupId": "g13",
+      "category": "cross_language_same_issue",
+      "language": "Hindi",
+      "languageCode": "hi",
+      "locality": "Dadar West, Mumbai",
+      "text": "रानडे रोड के पास कचरा पेटी चार दिनों से खाली नहीं की गई है।"
+    },
+    {
+      "id": "g13_mr",
+      "groupId": "g13",
+      "category": "cross_language_same_issue",
+      "language": "Marathi",
+      "languageCode": "mr",
+      "locality": "Dadar West, Mumbai",
+      "text": "रानडे रोडजवळील कचरा कुंडी चार दिवसांपासून उचललेली नाही."
+    },
+    {
+      "id": "g14_en",
+      "groupId": "g14",
+      "category": "same_category_diff_location",
+      "language": "English",
+      "languageCode": "en",
+      "locality": "Borivali, Mumbai",
+      "text": "Overflowing waste pile outside Borivali vegetable market causing foul smell."
+    },
+    {
+      "id": "g14_hi",
+      "groupId": "g14",
+      "category": "same_category_diff_location",
+      "language": "Hindi",
+      "languageCode": "hi",
+      "locality": "Borivali, Mumbai",
+      "text": "बोरीवली सब्जी मंडी के बाहर कचरे का ढेर ओवरफ्लो होकर बदबू फैला रहा है।"
+    },
+    {
+      "id": "g14_mr",
+      "groupId": "g14",
+      "category": "same_category_diff_location",
+      "language": "Marathi",
+      "languageCode": "mr",
+      "locality": "Borivali, Mumbai",
+      "text": "बोरिवली भाजी मंडईबाहेर कचऱ्याचा ढीग साचून दुर्गंधी पसरली आहे."
+    },
+    {
+      "id": "g15_en",
+      "groupId": "g15",
+      "category": "diff_problem_same_locality",
+      "language": "English",
+      "languageCode": "en",
+      "locality": "Powai, Mumbai",
+      "text": "Daily garbage collection van skipped our lane in Powai all week."
+    },
+    {
+      "id": "g15_hi",
+      "groupId": "g15",
+      "category": "diff_problem_same_locality",
+      "language": "Hindi",
+      "languageCode": "hi",
+      "locality": "Powai, Mumbai",
+      "text": "पवई की हमारी गली में पूरे सप्ताह कचरा गाड़ी नहीं आई।"
+    },
+    {
+      "id": "g15_mr",
+      "groupId": "g15",
+      "category": "diff_problem_same_locality",
+      "language": "Marathi",
+      "languageCode": "mr",
+      "locality": "Powai, Mumbai",
+      "text": "पवईतील आमच्या गल्लीत संपूर्ण आठवडा कचरा गाडी आली नाही."
+    },
+    {
+      "id": "g16_en",
+      "groupId": "g16",
+      "category": "recurring",
+      "language": "English",
+      "languageCode": "en",
+      "locality": "Kalyan West",
+      "text": "Illegal dumping of construction debris and trash on corner plot again."
+    },
+    {
+      "id": "g16_hi",
+      "groupId": "g16",
+      "category": "recurring",
+      "language": "Hindi",
+      "languageCode": "hi",
+      "locality": "Kalyan West",
+      "text": "कोने के प्लॉट पर फिर से मलबा और कचरा फेंका जा रहा है।"
+    },
+    {
+      "id": "g16_mr",
+      "groupId": "g16",
+      "category": "recurring",
+      "language": "Marathi",
+      "languageCode": "mr",
+      "locality": "Kalyan West",
+      "text": "कोपऱ्यावरील प्लॉटवर पुन्हा राडारोडा आणि कचरा टाकला जात आहे."
+    },
+    {
+      "id": "g17_en",
+      "groupId": "g17",
+      "category": "cross_language_same_issue",
+      "language": "English",
+      "languageCode": "en",
+      "locality": "Kurla West, Mumbai",
+      "text": "Stormwater drain on LBS Marg is choked and sewage water is overflowing."
+    },
+    {
+      "id": "g17_hi",
+      "groupId": "g17",
+      "category": "cross_language_same_issue",
+      "language": "Hindi",
+      "languageCode": "hi",
+      "locality": "Kurla West, Mumbai",
+      "text": "एलबीएस मार्ग पर नाली जाम हो गई है और सीवर का गंदा पानी बह रहा है।"
+    },
+    {
+      "id": "g17_mr",
+      "groupId": "g17",
+      "category": "cross_language_same_issue",
+      "language": "Marathi",
+      "languageCode": "mr",
+      "locality": "Kurla West, Mumbai",
+      "text": "एलबीएस मार्गावरील गटार तुंबले असून सांडपाणी रस्त्यावर वाहत आहे."
+    },
+    {
+      "id": "g18_en",
+      "groupId": "g18",
+      "category": "same_category_diff_location",
+      "language": "English",
+      "languageCode": "en",
+      "locality": "Chembur, Mumbai",
+      "text": "Open manhole without cover near Chembur station poses severe danger."
+    },
+    {
+      "id": "g18_hi",
+      "groupId": "g18",
+      "category": "same_category_diff_location",
+      "language": "Hindi",
+      "languageCode": "hi",
+      "locality": "Chembur, Mumbai",
+      "text": "चेंबूर स्टेशन के पास बिना ढक्कन का खुला मैनहोल बड़ा खतरा है।"
+    },
+    {
+      "id": "g18_mr",
+      "groupId": "g18",
+      "category": "same_category_diff_location",
+      "language": "Marathi",
+      "languageCode": "mr",
+      "locality": "Chembur, Mumbai",
+      "text": "चेंबूर स्थानकाजवळ झाकणाशिवाय उघडे मॅनहोल मोठा धोका आहे."
+    },
+    {
+      "id": "g19_en",
+      "groupId": "g19",
+      "category": "multi_department",
+      "language": "English",
+      "languageCode": "en",
+      "locality": "Sion, Mumbai",
+      "text": "Blocked gutter causing rainwater logging and damaging asphalt road."
+    },
+    {
+      "id": "g19_hi",
+      "groupId": "g19",
+      "category": "multi_department",
+      "language": "Hindi",
+      "languageCode": "hi",
+      "locality": "Sion, Mumbai",
+      "text": "नाली जाम होने से बारिश का पानी भर गया है और सड़क टूट रही है।"
+    },
+    {
+      "id": "g19_mr",
+      "groupId": "g19",
+      "category": "multi_department",
+      "language": "Marathi",
+      "languageCode": "mr",
+      "locality": "Sion, Mumbai",
+      "text": "गटार तुंबल्यामुळे पावसाचे पाणी साचून रस्ता खराब होत आहे."
+    },
+    {
+      "id": "g20_en",
+      "groupId": "g20",
+      "category": "recurring",
+      "language": "English",
+      "languageCode": "en",
+      "locality": "Malad West, Mumbai",
+      "text": "Drainage chamber overflows every monsoon despite desilting last year."
+    },
+    {
+      "id": "g20_hi",
+      "groupId": "g20",
+      "category": "recurring",
+      "language": "Hindi",
+      "languageCode": "hi",
+      "locality": "Malad West, Mumbai",
+      "text": "पिछले साल सफाई के बावजूद हर मानसून में ड्रेनेज चैंबर ओवरफ्लो होता है।"
+    },
+    {
+      "id": "g20_mr",
+      "groupId": "g20",
+      "category": "recurring",
+      "language": "Marathi",
+      "languageCode": "mr",
+      "locality": "Malad West, Mumbai",
+      "text": "मागील वर्षी गाळ काढूनही दर पावसाळ्यात ड्रेनेज चेंबर ओसंडून वाहते."
+    },
+    {
+      "id": "g21_en",
+      "groupId": "g21",
+      "category": "cross_language_same_issue",
+      "language": "English",
+      "languageCode": "en",
+      "locality": "Ghatkopar, Mumbai",
+      "text": "Bus stop shelter roof is broken leaving commuters exposed to rain."
+    },
+    {
+      "id": "g21_hi",
+      "groupId": "g21",
+      "category": "cross_language_same_issue",
+      "language": "Hindi",
+      "languageCode": "hi",
+      "locality": "Ghatkopar, Mumbai",
+      "text": "बस स्टॉप शेल्टर की छत टूटी हुई है जिससे यात्री बारिश में भीग रहे हैं।"
+    },
+    {
+      "id": "g21_mr",
+      "groupId": "g21",
+      "category": "cross_language_same_issue",
+      "language": "Marathi",
+      "languageCode": "mr",
+      "locality": "Ghatkopar, Mumbai",
+      "text": "बस थांब्याचे छत तुटलेले असल्यामुळे प्रवासी पावसात भिजत आहेत."
+    },
+    {
+      "id": "g22_en",
+      "groupId": "g22",
+      "category": "same_category_diff_location",
+      "language": "English",
+      "languageCode": "en",
+      "locality": "Swargate, Pune",
+      "text": "Missing bus route timetable board and damaged seating at bus bay."
+    },
+    {
+      "id": "g22_hi",
+      "groupId": "g22",
+      "category": "same_category_diff_location",
+      "language": "Hindi",
+      "languageCode": "hi",
+      "locality": "Swargate, Pune",
+      "text": "बस बे पर रूट टाइमटेबल बोर्ड गायब है और बैठने की सीट टूटी है।"
+    },
+    {
+      "id": "g22_mr",
+      "groupId": "g22",
+      "category": "same_category_diff_location",
+      "language": "Marathi",
+      "languageCode": "mr",
+      "locality": "Swargate, Pune",
+      "text": "बस स्थानकावर मार्ग वेळापत्रक फलक नाही आणि बसण्याची जागा तुटलेली आहे."
+    },
+    {
+      "id": "g23_en",
+      "groupId": "g23",
+      "category": "ambiguous",
+      "language": "English",
+      "languageCode": "en",
+      "locality": "Vikhroli, Mumbai",
+      "text": "Bus bay stop sign pole is bent and blocking pedestrian waiting area."
+    },
+    {
+      "id": "g23_hi",
+      "groupId": "g23",
+      "category": "ambiguous",
+      "language": "Hindi",
+      "languageCode": "hi",
+      "locality": "Vikhroli, Mumbai",
+      "text": "बस स्टॉप का साइन पोल मुड़ा हुआ है और यात्रियों की जगह रोक रहा है।"
+    },
+    {
+      "id": "g23_mr",
+      "groupId": "g23",
+      "category": "ambiguous",
+      "language": "Marathi",
+      "languageCode": "mr",
+      "locality": "Vikhroli, Mumbai",
+      "text": "बस थांब्याचा फलक वाकला असून प्रवाशांची जागा अडवत आहे."
+    },
+    {
+      "id": "g24_en",
+      "groupId": "g24",
+      "category": "cross_language_same_issue",
+      "language": "English",
+      "languageCode": "en",
+      "locality": "Juhu, Mumbai",
+      "text": "Broken swings and rusted slides in children playground of public park."
+    },
+    {
+      "id": "g24_hi",
+      "groupId": "g24",
+      "category": "cross_language_same_issue",
+      "language": "Hindi",
+      "languageCode": "hi",
+      "locality": "Juhu, Mumbai",
+      "text": "सार्वजनिक पार्क के बच्चों के खेल क्षेत्र में झूले और फिसलपट्टी टूटी हैं।"
+    },
+    {
+      "id": "g24_mr",
+      "groupId": "g24",
+      "category": "cross_language_same_issue",
+      "language": "Marathi",
+      "languageCode": "mr",
+      "locality": "Juhu, Mumbai",
+      "text": "सार्वजनिक उद्यानातील मुलांच्या खेळण्याच्या भागातील झोपाळे व घसरगुंडी तुटलेली आहे."
+    },
+    {
+      "id": "g25_en",
+      "groupId": "g25",
+      "category": "same_category_diff_location",
+      "language": "English",
+      "languageCode": "en",
+      "locality": "Aundh, Pune",
+      "text": "Overgrown weeds and broken benches in municipal garden."
+    },
+    {
+      "id": "g25_hi",
+      "groupId": "g25",
+      "category": "same_category_diff_location",
+      "language": "Hindi",
+      "languageCode": "hi",
+      "locality": "Aundh, Pune",
+      "text": "नगरपालिका बगीचे में झाड़ियाँ बढ़ गई हैं और बेंच टूटे हुए हैं।"
+    },
+    {
+      "id": "g25_mr",
+      "groupId": "g25",
+      "category": "same_category_diff_location",
+      "language": "Marathi",
+      "languageCode": "mr",
+      "locality": "Aundh, Pune",
+      "text": "महापालिका बागेत तण वाढले आहे आणि बाके तुटलेली आहेत."
+    },
+    {
+      "id": "g26_en",
+      "groupId": "g26",
+      "category": "ambiguous",
+      "language": "English",
+      "languageCode": "en",
+      "locality": "Mulund, Mumbai",
+      "text": "Public garden walking track concrete is cracked and uneven."
+    },
+    {
+      "id": "g26_hi",
+      "groupId": "g26",
+      "category": "ambiguous",
+      "language": "Hindi",
+      "languageCode": "hi",
+      "locality": "Mulund, Mumbai",
+      "text": "सार्वजनिक बगीचे का वॉकिंग ट्रैक टूटा हुआ और ऊबड़-खाबड़ है।"
+    },
+    {
+      "id": "g26_mr",
+      "groupId": "g26",
+      "category": "ambiguous",
+      "language": "Marathi",
+      "languageCode": "mr",
+      "locality": "Mulund, Mumbai",
+      "text": "सार्वजनिक उद्यानातील चालण्याचा मार्ग तुटलेला व असमान आहे."
+    },
+    {
+      "id": "g27_en",
+      "groupId": "g27",
+      "category": "cross_language_same_issue",
+      "language": "English",
+      "languageCode": "en",
+      "locality": "Byculla, Mumbai",
+      "text": "Stagnant water breeding mosquitoes causing dengue risk in residential colony."
+    },
+    {
+      "id": "g27_hi",
+      "groupId": "g27",
+      "category": "cross_language_same_issue",
+      "language": "Hindi",
+      "languageCode": "hi",
+      "locality": "Byculla, Mumbai",
+      "text": "कॉलोनी में रुके हुए पानी में मच्छर पनप रहे हैं और डेंगू का खतरा है।"
+    },
+    {
+      "id": "g27_mr",
+      "groupId": "g27",
+      "category": "cross_language_same_issue",
+      "language": "Marathi",
+      "languageCode": "mr",
+      "locality": "Byculla, Mumbai",
+      "text": "वसाहतीत साचलेल्या पाण्यात डासांची उत्पत्ती होऊन डेंग्यूचा धोका वाढला आहे."
+    },
+    {
+      "id": "g28_en",
+      "groupId": "g28",
+      "category": "same_category_diff_location",
+      "language": "English",
+      "languageCode": "en",
+      "locality": "Hadapsar, Pune",
+      "text": "Public toilet block near market is unsanitary and lacks water."
+    },
+    {
+      "id": "g28_hi",
+      "groupId": "g28",
+      "category": "same_category_diff_location",
+      "language": "Hindi",
+      "languageCode": "hi",
+      "locality": "Hadapsar, Pune",
+      "text": "बाजार के पास सार्वजनिक शौचालय बेहद गंदा है और पानी नहीं है।"
+    },
+    {
+      "id": "g28_mr",
+      "groupId": "g28",
+      "category": "same_category_diff_location",
+      "language": "Marathi",
+      "languageCode": "mr",
+      "locality": "Hadapsar, Pune",
+      "text": "बाजाराजवळील सार्वजनिक स्वच्छतागृह अस्वच्छ असून तिथे पाणी नाही."
+    },
+    {
+      "id": "g29_en",
+      "groupId": "g29",
+      "category": "multi_department",
+      "language": "English",
+      "languageCode": "en",
+      "locality": "Kurla East, Mumbai",
+      "text": "Pest and mosquito menace from uncleaned public drain behind clinic."
+    },
+    {
+      "id": "g29_hi",
+      "groupId": "g29",
+      "category": "multi_department",
+      "language": "Hindi",
+      "languageCode": "hi",
+      "locality": "Kurla East, Mumbai",
+      "text": "क्लिनिक के पीछे गंदे नाले से मच्छर और कीटों का प्रकोप बढ़ गया है।"
+    },
+    {
+      "id": "g29_mr",
+      "groupId": "g29",
+      "category": "multi_department",
+      "language": "Marathi",
+      "languageCode": "mr",
+      "locality": "Kurla East, Mumbai",
+      "text": "दवाखान्यामागील अस्वच्छ नाल्यामुळे डास व कीटकांचा त्रास वाढला आहे."
+    },
+    {
+      "id": "g30_en",
+      "groupId": "g30",
+      "category": "ambiguous",
+      "language": "English",
+      "languageCode": "en",
+      "locality": "Goregaon, Mumbai",
+      "text": "Pipeline near our gate has been leaking continuously since morning."
+    },
+    {
+      "id": "g30_hi",
+      "groupId": "g30",
+      "category": "ambiguous",
+      "language": "Hindi",
+      "languageCode": "hi",
+      "locality": "Goregaon, Mumbai",
+      "text": "हमारे गेट के पास पाइपलाइन से सुबह से लगातार पानी बह रहा है।"
+    },
+    {
+      "id": "g30_mr",
+      "groupId": "g30",
+      "category": "ambiguous",
+      "language": "Marathi",
+      "languageCode": "mr",
+      "locality": "Goregaon, Mumbai",
+      "text": "आमच्या गेटजवळील पाइपलाइनमधून सकाळपासून सतत पाणी गळत आहे."
+    },
+    {
+      "id": "g31_en",
+      "groupId": "g31",
+      "category": "multi_department",
+      "language": "English",
+      "languageCode": "en",
+      "locality": "Andheri East, Mumbai",
+      "text": "Construction pit left open on main road without barricades or warning lights."
+    },
+    {
+      "id": "g31_hi",
+      "groupId": "g31",
+      "category": "multi_department",
+      "language": "Hindi",
+      "languageCode": "hi",
+      "locality": "Andheri East, Mumbai",
+      "text": "मुख्य सड़क पर बिना बैरिकेड और चेतावनी लाइट के गड्ढा खुला छोड़ दिया गया है।"
+    },
+    {
+      "id": "g31_mr",
+      "groupId": "g31",
+      "category": "multi_department",
+      "language": "Marathi",
+      "languageCode": "mr",
+      "locality": "Andheri East, Mumbai",
+      "text": "मुख्य रस्त्यावर बॅरिकेड्स किंवा चेतावणी दिव्यांशिवाय खड्डा उघडा ठेवला आहे."
+    },
+    {
+      "id": "g32_en",
+      "groupId": "g32",
+      "category": "ambiguous",
+      "language": "English",
+      "languageCode": "en",
+      "locality": "Worli, Mumbai",
+      "text": "Entire lane is pitch dark every night because the pole lamps are dead."
+    },
+    {
+      "id": "g32_hi",
+      "groupId": "g32",
+      "category": "ambiguous",
+      "language": "Hindi",
+      "languageCode": "hi",
+      "locality": "Worli, Mumbai",
+      "text": "खंभे की लाइटें खराब होने से पूरी गली हर रात घुप अंधेरे में रहती है।"
+    },
+    {
+      "id": "g32_mr",
+      "groupId": "g32",
+      "category": "ambiguous",
+      "language": "Marathi",
+      "languageCode": "mr",
+      "locality": "Worli, Mumbai",
+      "text": "खांबावरील दिवे बंद असल्यामुळे संपूर्ण गल्लीत दररोज रात्री अंधार असतो."
+    },
+    {
+      "id": "g33_en",
+      "groupId": "g33",
+      "category": "multi_department",
+      "language": "English",
+      "languageCode": "en",
+      "locality": "Santacruz, Mumbai",
+      "text": "Rotting waste near storm drain attracting stray animals and flies."
+    },
+    {
+      "id": "g33_hi",
+      "groupId": "g33",
+      "category": "multi_department",
+      "language": "Hindi",
+      "languageCode": "hi",
+      "locality": "Santacruz, Mumbai",
+      "text": "नाली के पास सड़ते कचरे से मक्खियाँ और आवारा जानवर जमा हो रहे हैं।"
+    },
+    {
+      "id": "g33_mr",
+      "groupId": "g33",
+      "category": "multi_department",
+      "language": "Marathi",
+      "languageCode": "mr",
+      "locality": "Santacruz, Mumbai",
+      "text": "गटाराजवळ कुजणाऱ्या कचऱ्यामुळे माश्या आणि भटके प्राणी जमा होत आहेत."
+    },
+    {
+      "id": "g34_en",
+      "groupId": "g34",
+      "category": "other",
+      "language": "English",
+      "languageCode": "en",
+      "locality": "Matunga, Mumbai",
+      "text": "Municipal helpline certificate desk and civic grievance kiosk closed during working hours."
+    },
+    {
+      "id": "g34_hi",
+      "groupId": "g34",
+      "category": "other",
+      "language": "Hindi",
+      "languageCode": "hi",
+      "locality": "Matunga, Mumbai",
+      "text": "कार्य समय के दौरान नगरपालिका शिकायत केंद्र और प्रमाणपत्र डेस्क बंद है।"
+    },
+    {
+      "id": "g34_mr",
+      "groupId": "g34",
+      "category": "other",
+      "language": "Marathi",
+      "languageCode": "mr",
+      "locality": "Matunga, Mumbai",
+      "text": "कामकाजाच्या वेळेत महापालिका तक्रार केंद्र व प्रमाणपत्र कक्ष बंद आहे."
+    },
+    {
+      "id": "g35_en",
+      "groupId": "g35",
+      "category": "other",
+      "language": "English",
+      "languageCode": "en",
+      "locality": "Parel, Mumbai",
+      "text": "Unclear municipal ward boundary notice causing civic application delays."
+    },
+    {
+      "id": "g35_hi",
+      "groupId": "g35",
+      "category": "other",
+      "language": "Hindi",
+      "languageCode": "hi",
+      "locality": "Parel, Mumbai",
+      "text": "अस्पष्ट नगरपालिका वार्ड सीमा सूचना के कारण आवेदन में देरी हो रही है।"
+    },
+    {
+      "id": "g35_mr",
+      "groupId": "g35",
+      "category": "other",
+      "language": "Marathi",
+      "languageCode": "mr",
+      "locality": "Parel, Mumbai",
+      "text": "अस्पष्ट प्रभाग सीमा सूचनेमुळे नागरी अर्ज प्रक्रियेत विलंब होत आहे."
+    },
+    {
+      "id": "g36_en",
+      "groupId": "g36",
+      "category": "recurring",
+      "language": "English",
+      "languageCode": "en",
+      "locality": "Kandivali, Mumbai",
+      "text": "Weekend water cut continues for fourth consecutive week without notice."
+    },
+    {
+      "id": "g36_hi",
+      "groupId": "g36",
+      "category": "recurring",
+      "language": "Hindi",
+      "languageCode": "hi",
+      "locality": "Kandivali, Mumbai",
+      "text": "बिना सूचना के लगातार चौथे सप्ताह सप्ताहांत में पानी की कटौती जारी है।"
+    },
+    {
+      "id": "g36_mr",
+      "groupId": "g36",
+      "category": "recurring",
+      "language": "Marathi",
+      "languageCode": "mr",
+      "locality": "Kandivali, Mumbai",
+      "text": "सूचनेशिवाय सलग चौथ्या आठवड्यात शनिवार-रविवारी पाणी कपात सुरू आहे."
+    }
+  ]
 }

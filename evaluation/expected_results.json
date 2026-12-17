@@ -1,5 +1,545 @@
 {
-  "status": "pending_phase_3",
-  "note": "Expected department and cross-language matching ground truth for Phase 3 & Phase 8 evaluation.",
-  "expected": []
+  "totalExpected": 108,
+  "expected": [
+    {
+      "id": "g01_en",
+      "groupId": "g01",
+      "expectedDepartment": "Water Supply"
+    },
+    {
+      "id": "g01_hi",
+      "groupId": "g01",
+      "expectedDepartment": "Water Supply"
+    },
+    {
+      "id": "g01_mr",
+      "groupId": "g01",
+      "expectedDepartment": "Water Supply"
+    },
+    {
+      "id": "g02_en",
+      "groupId": "g02",
+      "expectedDepartment": "Water Supply"
+    },
+    {
+      "id": "g02_hi",
+      "groupId": "g02",
+      "expectedDepartment": "Water Supply"
+    },
+    {
+      "id": "g02_mr",
+      "groupId": "g02",
+      "expectedDepartment": "Water Supply"
+    },
+    {
+      "id": "g03_en",
+      "groupId": "g03",
+      "expectedDepartment": "Water Supply"
+    },
+    {
+      "id": "g03_hi",
+      "groupId": "g03",
+      "expectedDepartment": "Water Supply"
+    },
+    {
+      "id": "g03_mr",
+      "groupId": "g03",
+      "expectedDepartment": "Water Supply"
+    },
+    {
+      "id": "g04_en",
+      "groupId": "g04",
+      "expectedDepartment": "Water Supply"
+    },
+    {
+      "id": "g04_hi",
+      "groupId": "g04",
+      "expectedDepartment": "Water Supply"
+    },
+    {
+      "id": "g04_mr",
+      "groupId": "g04",
+      "expectedDepartment": "Water Supply"
+    },
+    {
+      "id": "g05_en",
+      "groupId": "g05",
+      "expectedDepartment": "Roads and Infrastructure"
+    },
+    {
+      "id": "g05_hi",
+      "groupId": "g05",
+      "expectedDepartment": "Roads and Infrastructure"
+    },
+    {
+      "id": "g05_mr",
+      "groupId": "g05",
+      "expectedDepartment": "Roads and Infrastructure"
+    },
+    {
+      "id": "g06_en",
+      "groupId": "g06",
+      "expectedDepartment": "Roads and Infrastructure"
+    },
+    {
+      "id": "g06_hi",
+      "groupId": "g06",
+      "expectedDepartment": "Roads and Infrastructure"
+    },
+    {
+      "id": "g06_mr",
+      "groupId": "g06",
+      "expectedDepartment": "Roads and Infrastructure"
+    },
+    {
+      "id": "g07_en",
+      "groupId": "g07",
+      "expectedDepartment": "Roads and Infrastructure"
+    },
+    {
+      "id": "g07_hi",
+      "groupId": "g07",
+      "expectedDepartment": "Roads and Infrastructure"
+    },
+    {
+      "id": "g07_mr",
+      "groupId": "g07",
+      "expectedDepartment": "Roads and Infrastructure"
+    },
+    {
+      "id": "g08_en",
+      "groupId": "g08",
+      "expectedDepartment": "Roads and Infrastructure"
+    },
+    {
+      "id": "g08_hi",
+      "groupId": "g08",
+      "expectedDepartment": "Roads and Infrastructure"
+    },
+    {
+      "id": "g08_mr",
+      "groupId": "g08",
+      "expectedDepartment": "Roads and Infrastructure"
+    },
+    {
+      "id": "g09_en",
+      "groupId": "g09",
+      "expectedDepartment": "Electricity and Streetlights"
+    },
+    {
+      "id": "g09_hi",
+      "groupId": "g09",
+      "expectedDepartment": "Electricity and Streetlights"
+    },
+    {
+      "id": "g09_mr",
+      "groupId": "g09",
+      "expectedDepartment": "Electricity and Streetlights"
+    },
+    {
+      "id": "g10_en",
+      "groupId": "g10",
+      "expectedDepartment": "Electricity and Streetlights"
+    },
+    {
+      "id": "g10_hi",
+      "groupId": "g10",
+      "expectedDepartment": "Electricity and Streetlights"
+    },
+    {
+      "id": "g10_mr",
+      "groupId": "g10",
+      "expectedDepartment": "Electricity and Streetlights"
+    },
+    {
+      "id": "g11_en",
+      "groupId": "g11",
+      "expectedDepartment": "Electricity and Streetlights"
+    },
+    {
+      "id": "g11_hi",
+      "groupId": "g11",
+      "expectedDepartment": "Electricity and Streetlights"
+    },
+    {
+      "id": "g11_mr",
+      "groupId": "g11",
+      "expectedDepartment": "Electricity and Streetlights"
+    },
+    {
+      "id": "g12_en",
+      "groupId": "g12",
+      "expectedDepartment": "Electricity and Streetlights"
+    },
+    {
+      "id": "g12_hi",
+      "groupId": "g12",
+      "expectedDepartment": "Electricity and Streetlights"
+    },
+    {
+      "id": "g12_mr",
+      "groupId": "g12",
+      "expectedDepartment": "Electricity and Streetlights"
+    },
+    {
+      "id": "g13_en",
+      "groupId": "g13",
+      "expectedDepartment": "Sanitation and Waste Management"
+    },
+    {
+      "id": "g13_hi",
+      "groupId": "g13",
+      "expectedDepartment": "Sanitation and Waste Management"
+    },
+    {
+      "id": "g13_mr",
+      "groupId": "g13",
+      "expectedDepartment": "Sanitation and Waste Management"
+    },
+    {
+      "id": "g14_en",
+      "groupId": "g14",
+      "expectedDepartment": "Sanitation and Waste Management"
+    },
+    {
+      "id": "g14_hi",
+      "groupId": "g14",
+      "expectedDepartment": "Sanitation and Waste Management"
+    },
+    {
+      "id": "g14_mr",
+      "groupId": "g14",
+      "expectedDepartment": "Sanitation and Waste Management"
+    },
+    {
+      "id": "g15_en",
+      "groupId": "g15",
+      "expectedDepartment": "Sanitation and Waste Management"
+    },
+    {
+      "id": "g15_hi",
+      "groupId": "g15",
+      "expectedDepartment": "Sanitation and Waste Management"
+    },
+    {
+      "id": "g15_mr",
+      "groupId": "g15",
+      "expectedDepartment": "Sanitation and Waste Management"
+    },
+    {
+      "id": "g16_en",
+      "groupId": "g16",
+      "expectedDepartment": "Sanitation and Waste Management"
+    },
+    {
+      "id": "g16_hi",
+      "groupId": "g16",
+      "expectedDepartment": "Sanitation and Waste Management"
+    },
+    {
+      "id": "g16_mr",
+      "groupId": "g16",
+      "expectedDepartment": "Sanitation and Waste Management"
+    },
+    {
+      "id": "g17_en",
+      "groupId": "g17",
+      "expectedDepartment": "Drainage and Sewage"
+    },
+    {
+      "id": "g17_hi",
+      "groupId": "g17",
+      "expectedDepartment": "Drainage and Sewage"
+    },
+    {
+      "id": "g17_mr",
+      "groupId": "g17",
+      "expectedDepartment": "Drainage and Sewage"
+    },
+    {
+      "id": "g18_en",
+      "groupId": "g18",
+      "expectedDepartment": "Drainage and Sewage"
+    },
+    {
+      "id": "g18_hi",
+      "groupId": "g18",
+      "expectedDepartment": "Drainage and Sewage"
+    },
+    {
+      "id": "g18_mr",
+      "groupId": "g18",
+      "expectedDepartment": "Drainage and Sewage"
+    },
+    {
+      "id": "g19_en",
+      "groupId": "g19",
+      "expectedDepartment": "Drainage and Sewage"
+    },
+    {
+      "id": "g19_hi",
+      "groupId": "g19",
+      "expectedDepartment": "Drainage and Sewage"
+    },
+    {
+      "id": "g19_mr",
+      "groupId": "g19",
+      "expectedDepartment": "Drainage and Sewage"
+    },
+    {
+      "id": "g20_en",
+      "groupId": "g20",
+      "expectedDepartment": "Drainage and Sewage"
+    },
+    {
+      "id": "g20_hi",
+      "groupId": "g20",
+      "expectedDepartment": "Drainage and Sewage"
+    },
+    {
+      "id": "g20_mr",
+      "groupId": "g20",
+      "expectedDepartment": "Drainage and Sewage"
+    },
+    {
+      "id": "g21_en",
+      "groupId": "g21",
+      "expectedDepartment": "Public Transport"
+    },
+    {
+      "id": "g21_hi",
+      "groupId": "g21",
+      "expectedDepartment": "Public Transport"
+    },
+    {
+      "id": "g21_mr",
+      "groupId": "g21",
+      "expectedDepartment": "Public Transport"
+    },
+    {
+      "id": "g22_en",
+      "groupId": "g22",
+      "expectedDepartment": "Public Transport"
+    },
+    {
+      "id": "g22_hi",
+      "groupId": "g22",
+      "expectedDepartment": "Public Transport"
+    },
+    {
+      "id": "g22_mr",
+      "groupId": "g22",
+      "expectedDepartment": "Public Transport"
+    },
+    {
+      "id": "g23_en",
+      "groupId": "g23",
+      "expectedDepartment": "Public Transport"
+    },
+    {
+      "id": "g23_hi",
+      "groupId": "g23",
+      "expectedDepartment": "Public Transport"
+    },
+    {
+      "id": "g23_mr",
+      "groupId": "g23",
+      "expectedDepartment": "Public Transport"
+    },
+    {
+      "id": "g24_en",
+      "groupId": "g24",
+      "expectedDepartment": "Parks and Public Spaces"
+    },
+    {
+      "id": "g24_hi",
+      "groupId": "g24",
+      "expectedDepartment": "Parks and Public Spaces"
+    },
+    {
+      "id": "g24_mr",
+      "groupId": "g24",
+      "expectedDepartment": "Parks and Public Spaces"
+    },
+    {
+      "id": "g25_en",
+      "groupId": "g25",
+      "expectedDepartment": "Parks and Public Spaces"
+    },
+    {
+      "id": "g25_hi",
+      "groupId": "g25",
+      "expectedDepartment": "Parks and Public Spaces"
+    },
+    {
+      "id": "g25_mr",
+      "groupId": "g25",
+      "expectedDepartment": "Parks and Public Spaces"
+    },
+    {
+      "id": "g26_en",
+      "groupId": "g26",
+      "expectedDepartment": "Parks and Public Spaces"
+    },
+    {
+      "id": "g26_hi",
+      "groupId": "g26",
+      "expectedDepartment": "Parks and Public Spaces"
+    },
+    {
+      "id": "g26_mr",
+      "groupId": "g26",
+      "expectedDepartment": "Parks and Public Spaces"
+    },
+    {
+      "id": "g27_en",
+      "groupId": "g27",
+      "expectedDepartment": "Public Health and Hygiene"
+    },
+    {
+      "id": "g27_hi",
+      "groupId": "g27",
+      "expectedDepartment": "Public Health and Hygiene"
+    },
+    {
+      "id": "g27_mr",
+      "groupId": "g27",
+      "expectedDepartment": "Public Health and Hygiene"
+    },
+    {
+      "id": "g28_en",
+      "groupId": "g28",
+      "expectedDepartment": "Public Health and Hygiene"
+    },
+    {
+      "id": "g28_hi",
+      "groupId": "g28",
+      "expectedDepartment": "Public Health and Hygiene"
+    },
+    {
+      "id": "g28_mr",
+      "groupId": "g28",
+      "expectedDepartment": "Public Health and Hygiene"
+    },
+    {
+      "id": "g29_en",
+      "groupId": "g29",
+      "expectedDepartment": "Public Health and Hygiene"
+    },
+    {
+      "id": "g29_hi",
+      "groupId": "g29",
+      "expectedDepartment": "Public Health and Hygiene"
+    },
+    {
+      "id": "g29_mr",
+      "groupId": "g29",
+      "expectedDepartment": "Public Health and Hygiene"
+    },
+    {
+      "id": "g30_en",
+      "groupId": "g30",
+      "expectedDepartment": "Water Supply"
+    },
+    {
+      "id": "g30_hi",
+      "groupId": "g30",
+      "expectedDepartment": "Water Supply"
+    },
+    {
+      "id": "g30_mr",
+      "groupId": "g30",
+      "expectedDepartment": "Water Supply"
+    },
+    {
+      "id": "g31_en",
+      "groupId": "g31",
+      "expectedDepartment": "Roads and Infrastructure"
+    },
+    {
+      "id": "g31_hi",
+      "groupId": "g31",
+      "expectedDepartment": "Roads and Infrastructure"
+    },
+    {
+      "id": "g31_mr",
+      "groupId": "g31",
+      "expectedDepartment": "Roads and Infrastructure"
+    },
+    {
+      "id": "g32_en",
+      "groupId": "g32",
+      "expectedDepartment": "Electricity and Streetlights"
+    },
+    {
+      "id": "g32_hi",
+      "groupId": "g32",
+      "expectedDepartment": "Electricity and Streetlights"
+    },
+    {
+      "id": "g32_mr",
+      "groupId": "g32",
+      "expectedDepartment": "Electricity and Streetlights"
+    },
+    {
+      "id": "g33_en",
+      "groupId": "g33",
+      "expectedDepartment": "Sanitation and Waste Management"
+    },
+    {
+      "id": "g33_hi",
+      "groupId": "g33",
+      "expectedDepartment": "Sanitation and Waste Management"
+    },
+    {
+      "id": "g33_mr",
+      "groupId": "g33",
+      "expectedDepartment": "Sanitation and Waste Management"
+    },
+    {
+      "id": "g34_en",
+      "groupId": "g34",
+      "expectedDepartment": "Other Civic Services"
+    },
+    {
+      "id": "g34_hi",
+      "groupId": "g34",
+      "expectedDepartment": "Other Civic Services"
+    },
+    {
+      "id": "g34_mr",
+      "groupId": "g34",
+      "expectedDepartment": "Other Civic Services"
+    },
+    {
+      "id": "g35_en",
+      "groupId": "g35",
+      "expectedDepartment": "Other Civic Services"
+    },
+    {
+      "id": "g35_hi",
+      "groupId": "g35",
+      "expectedDepartment": "Other Civic Services"
+    },
+    {
+      "id": "g35_mr",
+      "groupId": "g35",
+      "expectedDepartment": "Other Civic Services"
+    },
+    {
+      "id": "g36_en",
+      "groupId": "g36",
+      "expectedDepartment": "Water Supply"
+    },
+    {
+      "id": "g36_hi",
+      "groupId": "g36",
+      "expectedDepartment": "Water Supply"
+    },
+    {
+      "id": "g36_mr",
+      "groupId": "g36",
+      "expectedDepartment": "Water Supply"
+    }
+  ]
 }

@@ -1,5 +1,7 @@
 {
-  "status": "not_yet_executed",
-  "note": "Keyword search baseline results will be recorded here during Phase 3 & Phase 8 benchmarking.",
-  "baseline": []
+  "status": "measured",
+  "totalQueries": 108,
+  "departmentClassificationAccuracy": 0.3333,
+  "correctCount": 36,
+  "note": "Conventional token-overlap keyword baseline against English department descriptions; fails on Devanagari scripts without translation."
 }

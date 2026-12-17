@@ -47,6 +47,7 @@ interface CandidateIncident {
   status: string;
   community_confirmations: number;
   created_at: string;
+  matchReasons?: string[];
 }
 
 interface UploadedAttachment {
@@ -231,19 +232,7 @@ export default function ReportIssuePage() {
   const runIntelligentMatching = async () => {
     setAnalyzing(true);
     setAnalysisUnavailableMsg(null);
-
-    // Fetch locality-matching public incidents for duplicate discovery
-    const supabase = createSupabaseBrowserClient();
-    if (supabase && locality.trim()) {
-      const { data: incData } = await supabase
-        .from("incidents")
-        .select("id, title, locality, status, community_confirmations, created_at")
-        .ilike("locality", `%${locality.trim()}%`)
-        .neq("status", "resolved")
-        .order("created_at", { ascending: false })
-        .limit(4);
-      setCandidateIncidents((incData as CandidateIncident[]) ?? []);
-    }
+    setCandidateIncidents([]);
 
     try {
       const res = await fetch("/api/intelligence/analyze", {
@@ -252,6 +241,8 @@ export default function ReportIssuePage() {
         body: JSON.stringify({
           description: description.trim(),
           locality: locality.trim() || undefined,
+          lat,
+          lng,
           dimension: 2048,
         }),
       });
@@ -262,7 +253,7 @@ export default function ReportIssuePage() {
         setRequiresHumanReview(true);
         setAnalysisUnavailableMsg(
           data.error ||
-            "Param 2 Embedding 1B endpoint is awaiting verified configuration. Please select a department manually or submit for human review."
+            "Param 2 Embedding 1B endpoint is unavailable. Please select a department manually or submit for human review."
         );
       } else {
         setSemanticStatus("completed");
@@ -271,6 +262,7 @@ export default function ReportIssuePage() {
         setSecondaryDeptName(rec.secondaryDepartment);
         setRequiresHumanReview(Boolean(rec.requiresHumanReview));
         setAnalysisRationale(rec.rationale);
+        setCandidateIncidents((data.candidateIncidents as CandidateIncident[]) ?? []);
 
         const matchedDept = departments.find((d) => d.name === rec.primaryDepartment);
         if (matchedDept) {
@@ -835,6 +827,11 @@ export default function ReportIssuePage() {
                                     <MapPin className="h-3 w-3 text-[#0D9488]" />
                                     {inc.locality} • {inc.community_confirmations} independent confirmation(s)
                                   </p>
+                                  {inc.matchReasons && inc.matchReasons.length > 0 && (
+                                    <p className="mt-1 text-[11px] text-[#2563EB] dark:text-blue-300">
+                                      Signals: {inc.matchReasons.join(" • ")}
+                                    </p>
+                                  )}
                                 </div>
                                 <Badge variant="saffron">{inc.status}</Badge>
                               </div>

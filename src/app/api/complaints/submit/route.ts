@@ -1,6 +1,10 @@
 import { NextResponse } from "next/server";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { complaintSubmissionSchema } from "@/lib/validations/complaint";
+import { getParam2ServiceStatus } from "@/lib/ai/param2/configuration";
+import { embedCivicText } from "@/lib/ai/param2/embeddings";
+import { getCachedDepartmentVectors } from "@/lib/intelligence/department-cache";
+import { rankDepartmentsByEmbedding } from "@/lib/intelligence/department-routing";
 
 export async function POST(request: Request) {
   try {
@@ -45,6 +49,55 @@ export async function POST(request: Request) {
       }
     }
 
+    // Server-side validation of semantic status & Param 2 embedding persistence
+    let serverSemanticStatus: "pending" | "completed" | "unavailable" | "failed" =
+      "unavailable";
+    let serverRequiresReview = input.isEmergency || input.requiresReview;
+    let serverRecommendedDeptId = input.recommendedDepartmentId;
+    let serverSecondaryDeptId = input.secondaryDepartmentId;
+    let computedVector: number[] | null = null;
+    let computedModel: string | null = null;
+
+    const param2Status = getParam2ServiceStatus();
+    if (param2Status.configured) {
+      try {
+        const [embedRes, deptVectors] = await Promise.all([
+          embedCivicText(input.description, 2048),
+          getCachedDepartmentVectors(param2Status.model, 2048),
+        ]);
+        computedVector = embedRes.vectors[0]?.embedding ?? null;
+        computedModel = embedRes.model;
+
+        if (computedVector) {
+          serverSemanticStatus = "completed";
+          const rec = rankDepartmentsByEmbedding(computedVector, deptVectors);
+          serverRequiresReview = input.isEmergency || rec.requiresHumanReview;
+
+          // If citizen did not explicitly override department, use server-verified recommendation
+          if (!serverRecommendedDeptId) {
+            const { data: deptRows } = await supabase
+              .from("departments")
+              .select("id, name");
+            const deptMap = new Map(
+              (deptRows ?? []).map((d: { id: string; name: string }) => [
+                d.name,
+                d.id,
+              ])
+            );
+            serverRecommendedDeptId =
+              deptMap.get(rec.primaryDepartment) ?? null;
+            if (rec.secondaryDepartment) {
+              serverSecondaryDeptId =
+                deptMap.get(rec.secondaryDepartment) ?? null;
+            }
+          }
+        }
+      } catch {
+        serverSemanticStatus = "failed";
+        serverRequiresReview = true;
+      }
+    }
+
     const { data: rpcData, error: rpcError } = await supabase.rpc(
       "submit_citizen_complaint",
       {
@@ -60,10 +113,10 @@ export async function POST(request: Request) {
         p_is_emergency: input.isEmergency,
         p_private_lat: input.privateLat,
         p_private_lng: input.privateLng,
-        p_recommended_department_id: input.recommendedDepartmentId,
-        p_secondary_department_id: input.secondaryDepartmentId,
-        p_requires_review: input.requiresReview,
-        p_semantic_status: input.semanticStatus,
+        p_recommended_department_id: serverRecommendedDeptId,
+        p_secondary_department_id: serverSecondaryDeptId,
+        p_requires_review: serverRequiresReview,
+        p_semantic_status: serverSemanticStatus,
         p_join_incident_id: input.joinIncidentId,
       }
     );
@@ -73,7 +126,7 @@ export async function POST(request: Request) {
         {
           error:
             rpcError?.message ||
-            "Failed to persist complaint. Ensure migration 0002_citizen_portal.sql is applied.",
+            "Failed to persist complaint. Ensure migration 0003_semantic_and_authority.sql is applied.",
         },
         { status: 500 }
       );
@@ -85,6 +138,16 @@ export async function POST(request: Request) {
       incident_id: string;
     };
 
+    // Persist complaint embedding vector securely in Supabase pgvector
+    if (computedVector && computedModel) {
+      await supabase.rpc("save_complaint_embedding", {
+        p_complaint_id: created.complaint_id,
+        p_model_name: computedModel,
+        p_dimension: 2048,
+        p_embedding: `[${computedVector.join(",")}]`,
+      });
+    }
+
     if (input.attachments.length > 0) {
       const attachmentRows = input.attachments.map((att) => ({
         complaint_id: created.complaint_id,
@@ -95,22 +158,7 @@ export async function POST(request: Request) {
         size_bytes: att.sizeBytes,
       }));
 
-      const { error: attError } = await supabase
-        .from("complaint_attachments")
-        .insert(attachmentRows);
-
-      if (attError) {
-        return NextResponse.json(
-          {
-            complaintId: created.complaint_id,
-            trackingId: created.tracking_id,
-            incidentId: created.incident_id,
-            attachmentWarning:
-              "Complaint saved, but attachment metadata could not be linked.",
-          },
-          { status: 201 }
-        );
-      }
+      await supabase.from("complaint_attachments").insert(attachmentRows);
     }
 
     return NextResponse.json(
@@ -118,6 +166,7 @@ export async function POST(request: Request) {
         complaintId: created.complaint_id,
         trackingId: created.tracking_id,
         incidentId: created.incident_id,
+        semanticStatus: serverSemanticStatus,
       },
       { status: 201 }
     );
