@@ -9,11 +9,14 @@ import { Param2RequestError } from "@/lib/ai/param2/client";
 import { rankDepartmentsByEmbedding } from "@/lib/intelligence/department-routing";
 import { getCachedDepartmentVectors } from "@/lib/intelligence/department-cache";
 import { shouldSuggestDuplicate } from "@/lib/intelligence/duplicate-detection";
-import { getConnectedInfrastructureLinks } from "@/lib/intelligence/connected-problems";
+import { relatedDepartments, sameLocality, applyCategory } from "@/lib/intelligence/civic-matching";
+import { categorySchema, languageSchema } from "@/lib/validations/complaint";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { checkRateLimit } from "@/lib/security/rate-limit";
 
 const analyzeSchema = z.object({
+  optionalCategory: categorySchema,
+  languageCode: languageSchema,
   description: z
     .string()
     .trim()
@@ -109,12 +112,13 @@ export async function POST(request: Request) {
       );
     }
 
-    const recommendation = rankDepartmentsByEmbedding(
+    const recommendation = applyCategory(rankDepartmentsByEmbedding(
       complaintVector,
       departmentVectors
-    );
+    ), parsed.data.optionalCategory);
 
-    const connectedDepartments = getConnectedInfrastructureLinks(
+    const relatedIssues: {id: string; title: string; department: string}[] = [];
+    const connectedDepartments = relatedDepartments(
       recommendation.primaryDepartment
     );
 
@@ -144,7 +148,7 @@ export async function POST(request: Request) {
         supabase.rpc("match_candidate_incidents", {
           p_query_embedding: vectorLiteral,
           p_min_similarity: 0.72,
-          p_max_results: 6,
+          p_max_results: 10,
         }),
         supabase.rpc("match_similar_resolutions", {
           p_query_embedding: vectorLiteral,
@@ -157,11 +161,9 @@ export async function POST(request: Request) {
         candidateWarning =
           "Candidate incident matching encountered a database error; manual review recommended.";
       } else if (Array.isArray(matchRes.data)) {
-        const { data: deptRow } = await supabase
-          .from("departments")
-          .select("id")
-          .eq("name", recommendation.primaryDepartment)
-          .maybeSingle();
+        const { data: departments, error } = await supabase.from("departments").select("id, name");
+        if (error || !departments?.length) candidateWarning = "Unable to check departments.";
+        const names = new Map<string, string>((departments ?? []).map(d => [d.id, d.name]));
 
         for (const row of matchRes.data as Array<{
           incident_id: string;
@@ -175,14 +177,9 @@ export async function POST(request: Request) {
           created_at: string;
           semantic_similarity: number;
         }>) {
-          const localityMatch = parsed.data.locality
-            ? row.locality
-                .toLowerCase()
-                .includes(parsed.data.locality.toLowerCase()) ||
-              parsed.data.locality
-                .toLowerCase()
-                .includes(row.locality.toLowerCase())
-            : false;
+          const localityMatch = sameLocality(row.locality, parsed.data.locality ?? "");
+          const department = names.get(row.primary_department_id ?? "");
+          const sameCategory = department === recommendation.primaryDepartment;
 
           const distanceMeters =
             parsed.data.lat != null &&
@@ -207,14 +204,17 @@ export async function POST(request: Request) {
             distanceMeters,
             localityMatch,
             timeDifferenceHours: hoursDiff,
-            sameCategory:
-              Boolean(deptRow?.id) &&
-              row.primary_department_id === deptRow?.id,
+            sameCategory,
             incidentStatus:
               row.status === "under_review" ? "under_review" : "open",
           });
 
-          if (assessment.suggest) {
+          if (!sameCategory && department &&
+              connectedDepartments.some(link => link.relatedDepartment === department) &&
+              (distanceMeters === null ? localityMatch : distanceMeters <= 1000) && hoursDiff <= 168) {
+            relatedIssues.push({id: row.incident_id, title: row.title, department});
+          }
+          if (assessment.suggest && sameCategory) {
             candidateIncidents.push({
               id: row.incident_id,
               title: row.title,
@@ -254,6 +254,7 @@ export async function POST(request: Request) {
       locality: parsed.data.locality ?? null,
       recommendation,
       connectedDepartments,
+      relatedIssues,
       candidateIncidents,
       potentialRecurrences,
       candidateWarning,

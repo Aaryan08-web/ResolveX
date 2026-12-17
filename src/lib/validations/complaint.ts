@@ -1,3 +1,5 @@
+import { CIVIC_DEPARTMENTS } from "@/lib/intelligence/department-routing";
+import { MUMBAI_MULTILINGUAL_REPORTS } from "@/data/demo/mumbai-multilingual-reports";
 import { z } from "zod";
 
 export const ALLOWED_EVIDENCE_MIME_TYPES = [
@@ -9,6 +11,11 @@ export const ALLOWED_EVIDENCE_MIME_TYPES = [
 export const MAX_EVIDENCE_FILE_BYTES = 5 * 1024 * 1024; // 5 MB
 export const MAX_EVIDENCE_FILES = 3;
 
+export const categorySchema = z.union([z.literal(""), z.enum(CIVIC_DEPARTMENTS)]).default("");
+export const languageSchema = z.string().refine(code =>
+  MUMBAI_MULTILINGUAL_REPORTS.some(language => language.code === code)
+).default("en");
+
 export const complaintSubmissionSchema = z.object({
   title: z.string().trim().max(120).optional().default(""),
   description: z
@@ -16,7 +23,7 @@ export const complaintSubmissionSchema = z.object({
     .trim()
     .min(10, "Please describe the issue in at least 10 characters.")
     .max(4000, "Description must not exceed 4,000 characters."),
-  languageCode: z.string().trim().min(2).max(10).default("en"),
+  languageCode: languageSchema,
   locality: z
     .string()
     .trim()
@@ -26,7 +33,7 @@ export const complaintSubmissionSchema = z.object({
   state: z.string().trim().max(100).optional().default(""),
   ward: z.string().trim().max(80).optional().default(""),
   landmark: z.string().trim().max(150).optional().default(""),
-  optionalCategory: z.string().trim().max(100).optional().default(""),
+  optionalCategory: categorySchema,
   isEmergency: z.boolean().default(false),
   privateLat: z.number().min(-90).max(90).nullable().optional().default(null),
   privateLng: z.number().min(-180).max(180).nullable().optional().default(null),

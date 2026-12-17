@@ -22,6 +22,12 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
+import {
+  isAdminRole,
+  resolveUserDepartmentId,
+  resolveUserRole,
+  type AppRole,
+} from "@/lib/permissions/roles";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 import {
   formatShortDate,
@@ -46,12 +52,23 @@ interface DepartmentRow {
   name: string;
 }
 
+interface OfficerPerfRow {
+  department_id: string;
+  department_name: string;
+  total_incidents: number;
+  resolved_incidents: number;
+  avg_resolution_hours: number | null;
+}
+
 export default function AuthorityDashboardPage() {
   const [loading, setLoading] = useState(true);
   const [incidents, setIncidents] = useState<IncidentRow[]>([]);
   const [totalComplaints, setTotalComplaints] = useState(0);
   const [reviewCount, setReviewCount] = useState(0);
   const [departments, setDepartments] = useState<Record<string, string>>({});
+  const [appRole, setAppRole] = useState<AppRole>("authority");
+  const [officerDeptId, setOfficerDeptId] = useState<string | null>(null);
+  const [perfRows, setPerfRows] = useState<OfficerPerfRow[]>([]);
 
   useEffect(() => {
     const load = async () => {
@@ -60,6 +77,12 @@ export default function AuthorityDashboardPage() {
         setLoading(false);
         return;
       }
+
+      const { data: userData } = await supabase.auth.getUser();
+      const detectedRole = resolveUserRole(userData.user);
+      const detectedDeptId = resolveUserDepartmentId(userData.user);
+      setAppRole(detectedRole);
+      setOfficerDeptId(detectedDeptId);
 
       const [incRes, compCountRes, revCountRes, deptRes] = await Promise.all([
         supabase
@@ -84,6 +107,16 @@ export default function AuthorityDashboardPage() {
       const dMap: Record<string, string> = {};
       for (const d of (deptRes.data as DepartmentRow[]) ?? []) dMap[d.id] = d.name;
       setDepartments(dMap);
+
+      if (isAdminRole(detectedRole)) {
+        const { data: perfData } = await supabase.rpc(
+          "get_officer_performance_summary"
+        );
+        if (Array.isArray(perfData)) {
+          setPerfRows(perfData as OfficerPerfRow[]);
+        }
+      }
+
       setLoading(false);
     };
     load();
@@ -115,6 +148,30 @@ export default function AuthorityDashboardPage() {
   return (
     <DashboardShell role="authority" title="Authority Overview" breadcrumb="Overview">
       <div className="space-y-6">
+        <div className="rounded-xl border border-[#E2E8F0] dark:border-[#1E324D] bg-white dark:bg-[#0B1626] p-4 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <p className="text-sm font-bold text-[#0B1F3A] dark:text-white">
+              {isAdminRole(appRole)
+                ? "Government Administrator — City-Wide Oversight"
+                : `Department Officer${
+                    officerDeptId && departments[officerDeptId]
+                      ? ` — ${departments[officerDeptId]}`
+                      : ""
+                  }`}
+            </p>
+            <p className="text-xs text-[#64748B] dark:text-slate-400">
+              {isAdminRole(appRole)
+                ? "Full access to all departments, incident escalations, cross-department coordination, and officer performance."
+                : "Scoped to your assigned department complaints and authorized cross-department assistance requests."}
+            </p>
+          </div>
+          <Link href="/authority/coordination">
+            <Button variant="outline" size="sm">
+              Cross-Department Coordination
+            </Button>
+          </Link>
+        </div>
+
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
           {[
             { label: "Total Complaints", value: totalComplaints, icon: Inbox, accent: "text-[#2563EB] bg-blue-50 dark:bg-blue-950/50" },
@@ -214,6 +271,47 @@ export default function AuthorityDashboardPage() {
             </CardContent>
           </Card>
         </div>
+
+        {isAdminRole(appRole) && perfRows.length > 0 && (
+          <Card>
+            <CardHeader className="pb-3">
+              <CardTitle className="text-base">
+                Department &amp; Officer Performance Summary
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="overflow-x-auto">
+              <table className="w-full text-left text-xs">
+                <thead>
+                  <tr className="border-b border-[#E2E8F0] dark:border-[#1E324D] text-[#64748B]">
+                    <th className="py-2 pr-4 font-semibold">Department</th>
+                    <th className="py-2 pr-4 font-semibold">Total Incidents</th>
+                    <th className="py-2 pr-4 font-semibold">Resolved</th>
+                    <th className="py-2 font-semibold">Avg Resolution (hrs)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {perfRows.map((row) => (
+                    <tr
+                      key={row.department_id}
+                      className="border-b border-[#E2E8F0]/60 dark:border-[#1E324D]/60"
+                    >
+                      <td className="py-2.5 pr-4 font-medium text-[#0B1F3A] dark:text-white">
+                        {row.department_name}
+                      </td>
+                      <td className="py-2.5 pr-4">{row.total_incidents}</td>
+                      <td className="py-2.5 pr-4">{row.resolved_incidents}</td>
+                      <td className="py-2.5">
+                        {row.avg_resolution_hours !== null
+                          ? row.avg_resolution_hours
+                          : "—"}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </CardContent>
+          </Card>
+        )}
       </div>
     </DashboardShell>
   );

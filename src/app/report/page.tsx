@@ -35,6 +35,7 @@ import {
   MAX_EVIDENCE_FILES,
   MAX_EVIDENCE_FILE_BYTES,
 } from "@/lib/validations/complaint";
+import { SearchableCategoryDropdown } from "@/components/forms/SearchableCategoryDropdown";
 import { cn } from "@/lib/utilities/cn";
 
 interface DepartmentRecord {
@@ -105,6 +106,7 @@ export default function ReportIssuePage() {
   const [uploadError, setUploadError] = useState<string | null>(null);
 
   // Step 3 state
+  const [relatedIssues, setRelatedIssues] = useState<{id:string;title:string;department:string}[]>([]);
   const [analyzing, setAnalyzing] = useState(false);
   const [analysisUnavailableMsg, setAnalysisUnavailableMsg] = useState<string | null>(null);
   const [recommendedDeptName, setRecommendedDeptName] = useState<string | null>(null);
@@ -256,9 +258,14 @@ export default function ReportIssuePage() {
 
   const runIntelligentMatching = async () => {
     setAnalyzing(true);
+    setJoinIncidentId(null);
+    setSecondaryDeptName(null);
+    setSelectedDeptId(departments.find(d => d.name === optionalCategory)?.id ?? "");
+    setCandidateWarning("Matching pending");
+    setRelatedIssues([]);
     setAnalysisUnavailableMsg(null);
     setCandidateIncidents([]);
-    setCandidateWarning(null);
+
     setPotentialRecurrences([]);
     setConnectedDepartments([]);
     setRelatedToRecurring(false);
@@ -269,6 +276,8 @@ export default function ReportIssuePage() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           description: description.trim(),
+          optionalCategory,
+          languageCode,
           locality: locality.trim() || undefined,
           lat,
           lng,
@@ -285,6 +294,7 @@ export default function ReportIssuePage() {
         );
       } else {
         setSemanticStatus("completed");
+        setRelatedIssues(data.relatedIssues ?? []);
         const rec = data.recommendation;
         setRecommendedDeptName(rec.primaryDepartment);
         setSecondaryDeptName(rec.secondaryDepartment);
@@ -561,12 +571,11 @@ export default function ReportIssuePage() {
                   </select>
                 </div>
                 <div className="space-y-1.5">
-                  <Label htmlFor="rep-cat">Optional Category</Label>
-                  <Input
+                  <Label htmlFor="rep-cat">{languageCode === "hi" ? "श्रेणी (वैकल्पिक)" : languageCode === "mr" ? "श्रेणी (पर्यायी)" : "Category (optional)"}</Label>
+                  <SearchableCategoryDropdown
                     id="rep-cat"
                     value={optionalCategory}
-                    onChange={(e) => setOptionalCategory(e.target.value)}
-                    placeholder="e.g., Water, Road, Streetlight"
+                    onChange={setOptionalCategory}
                   />
                 </div>
               </div>
@@ -880,7 +889,16 @@ export default function ReportIssuePage() {
                     <select
                       id="rep-dept"
                       value={selectedDeptId}
-                      onChange={(e) => setSelectedDeptId(e.target.value)}
+                      onChange={(e) => {
+                        setSelectedDeptId(e.target.value);
+                        setJoinIncidentId(null);
+                        setRequiresHumanReview(true);
+                        setRelatedIssues([]);
+                        setConnectedDepartments([]);
+                        setCandidateIncidents([]);
+                        setCandidateWarning("Department changed");
+                        setSecondaryDeptName(null);
+                      }}
                       className="flex h-11 w-full rounded-lg border border-[#E2E8F0] dark:border-[#1E324D] bg-white dark:bg-[#0B1626] px-3 text-sm text-[#0F172A] dark:text-white"
                     >
                       <option value="">Submit for Human Department Review</option>
@@ -961,11 +979,18 @@ export default function ReportIssuePage() {
                     </div>
                   )}
 
+                  {relatedIssues.length > 0 && (
+                    <section className="space-y-2 rounded-xl border border-teal-500 p-4 text-sm">
+                      <h3 className="font-semibold">Nearby issues in connected departments</h3>
+                      <p>These reports may be related. They stay separate for investigation.</p>
+                      {relatedIssues.map(issue => <p key={issue.id} dir="auto">{issue.department} · {issue.title}</p>)}
+                    </section>
+                  )}
                   {/* Duplicate / Shared Incident Discovery */}
                   <div className="space-y-3 border-t border-[#E2E8F0] dark:border-[#1E324D] pt-5">
                     <div className="flex items-center justify-between">
                       <p className="text-sm font-semibold text-[#0B1F3A] dark:text-white">
-                        Potentially Related Incidents in {locality}
+                        {languageCode === "hi" ? "संभावित समान शिकायतें" : languageCode === "mr" ? "संभाव्य समान तक्रारी" : "Possible duplicates across languages"} · {locality}
                       </p>
                       {!candidateWarning && (
                         <Badge variant="default">
@@ -976,7 +1001,7 @@ export default function ReportIssuePage() {
 
                     {candidateWarning ? (
                       <div className="rounded-xl border border-amber-200 dark:border-amber-800/60 bg-amber-50/70 dark:bg-amber-950/20 p-3.5 text-xs text-amber-900 dark:text-amber-200">
-                        Related incident search is temporarily unavailable. Your report will still be submitted and reviewed by the civic team.
+                        {candidateWarning === "Department changed" ? "Department changed. Go back and analyze with the new category to refresh matches." : "Related incident search is temporarily unavailable. You can still submit your report for review."}
                       </div>
                     ) : candidateIncidents.length === 0 ? (
                       <p className="text-xs text-[#64748B]">
@@ -999,7 +1024,7 @@ export default function ReportIssuePage() {
                               <div className="flex flex-wrap items-start justify-between gap-2">
                                 <div>
                                   <p className="text-sm font-bold text-[#0B1F3A] dark:text-white">
-                                    {inc.title}
+                                    <bdi>{inc.title}</bdi>
                                   </p>
                                   <p className="text-xs text-[#475569] dark:text-slate-300 flex items-center gap-1 mt-0.5">
                                     <MapPin className="h-3 w-3 text-[#0D9488]" />

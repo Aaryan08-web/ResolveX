@@ -4,6 +4,7 @@ import { complaintSubmissionSchema } from "@/lib/validations/complaint";
 import { getParam2ServiceStatus } from "@/lib/ai/param2/configuration";
 import { embedCivicText } from "@/lib/ai/param2/embeddings";
 import { getCachedDepartmentVectors } from "@/lib/intelligence/department-cache";
+import { applyCategory } from "@/lib/intelligence/civic-matching";
 import { rankDepartmentsByEmbedding } from "@/lib/intelligence/department-routing";
 
 export async function POST(request: Request) {
@@ -70,8 +71,8 @@ export async function POST(request: Request) {
 
         if (computedVector) {
           serverSemanticStatus = "completed";
-          const rec = rankDepartmentsByEmbedding(computedVector, deptVectors);
-          serverRequiresReview = input.isEmergency || rec.requiresHumanReview;
+          const rec = applyCategory(rankDepartmentsByEmbedding(computedVector, deptVectors), input.optionalCategory);
+          serverRequiresReview ||= rec.requiresHumanReview;
 
           // If citizen did not explicitly override department, use server-verified recommendation
           if (!serverRecommendedDeptId) {

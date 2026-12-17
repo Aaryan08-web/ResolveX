@@ -12,6 +12,7 @@ import {
   ChevronLeft,
   ChevronRight,
   ClipboardList,
+  GitMerge,
   Globe,
   History,
   Inbox,
@@ -42,6 +43,11 @@ import {
 } from "@/components/shared/LanguageProvider";
 import { cn } from "@/lib/utilities/cn";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
+import {
+  isAdminRole,
+  resolveUserRole,
+  type AppRole,
+} from "@/lib/permissions/roles";
 
 interface NavItem {
   label: string;
@@ -100,6 +106,7 @@ const AUTHORITY_NAV_GROUPS: NavGroup[] = [
       { label: "Geographic Map", href: "/authority/map", icon: MapPin },
       { label: "Resolution Memory", href: "/authority/resolutions", icon: History },
       { label: "Emerging Alerts", href: "/authority/alerts", icon: Bell },
+      { label: "Cross-Department Coordination", href: "/authority/coordination", icon: GitMerge },
       { label: "Analytics & Reports", href: "/authority/analytics", icon: BarChart3 },
     ],
   },
@@ -137,6 +144,9 @@ export function DashboardShell({
   const [avatarUrl, setAvatarUrl] = useState<string | null>(null);
   const [locality, setLocality] = useState<string | null>(null);
   const [unreadCount, setUnreadCount] = useState<number>(0);
+  const [resolvedAppRole, setResolvedAppRole] = useState<AppRole>(
+    role === "authority" ? "authority" : "citizen"
+  );
 
   const navGroups = role === "authority" ? AUTHORITY_NAV_GROUPS : CITIZEN_NAV_GROUPS;
   const formattedDate = useMemo(
@@ -159,6 +169,7 @@ export function DashboardShell({
       const user = data.user;
       if (!user) return;
 
+      setResolvedAppRole(resolveUserRole(user));
       setUserEmail(user.email ?? null);
       const avatar =
         user.user_metadata?.avatar_url || user.user_metadata?.picture || null;
@@ -275,7 +286,13 @@ export function DashboardShell({
               className="w-full justify-center py-1"
             >
               <Shield className="h-3 w-3" />
-              <span>{role === "authority" ? "Authority Portal" : "Citizen Portal"}</span>
+              <span>
+                {role === "authority"
+                  ? isAdminRole(resolvedAppRole)
+                    ? "Government Admin"
+                    : "Department Officer"
+                  : "Citizen Portal"}
+              </span>
             </Badge>
           )}
         </div>
@@ -421,6 +438,7 @@ export function DashboardShell({
                       </p>
                     </div>
                   )}
+                  {role === "citizen" && <>
                   <Link
                     href="/profile"
                     onClick={() => setProfileMenuOpen(false)}
@@ -437,6 +455,10 @@ export function DashboardShell({
                     <Settings className="h-3.5 w-3.5" />
                     <span>Settings</span>
                   </Link>
+                  <Link href="/authority/login" className="block rounded-lg px-3 py-2 text-xs font-semibold text-blue-600 dark:text-blue-300">
+                    Government admin sign in
+                  </Link>
+                  </>}
                   <button
                     type="button"
                     onClick={handleSignOut}

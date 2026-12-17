@@ -200,10 +200,10 @@ export function AuthFormShell({ mode }: { mode: AuthMode }) {
   };
 
   const titleMap: Record<AuthMode, string> = {
-    login: "Sign in to ResolveX",
+    login: "Citizen sign in",
     signup: "Create your citizen account",
     "forgot-password": "Reset your password",
-    "authority-login": "Authority Portal Sign In",
+    "authority-login": "Government admin sign in",
   };
 
   const subtitleMap: Record<AuthMode, string> = {
@@ -231,6 +231,15 @@ export function AuthFormShell({ mode }: { mode: AuthMode }) {
         </p>
       </div>
 
+      {isLogin && (
+        <nav aria-label="Choose portal" className="flex gap-1 rounded-xl bg-slate-100 p-1 text-sm font-semibold dark:bg-slate-800">
+          {([["/login", "Citizen"], ["/authority/login", "Government admin"]] as const).map(([href, label]) => {
+            const active = (href === "/login") === (mode === "login");
+            return <Link key={href} href={href} aria-current={active ? "page" : undefined}
+              className={`flex-1 rounded-lg px-2 py-3 text-center ${active ? "bg-[#2563EB] text-white" : "text-slate-700 dark:text-slate-200"}`}>{label}</Link>;
+          })}
+        </nav>
+      )}
       {!supabaseReady && (
         <div
           role="status"
@@ -514,9 +523,7 @@ export function AuthFormShell({ mode }: { mode: AuthMode }) {
                 Create an account
               </Link>
             </span>
-            <Link href="/authority/login" className="font-medium hover:underline">
-              Authority Sign In
-            </Link>
+
           </>
         )}
         {mode === "signup" && (

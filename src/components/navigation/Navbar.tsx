@@ -163,7 +163,13 @@ export function Navbar() {
 
           <Link href="/login">
             <Button variant="ghost" size="sm">
-              {t.nav.signIn}
+              Citizen Login
+            </Button>
+          </Link>
+
+          <Link href="/authority/login">
+            <Button variant="outline" size="sm">
+              Gov Login
             </Button>
           </Link>
 
@@ -265,7 +271,12 @@ export function Navbar() {
             <div className="mt-auto flex flex-col gap-2.5 pt-6">
               <Link href="/login" onClick={() => setMobileOpen(false)}>
                 <Button variant="outline" className="w-full">
-                  {t.nav.signIn}
+                  Citizen Login
+                </Button>
+              </Link>
+              <Link href="/authority/login" onClick={() => setMobileOpen(false)}>
+                <Button variant="outline" className="w-full">
+                  Government Login
                 </Button>
               </Link>
               <Link href="/report" onClick={() => setMobileOpen(false)}>
