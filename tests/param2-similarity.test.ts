@@ -80,12 +80,14 @@ describe("Deterministic Civic Intelligence Rules", () => {
     const result = shouldSuggestDuplicate({
       semanticSimilarity: 0.89,
       distanceMeters: 300,
+      localityMatch: true,
       timeDifferenceHours: 12,
       sameCategory: true,
       incidentStatus: "open",
     });
     expect(result.suggest).toBe(true);
     expect(result.requiresConfirmation).toBe(true);
+    expect(result.distanceUnknown).toBe(false);
     expect(result.reasons.length).toBeGreaterThan(0);
   });
 

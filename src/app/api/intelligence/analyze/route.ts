@@ -9,6 +9,7 @@ import { Param2RequestError } from "@/lib/ai/param2/client";
 import { rankDepartmentsByEmbedding } from "@/lib/intelligence/department-routing";
 import { getCachedDepartmentVectors } from "@/lib/intelligence/department-cache";
 import { shouldSuggestDuplicate } from "@/lib/intelligence/duplicate-detection";
+import { getConnectedInfrastructureLinks } from "@/lib/intelligence/connected-problems";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { checkRateLimit } from "@/lib/security/rate-limit";
 
@@ -113,7 +114,10 @@ export async function POST(request: Request) {
       departmentVectors
     );
 
-    // Real semantic duplicate detection via pgvector RPC (when 2048d)
+    const connectedDepartments = getConnectedInfrastructureLinks(
+      recommendation.primaryDepartment
+    );
+
     const candidateIncidents: Array<{
       id: string;
       title: string;
@@ -121,28 +125,45 @@ export async function POST(request: Request) {
       status: string;
       community_confirmations: number;
       created_at: string;
+      distanceUnknown: boolean;
       matchReasons: string[];
     }> = [];
 
+    const potentialRecurrences: Array<{
+      resolutionId: string;
+      locality: string;
+      actionTaken: string;
+      verifiedByCitizens: boolean;
+    }> = [];
+
+    let candidateWarning: string | null = null;
+
     if (dimension === 2048) {
       const vectorLiteral = `[${complaintVector.join(",")}]`;
-      const { data: matchedRows } = await supabase.rpc(
-        "match_candidate_incidents",
-        {
+      const [matchRes, recurrenceRes] = await Promise.all([
+        supabase.rpc("match_candidate_incidents", {
           p_query_embedding: vectorLiteral,
           p_min_similarity: 0.72,
           p_max_results: 6,
-        }
-      );
+        }),
+        supabase.rpc("match_similar_resolutions", {
+          p_query_embedding: vectorLiteral,
+          p_min_similarity: 0.7,
+          p_max_results: 3,
+        }),
+      ]);
 
-      if (Array.isArray(matchedRows)) {
+      if (matchRes.error) {
+        candidateWarning =
+          "Candidate incident matching encountered a database error; manual review recommended.";
+      } else if (Array.isArray(matchRes.data)) {
         const { data: deptRow } = await supabase
           .from("departments")
           .select("id")
           .eq("name", recommendation.primaryDepartment)
           .maybeSingle();
 
-        for (const row of matchedRows as Array<{
+        for (const row of matchRes.data as Array<{
           incident_id: string;
           title: string;
           locality: string;
@@ -154,7 +175,7 @@ export async function POST(request: Request) {
           created_at: string;
           semantic_similarity: number;
         }>) {
-          const sameLocality = parsed.data.locality
+          const localityMatch = parsed.data.locality
             ? row.locality
                 .toLowerCase()
                 .includes(parsed.data.locality.toLowerCase()) ||
@@ -174,9 +195,7 @@ export async function POST(request: Request) {
                   row.approx_lat,
                   row.approx_lng
                 )
-              : sameLocality
-                ? 400
-                : 5000;
+              : null;
 
           const hoursDiff = Math.max(
             0,
@@ -186,6 +205,7 @@ export async function POST(request: Request) {
           const assessment = shouldSuggestDuplicate({
             semanticSimilarity: row.semantic_similarity,
             distanceMeters,
+            localityMatch,
             timeDifferenceHours: hoursDiff,
             sameCategory:
               Boolean(deptRow?.id) &&
@@ -202,9 +222,26 @@ export async function POST(request: Request) {
               status: row.status,
               community_confirmations: row.community_confirmations,
               created_at: row.created_at,
+              distanceUnknown: assessment.distanceUnknown,
               matchReasons: assessment.reasons,
             });
           }
+        }
+      }
+
+      if (!recurrenceRes.error && Array.isArray(recurrenceRes.data)) {
+        for (const r of recurrenceRes.data as Array<{
+          resolution_id: string;
+          locality: string;
+          action_taken: string;
+          verified_by_citizens: boolean;
+        }>) {
+          potentialRecurrences.push({
+            resolutionId: r.resolution_id,
+            locality: r.locality,
+            actionTaken: r.action_taken,
+            verifiedByCitizens: r.verified_by_citizens,
+          });
         }
       }
     }
@@ -216,7 +253,10 @@ export async function POST(request: Request) {
       latencyMs: complaintEmbedding.latencyMs,
       locality: parsed.data.locality ?? null,
       recommendation,
+      connectedDepartments,
       candidateIncidents,
+      potentialRecurrences,
+      candidateWarning,
     });
   } catch (error) {
     if (error instanceof Param2ConfigurationError) {

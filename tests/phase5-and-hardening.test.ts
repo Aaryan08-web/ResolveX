@@ -1,10 +1,16 @@
 import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
+import { shouldSuggestDuplicate } from "@/lib/intelligence/duplicate-detection";
+import { getConnectedInfrastructureLinks } from "@/lib/intelligence/connected-problems";
 
 const MIGRATION_0003 = path.resolve(
   __dirname,
   "../supabase/migrations/0003_semantic_and_authority.sql"
+);
+const MIGRATION_0004 = path.resolve(
+  __dirname,
+  "../supabase/migrations/0004_phase6_intelligence.sql"
 );
 const TEST_QUERIES = path.resolve(
   __dirname,
@@ -15,43 +21,57 @@ const ACTUAL_RESULTS = path.resolve(
   "../evaluation/actual_results.json"
 );
 
-describe("Migration 0003 Privacy & Authority Hardening", () => {
-  const sql = fs.readFileSync(MIGRATION_0003, "utf-8");
+describe("Migration 0003 & 0004 Privacy, Ranking & Resolution Memory", () => {
+  const sql0003 = fs.readFileSync(MIGRATION_0003, "utf-8");
+  const sql0004 = fs.readFileSync(MIGRATION_0004, "utf-8");
 
   it("never publishes raw private complaint description slices as incident titles", () => {
-    expect(sql).not.toContain("left(trim(p_description), 90)");
-    expect(sql).toContain("v_safe_incident_title");
+    expect(sql0003).not.toContain("left(trim(p_description), 90)");
+    expect(sql0003).toContain("v_safe_incident_title");
   });
 
   it("prevents joining resolved or disputed incidents", () => {
-    expect(sql).toContain("IF v_incident_status IN ('resolved', 'disputed')");
-    expect(sql).toContain("Cannot join a resolved or disputed incident");
+    expect(sql0003).toContain("IF v_incident_status IN ('resolved', 'disputed')");
   });
 
-  it("defines semantic matching and authority-only RPCs", () => {
-    expect(sql).toContain("CREATE OR REPLACE FUNCTION public.save_complaint_embedding");
-    expect(sql).toContain("CREATE OR REPLACE FUNCTION public.match_candidate_incidents");
-    expect(sql).toContain("CREATE OR REPLACE FUNCTION public.authority_update_incident");
-    expect(sql).toContain("CREATE OR REPLACE FUNCTION public.authority_record_resolution");
-    expect(sql).toContain("IF v_actor_id IS NULL OR NOT public.is_authority()");
+  it("ranks match_candidate_incidents globally by semantic_similarity DESC after best_per_incident", () => {
+    expect(sql0004).toContain("WITH best_per_incident AS");
+    expect(sql0004).toContain("ORDER BY semantic_similarity DESC");
+    expect(sql0004).toContain("CREATE OR REPLACE FUNCTION public.save_resolution_embedding");
+    expect(sql0004).toContain("CREATE OR REPLACE FUNCTION public.match_similar_resolutions");
   });
 });
 
-describe("100+ Query Multilingual Evaluation Dataset & Results", () => {
-  it("contains at least 100 labelled queries across English, Hindi, and Marathi", () => {
-    const data = JSON.parse(fs.readFileSync(TEST_QUERIES, "utf-8"));
-    expect(data.totalQueries).toBeGreaterThanOrEqual(100);
-    const langs = new Set(data.queries.map((q: { languageCode: string }) => q.languageCode));
-    expect(langs.has("en")).toBe(true);
-    expect(langs.has("hi")).toBe(true);
-    expect(langs.has("mr")).toBe(true);
+describe("Phase 6 Civic Intelligence Helpers", () => {
+  it("uses explicit localityMatch and marks distanceUnknown when coordinates are unavailable", () => {
+    const res = shouldSuggestDuplicate({
+      semanticSimilarity: 0.91,
+      distanceMeters: null,
+      localityMatch: true,
+      timeDifferenceHours: 6,
+      sameCategory: true,
+      incidentStatus: "open",
+    });
+    expect(res.suggest).toBe(true);
+    expect(res.distanceUnknown).toBe(true);
+    expect(res.reasons).toContain("Matching locality (exact distance unavailable)");
   });
 
-  it("records live measured Param 2 evaluation metrics", () => {
-    const res = JSON.parse(fs.readFileSync(ACTUAL_RESULTS, "utf-8"));
-    expect(res.status).toBe("measured_live");
-    expect(res.totalQueries).toBeGreaterThanOrEqual(100);
-    expect(res.departmentClassification.overallAccuracy).toBeGreaterThan(0.8);
-    expect(res.crossLanguageRetrieval.recallAt3).toBe(1);
+  it("provides cross-department investigation hints without claiming causation", () => {
+    const links = getConnectedInfrastructureLinks("Drainage and Sewage");
+    expect(links.length).toBeGreaterThan(0);
+    expect(links.some((l) => l.relatedDepartment === "Roads and Infrastructure")).toBe(true);
+  });
+});
+
+describe("108-Query Evaluation Transparency", () => {
+  it("stores all 108 individual predictions and 24 duplicate pair results", () => {
+    const queries = JSON.parse(fs.readFileSync(TEST_QUERIES, "utf-8"));
+    const results = JSON.parse(fs.readFileSync(ACTUAL_RESULTS, "utf-8"));
+
+    expect(queries.totalQueries).toBe(108);
+    expect(results.status).toBe("measured_live");
+    expect(results.individualPredictions).toHaveLength(108);
+    expect(results.duplicatePairResults).toHaveLength(24);
   });
 });

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { CheckCircle2, MapPin, Save } from "lucide-react";
 import { DashboardShell } from "@/components/dashboard/DashboardShell";
 import { Badge } from "@/components/ui/badge";
@@ -44,7 +44,7 @@ export default function AuthorityIncidentsPage() {
   const [feedback, setFeedback] = useState<string | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
-  const load = async () => {
+  const load = useCallback(async () => {
     const supabase = createSupabaseBrowserClient();
     if (!supabase) return;
     const [incRes, deptRes] = await Promise.all([
@@ -62,7 +62,10 @@ export default function AuthorityIncidentsPage() {
     setIncidents(list);
     setDepartments((deptRes.data as DepartmentRow[]) ?? []);
 
-    const initialEdits: typeof edits = {};
+    const initialEdits: Record<
+      string,
+      { status: string; departmentId: string; publicNote: string; internalNote: string }
+    > = {};
     for (const i of list) {
       initialEdits[i.id] = {
         status: i.status,
@@ -72,11 +75,11 @@ export default function AuthorityIncidentsPage() {
       };
     }
     setEdits(initialEdits);
-  };
+  }, []);
 
   useEffect(() => {
     load();
-  }, []);
+  }, [load]);
 
   const handleSaveIncident = async (incidentId: string) => {
     setFeedback(null);

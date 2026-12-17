@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { CheckCircle2, History, MapPin, PlusCircle } from "lucide-react";
+import { CheckCircle2, History, MapPin, PlusCircle, Search } from "lucide-react";
 import { DashboardShell } from "@/components/dashboard/DashboardShell";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -25,6 +25,7 @@ interface ResolutionRow {
   resolved_in_hours: number | null;
   verified_by_citizens: boolean;
   created_at: string;
+  similarity?: number;
 }
 
 export default function AuthorityResolutionsPage() {
@@ -34,6 +35,7 @@ export default function AuthorityResolutionsPage() {
   const [actionTaken, setActionTaken] = useState("");
   const [hours, setHours] = useState("24");
   const [search, setSearch] = useState("");
+  const [searchMode, setSearchMode] = useState<string | null>(null);
   const [feedback, setFeedback] = useState<string | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
@@ -67,36 +69,60 @@ export default function AuthorityResolutionsPage() {
     e.preventDefault();
     setFeedback(null);
     setErrorMsg(null);
-    const supabase = createSupabaseBrowserClient();
-    if (!supabase || !selectedIncidentId || !actionTaken.trim()) return;
+    if (!selectedIncidentId || !actionTaken.trim()) return;
 
     const inc = openIncidents.find((i) => i.id === selectedIncidentId);
-    const { error } = await supabase.rpc("authority_record_resolution", {
-      p_incident_id: selectedIncidentId,
-      p_department_id: inc?.primary_department_id ?? null,
-      p_action_taken: actionTaken.trim(),
-      p_resolved_in_hours: Number(hours) || null,
+    const res = await fetch("/api/resolutions/record", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        incidentId: selectedIncidentId,
+        departmentId: inc?.primary_department_id ?? null,
+        actionTaken: actionTaken.trim(),
+        resolvedInHours: Number(hours) || null,
+        locality: inc?.locality ?? "",
+      }),
     });
 
-    if (error) {
-      setErrorMsg(error.message);
+    const data = await res.json();
+    if (!res.ok) {
+      setErrorMsg(data.error || "Failed to record resolution.");
       return;
     }
 
     setActionTaken("");
     setSelectedIncidentId("");
-    setFeedback("Resolution recorded and citizens notified for verification.");
+    setFeedback(
+      data.embeddingStored
+        ? "Resolution recorded, embedded with Param 2, and citizens notified."
+        : "Resolution recorded and citizens notified."
+    );
     await load();
   };
 
-  const filteredResolutions = resolutions.filter((r) => {
-    const q = search.trim().toLowerCase();
-    if (!q) return true;
-    return (
-      r.action_taken.toLowerCase().includes(q) ||
-      r.locality.toLowerCase().includes(q)
-    );
-  });
+  const handleSemanticSearch = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const q = search.trim();
+    if (!q) {
+      setSearchMode(null);
+      await load();
+      return;
+    }
+    const res = await fetch("/api/resolutions/search", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ query: q }),
+    });
+    const data = await res.json();
+    if (res.ok) {
+      setResolutions(data.results ?? []);
+      setSearchMode(
+        data.mode === "param2_semantic"
+          ? `Param 2 Semantic Retrieval (${data.latencyMs} ms)`
+          : "Keyword Fallback"
+      );
+    }
+  };
 
   return (
     <DashboardShell role="authority" title="Resolution Memory" breadcrumb="Resolutions">
@@ -105,7 +131,7 @@ export default function AuthorityResolutionsPage() {
           <CardHeader>
             <CardTitle className="text-base flex items-center gap-2">
               <PlusCircle className="h-4 w-4 text-[#2563EB]" />
-              <span>Record New Incident Resolution</span>
+              <span>Record New Incident Resolution (with Param 2 Memory)</span>
             </CardTitle>
           </CardHeader>
           <CardContent>
@@ -159,32 +185,43 @@ export default function AuthorityResolutionsPage() {
               </div>
 
               <Button type="submit" variant="primary">
-                Record Resolution &amp; Request Verification
+                Record Resolution &amp; Store Vector
               </Button>
             </form>
           </CardContent>
         </Card>
 
         <Card>
-          <CardHeader className="flex flex-row items-center justify-between gap-3">
-            <CardTitle className="text-base flex items-center gap-2">
-              <History className="h-4 w-4 text-[#0D9488]" />
-              <span>Historical Resolution Memory</span>
-            </CardTitle>
-            <Input
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search past actions or locality..."
-              className="max-w-xs h-9 text-xs"
-            />
+          <CardHeader className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <CardTitle className="text-base flex items-center gap-2">
+                <History className="h-4 w-4 text-[#0D9488]" />
+                <span>Cross-Language Resolution Memory Search</span>
+              </CardTitle>
+              {searchMode && (
+                <p className="mt-1 text-xs text-[#2563EB] font-medium">{searchMode}</p>
+              )}
+            </div>
+            <form onSubmit={handleSemanticSearch} className="flex gap-2">
+              <Input
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                placeholder="Search past solutions in EN / HI / MR..."
+                className="max-w-xs h-9 text-xs"
+              />
+              <Button type="submit" size="sm" variant="outline">
+                <Search className="h-3.5 w-3.5" />
+                <span>Search</span>
+              </Button>
+            </form>
           </CardHeader>
           <CardContent className="space-y-3">
-            {filteredResolutions.length === 0 ? (
+            {resolutions.length === 0 ? (
               <p className="text-xs text-[#64748B]">
                 No recorded resolutions match your search yet.
               </p>
             ) : (
-              filteredResolutions.map((r) => (
+              resolutions.map((r) => (
                 <div
                   key={r.id}
                   className="rounded-xl border border-[#E2E8F0] dark:border-[#1E324D] p-4 space-y-1.5"

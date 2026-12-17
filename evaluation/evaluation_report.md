@@ -24,3 +24,9 @@
 - **Precision:** `0.8571` (`TP = 12`, `FP = 2`)
 - **Recall:** `1.0000` (`FN = 0`)
 - **F1 Score:** `0.9231` (`TN = 10`)
+
+### 4. Methodology, Threshold Alignment & Limitations
+
+- **Full Per-Query & Per-Pair Traceability:** All 108 individual predictions (`individualPredictions`) and all 24 labelled duplicate pair outcomes (`duplicatePairResults`) are recorded in `evaluation/actual_results.json`.
+- **Threshold Alignment:** In production (`POST /api/intelligence/analyze`), `match_candidate_incidents` applies a `0.72` pgvector candidate pre-filter, followed by `shouldSuggestDuplicate()` enforcing the `0.78` semantic threshold alongside location (`distanceMeters <= 1000` or explicit `localityMatch` when coordinates are unavailable) and time window (`<= 168h`).
+- **Limitations:** Queries are authored benchmark scenarios across English, Hindi, and Marathi; live municipal complaint phrasing may include code-mixed transliteration or regional slang requiring ongoing evaluation.

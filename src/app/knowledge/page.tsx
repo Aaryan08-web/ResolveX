@@ -22,60 +22,50 @@ interface KnowledgeResolution {
 export default function CivicKnowledgePage() {
   const [query, setQuery] = useState("");
   const [results, setResults] = useState<KnowledgeResolution[]>([]);
-  const [param2Ready, setParam2Ready] = useState(false);
+  const [searchMode, setSearchMode] = useState<string>("Recent Verified Records");
   const [searched, setSearched] = useState(false);
 
-  useEffect(() => {
-    fetch("/api/param2/status")
-      .then((r) => r.json())
-      .then((d) => setParam2Ready(Boolean(d.configured)))
-      .catch(() => setParam2Ready(false));
+  const loadInitial = async () => {
+    const supabase = createSupabaseBrowserClient();
+    if (!supabase) return;
+    const { data } = await supabase
+      .from("resolutions")
+      .select(
+        "id, locality, action_taken, resolved_in_hours, verified_by_citizens, created_at"
+      )
+      .order("created_at", { ascending: false })
+      .limit(20);
+    setResults((data as KnowledgeResolution[]) ?? []);
+  };
 
-    // Load initial recent verified resolutions
-    const loadInitial = async () => {
-      const supabase = createSupabaseBrowserClient();
-      if (!supabase) return;
-      const { data } = await supabase
-        .from("resolutions")
-        .select(
-          "id, locality, action_taken, resolved_in_hours, verified_by_citizens, created_at"
-        )
-        .order("created_at", { ascending: false })
-        .limit(20);
-      setResults((data as KnowledgeResolution[]) ?? []);
-    };
+  useEffect(() => {
     loadInitial();
   }, []);
 
   const handleSearch = async (e: React.FormEvent) => {
     e.preventDefault();
     setSearched(true);
-    const supabase = createSupabaseBrowserClient();
-    if (!supabase) return;
-
     const trimmed = query.trim();
     if (!trimmed) {
-      const { data } = await supabase
-        .from("resolutions")
-        .select(
-          "id, locality, action_taken, resolved_in_hours, verified_by_citizens, created_at"
-        )
-        .order("created_at", { ascending: false })
-        .limit(20);
-      setResults((data as KnowledgeResolution[]) ?? []);
+      setSearchMode("Recent Verified Records");
+      await loadInitial();
       return;
     }
 
-    // Conventional keyword search over verified citizen-safe historical resolutions
-    const { data } = await supabase
-      .from("resolutions")
-      .select(
-        "id, locality, action_taken, resolved_in_hours, verified_by_citizens, created_at"
-      )
-      .or(`action_taken.ilike.%${trimmed}%,locality.ilike.%${trimmed}%`)
-      .order("created_at", { ascending: false })
-      .limit(25);
-    setResults((data as KnowledgeResolution[]) ?? []);
+    const res = await fetch("/api/resolutions/search", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ query: trimmed }),
+    });
+    const data = await res.json();
+    if (res.ok) {
+      setResults((data.results as KnowledgeResolution[]) ?? []);
+      setSearchMode(
+        data.mode === "param2_semantic"
+          ? `Param 2 Semantic Search (${data.latencyMs} ms)`
+          : "Conventional Keyword Fallback"
+      );
+    }
   };
 
   return (
@@ -90,10 +80,8 @@ export default function CivicKnowledgePage() {
                   Verified Historical Resolutions
                 </span>
               </div>
-              <Badge variant={param2Ready ? "emerald" : "demo"}>
-                {param2Ready
-                  ? "Search Mode: Param 2 Semantic + Keyword"
-                  : "Search Mode: Conventional Keyword Search (Param 2 Endpoint Pending)"}
+              <Badge variant={searchMode.startsWith("Param 2") ? "emerald" : "default"}>
+                {searchMode}
               </Badge>
             </div>
 
@@ -103,7 +91,7 @@ export default function CivicKnowledgePage() {
                 <Input
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
-                  placeholder="Search verified past resolutions by locality or action..."
+                  placeholder="Search verified resolutions in English, Hindi, or Marathi..."
                   className="pl-9"
                 />
               </div>

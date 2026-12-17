@@ -139,15 +139,24 @@ export async function POST(request: Request) {
     };
 
     // Persist complaint embedding vector securely in Supabase pgvector
+    let embeddingWarning: string | null = null;
     if (computedVector && computedModel) {
-      await supabase.rpc("save_complaint_embedding", {
-        p_complaint_id: created.complaint_id,
-        p_model_name: computedModel,
-        p_dimension: 2048,
-        p_embedding: `[${computedVector.join(",")}]`,
-      });
+      const { error: embedSaveError } = await supabase.rpc(
+        "save_complaint_embedding",
+        {
+          p_complaint_id: created.complaint_id,
+          p_model_name: computedModel,
+          p_dimension: 2048,
+          p_embedding: `[${computedVector.join(",")}]`,
+        }
+      );
+
+      if (embedSaveError) {
+        embeddingWarning = `Complaint saved, but embedding persistence failed: ${embedSaveError.message}`;
+      }
     }
 
+    let attachmentWarning: string | null = null;
     if (input.attachments.length > 0) {
       const attachmentRows = input.attachments.map((att) => ({
         complaint_id: created.complaint_id,
@@ -158,7 +167,13 @@ export async function POST(request: Request) {
         size_bytes: att.sizeBytes,
       }));
 
-      await supabase.from("complaint_attachments").insert(attachmentRows);
+      const { error: attError } = await supabase
+        .from("complaint_attachments")
+        .insert(attachmentRows);
+      if (attError) {
+        attachmentWarning =
+          "Complaint saved, but attachment metadata could not be linked.";
+      }
     }
 
     return NextResponse.json(
@@ -167,6 +182,8 @@ export async function POST(request: Request) {
         trackingId: created.tracking_id,
         incidentId: created.incident_id,
         semanticStatus: serverSemanticStatus,
+        embeddingWarning,
+        attachmentWarning,
       },
       { status: 201 }
     );
