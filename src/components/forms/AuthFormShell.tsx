@@ -100,7 +100,13 @@ export function AuthFormShell({ mode }: { mode: AuthMode }) {
       return;
     }
 
-    router.push(isAuthorityRole(role) ? "/authority/dashboard" : "/dashboard");
+    if (isAuthorityRole(role)) {
+      router.push("/authority/dashboard");
+    } else if (!data.user?.user_metadata?.onboarding_completed) {
+      router.push("/onboarding");
+    } else {
+      router.push("/dashboard");
+    }
     router.refresh();
   };
 
@@ -152,7 +158,7 @@ export function AuthFormShell({ mode }: { mode: AuthMode }) {
     }
 
     const { error } = await supabase.auth.resetPasswordForEmail(values.email, {
-      redirectTo: `${window.location.origin}/auth/callback?next=/settings`,
+      redirectTo: `${window.location.origin}/auth/callback?next=/reset-password`,
     });
 
     if (error) {

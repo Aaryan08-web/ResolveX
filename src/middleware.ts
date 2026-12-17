@@ -1,13 +1,26 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { createServerClient } from "@supabase/ssr";
 import { getSupabasePublishableKey, getSupabaseUrl } from "@/lib/supabase/config";
-import { isAuthorityRole, resolveUserRole } from "@/lib/permissions/roles";
+import { resolveUserRole } from "@/lib/permissions/roles";
+import { evaluateRouteAccess } from "@/lib/permissions/route-guard";
 
 export async function middleware(request: NextRequest) {
   const url = getSupabaseUrl();
   const key = getSupabasePublishableKey();
+  const pathname = request.nextUrl.pathname;
 
   if (!url || !key) {
+    const decision = evaluateRouteAccess({
+      pathname,
+      supabaseConfigured: false,
+      isAuthenticated: false,
+      role: "citizen",
+    });
+
+    if (!decision.allowed && decision.redirectTo) {
+      return NextResponse.redirect(new URL(decision.redirectTo, request.url));
+    }
+
     return NextResponse.next();
   }
 
@@ -38,22 +51,19 @@ export async function middleware(request: NextRequest) {
     data: { user },
   } = await supabase.auth.getUser();
 
-  const pathname = request.nextUrl.pathname;
+  const role = resolveUserRole(user);
+  const onboardingCompleted = Boolean(user?.user_metadata?.onboarding_completed);
 
-  // Protect /authority/* routes (excluding /authority/login)
-  if (pathname.startsWith("/authority") && pathname !== "/authority/login") {
-    if (!user) {
-      const redirectUrl = request.nextUrl.clone();
-      redirectUrl.pathname = "/authority/login";
-      return NextResponse.redirect(redirectUrl);
-    }
+  const decision = evaluateRouteAccess({
+    pathname,
+    supabaseConfigured: true,
+    isAuthenticated: Boolean(user),
+    role,
+    onboardingCompleted,
+  });
 
-    const role = resolveUserRole(user);
-    if (!isAuthorityRole(role)) {
-      const redirectUrl = request.nextUrl.clone();
-      redirectUrl.pathname = "/dashboard";
-      return NextResponse.redirect(redirectUrl);
-    }
+  if (!decision.allowed && decision.redirectTo) {
+    return NextResponse.redirect(new URL(decision.redirectTo, request.url));
   }
 
   return response;

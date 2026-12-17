@@ -1,8 +1,8 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import {
   AlertTriangle,
   BarChart3,
@@ -17,6 +17,7 @@ import {
   Inbox,
   LayoutDashboard,
   Layers,
+  LogOut,
   MapPin,
   Menu,
   Moon,
@@ -37,6 +38,7 @@ import {
   type Locale,
 } from "@/components/shared/LanguageProvider";
 import { cn } from "@/lib/utilities/cn";
+import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 
 interface NavItem {
   label: string;
@@ -82,10 +84,29 @@ export function DashboardShell({
   children,
 }: DashboardShellProps) {
   const pathname = usePathname();
+  const router = useRouter();
   const { resolvedTheme, toggleTheme } = useTheme();
   const { locale, setLocale } = useLanguage();
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [userEmail, setUserEmail] = useState<string | null>(null);
+
+  useEffect(() => {
+    const supabase = createSupabaseBrowserClient();
+    if (!supabase) return;
+    supabase.auth.getUser().then(({ data }) => {
+      setUserEmail(data.user?.email ?? null);
+    });
+  }, []);
+
+  const handleSignOut = async () => {
+    const supabase = createSupabaseBrowserClient();
+    if (supabase) {
+      await supabase.auth.signOut();
+    }
+    router.push(role === "authority" ? "/authority/login" : "/login");
+    router.refresh();
+  };
 
   const navItems = role === "authority" ? AUTHORITY_NAV : CITIZEN_NAV;
 
@@ -225,12 +246,28 @@ export function DashboardShell({
               )}
             </button>
 
-            <Link
-              href={role === "authority" ? "/authority/login" : "/login"}
-              className="rounded-lg border border-[#E2E8F0] dark:border-[#1E324D] px-3 py-1.5 text-xs font-semibold text-[#0B1F3A] dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-[#15253C]"
-            >
-              Sign In
-            </Link>
+            {userEmail ? (
+              <div className="flex items-center gap-2">
+                <span className="hidden md:inline-block max-w-[160px] truncate text-xs font-medium text-[#475569] dark:text-slate-300">
+                  {userEmail}
+                </span>
+                <button
+                  type="button"
+                  onClick={handleSignOut}
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-[#E2E8F0] dark:border-[#1E324D] px-3 py-1.5 text-xs font-semibold text-[#0B1F3A] dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-[#15253C] cursor-pointer"
+                >
+                  <LogOut className="h-3.5 w-3.5" />
+                  <span>Sign Out</span>
+                </button>
+              </div>
+            ) : (
+              <Link
+                href={role === "authority" ? "/authority/login" : "/login"}
+                className="rounded-lg border border-[#E2E8F0] dark:border-[#1E324D] px-3 py-1.5 text-xs font-semibold text-[#0B1F3A] dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-[#15253C]"
+              >
+                Sign In
+              </Link>
+            )}
           </div>
         </header>
 
