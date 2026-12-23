@@ -310,6 +310,14 @@ All metrics below are measured directly from [evaluation/actual_results.json](ev
 - **Managed Backends:** Supabase (PostgreSQL, `pgvector`, Auth, Google OAuth, private Storage) and BharatGen Param 2 API (`param2-embedding`).
 - **Availability Note:** Live semantic inference depends on BharatGen competition API availability and time-limited hackathon credentials.
 
+## Repository
+
+This working repository is maintained at
+[Aaryan08-web/ResolveX](https://github.com/Aaryan08-web/ResolveX).
+
+The original Team TechSpark project is available at
+[VedantDevTech/ResolveX](https://github.com/VedantDevTech/ResolveX).
+
 [↑ Back to Top](#top)
 
 ---
@@ -324,7 +332,7 @@ All metrics below are measured directly from [evaluation/actual_results.json](ev
 - Node.js 22, npm, a Supabase project with `pgvector` enabled, and valid BharatGen Param 2 credentials.
 
 ```bash
-git clone https://github.com/VedantDevTech/ResolveX.git
+git clone https://github.com/Aaryan08-web/ResolveX.git
 cd ResolveX
 npm install
 cp .env.example .env.local
