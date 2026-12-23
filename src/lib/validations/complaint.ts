@@ -56,7 +56,16 @@ export const complaintSubmissionSchema = z.object({
     .max(MAX_EVIDENCE_FILES)
     .optional()
     .default([]),
-});
+
+}) .refine(
+    (data) =>
+      (data.privateLat === null && data.privateLng === null) ||
+      (data.privateLat !== null && data.privateLng !== null),
+    {
+      message: "Latitude and longitude must both be provided or both be null.",
+      path: ["privateLat"],
+    }
+  );
 
 export type ComplaintSubmissionInput = z.infer<typeof complaintSubmissionSchema>;
 
