@@ -1,7 +1,14 @@
+
 import { z } from "zod";
 
+const emailSchema = z
+  .string()
+  .trim()
+  .toLowerCase()
+  .email("Please enter a valid email address.");
+
 export const loginSchema = z.object({
-  email: z.string().email("Please enter a valid email address."),
+  email: emailSchema,
   password: z
     .string()
     .min(8, "Password must be at least 8 characters."),
@@ -11,8 +18,9 @@ export const signupSchema = z
   .object({
     fullName: z
       .string()
+      .trim()
       .min(2, "Please enter your full name (at least 2 characters)."),
-    email: z.string().email("Please enter a valid email address."),
+    email: emailSchema,
     preferredLanguage: z.enum(["en", "hi", "mr"]),
     password: z
       .string()
@@ -25,7 +33,7 @@ export const signupSchema = z
   });
 
 export const forgotPasswordSchema = z.object({
-  email: z.string().email("Please enter a valid email address."),
+  email: emailSchema,
 });
 
 export const resetPasswordSchema = z
